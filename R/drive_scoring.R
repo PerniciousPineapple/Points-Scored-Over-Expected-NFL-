@@ -228,6 +228,8 @@ summarize_team_scoring <- function(drives) {
   offense[, offense_points_over_expected :=
     7 * (offensive_tds - expected_offensive_tds) +
       3 * (actual_fg_makes - expected_fg_makes)]
+  offense[, offense_points_over_expected_per_drive :=
+    offense_points_over_expected / drives]
 
   defense <- game_team[
     ,
@@ -254,12 +256,114 @@ summarize_team_scoring <- function(drives) {
     all.x = TRUE
   )
   data.table::setnames(teams, "posteam", "team")
-  teams[, net_points_over_expected :=
+  teams[, point_differential_over_expected :=
     offense_points_over_expected - defense_points_allowed_over_expected]
-  teams[, net_points_over_expected_per_drive :=
-    net_points_over_expected / drives]
-  teams <- teams[order(season, -net_points_over_expected)]
+  teams[, point_differential_over_expected_per_drive :=
+    point_differential_over_expected / drives]
+  teams <- teams[order(season, -point_differential_over_expected)]
   teams[]
+}
+
+make_filterable_table <- function(data, id, label, round_columns = character()) {
+  seasons <- sort(unique(as.character(data[['season']])))
+  teams <- sort(unique(as.character(data[['team']])))
+  column_names <- names(data)
+
+  option_items <- function(values) {
+    lapply(values, function(value) {
+      htmltools::tags$option(value = value, value)
+    })
+  }
+
+  table_rows <- lapply(seq_len(nrow(data)), function(row_index) {
+    row_values <- unlist(
+      data[row_index, column_names, with = FALSE],
+      use.names = FALSE
+    )
+    row_values <- vapply(
+      seq_along(row_values),
+      function(column_index) {
+        value <- row_values[[column_index]]
+        if (is.na(value)) {
+          ""
+        } else if (column_names[[column_index]] %in% round_columns) {
+          sprintf("%.2f", as.numeric(value))
+        } else {
+          as.character(value)
+        }
+      },
+      character(1)
+    )
+
+    htmltools::tags$tr(
+      `data-season` = as.character(data[['season']][[row_index]]),
+      `data-team` = as.character(data[['team']][[row_index]]),
+      lapply(row_values, htmltools::tags$td)
+    )
+  })
+
+  year_id <- paste0(id, "-year")
+  team_id <- paste0(id, "-team")
+  script_id <- paste0(id, "-script")
+  script <- sprintf(
+    paste0(
+      "(function() {",
+      "const shell = document.getElementById('%s');",
+      "const year = document.getElementById('%s');",
+      "const team = document.getElementById('%s');",
+      "function update() {",
+      "  shell.querySelectorAll('tbody tr').forEach(function(row) {",
+      "    const yearMatch = year.value === 'All' || row.dataset.season === year.value;",
+      "    const teamMatch = team.value === 'All' || row.dataset.team === team.value;",
+      "    row.hidden = !(yearMatch && teamMatch);",
+      "  });",
+      "}",
+      "year.addEventListener('change', update);",
+      "team.addEventListener('change', update);",
+      "update();",
+      "}());"
+    ),
+    paste0(id, "-shell"),
+    year_id,
+    team_id
+  )
+
+  htmltools::browsable(htmltools::div(
+    id = paste0(id, "-shell"),
+    class = "filter-table-shell",
+    htmltools::tags$div(
+      class = "table-filter",
+      htmltools::tags$strong(label),
+      htmltools::tags$label(
+        `for` = year_id,
+        "Year",
+        htmltools::tags$select(
+          id = year_id,
+          option_items(c("All", seasons))
+        )
+      ),
+      htmltools::tags$label(
+        `for` = team_id,
+        "Team",
+        htmltools::tags$select(
+          id = team_id,
+          option_items(c("All", teams))
+        )
+      )
+    ),
+    htmltools::tags$table(
+      id = id,
+      class = "filter-table",
+      htmltools::tags$thead(htmltools::tags$tr(
+        lapply(column_names, htmltools::tags$th)
+      )),
+      htmltools::tags$tbody(table_rows)
+    ),
+    htmltools::tags$script(
+      id = script_id,
+      htmltools::HTML(script)
+    )
+  ))
 }
 
 run_drive_scoring_analysis <- function(seasons = 2023:2025) {
