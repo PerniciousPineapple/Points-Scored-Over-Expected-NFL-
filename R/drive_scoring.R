@@ -382,6 +382,8 @@ make_filterable_table <- function(
 
   year_id <- paste0(id, "-year")
   team_id <- paste0(id, "-team")
+  sort_id <- paste0(id, "-sort")
+  direction_id <- paste0(id, "-direction")
   script_id <- paste0(id, "-script")
   script <- sprintf(
     paste0(
@@ -389,6 +391,23 @@ make_filterable_table <- function(
       "const shell = document.getElementById('%s');",
       "const year = document.getElementById('%s');",
       "const team = document.getElementById('%s');",
+      "const sort = document.getElementById('%s');",
+      "const direction = document.getElementById('%s');",
+      "const tbody = shell.querySelector('tbody');",
+      "function sortRows() {",
+      "  const column = Number(sort.value);",
+      "  const multiplier = direction.value === 'desc' ? -1 : 1;",
+      "  Array.from(tbody.querySelectorAll('tr')).sort(function(a, b) {",
+      "    const aValue = a.cells[column].textContent.trim();",
+      "    const bValue = b.cells[column].textContent.trim();",
+      "    const aNumber = Number(aValue);",
+      "    const bNumber = Number(bValue);",
+      "    const comparison = Number.isFinite(aNumber) && Number.isFinite(bNumber) && aValue !== '' && bValue !== ''",
+      "      ? aNumber - bNumber",
+      "      : aValue.localeCompare(bValue);",
+      "    return comparison * multiplier;",
+      "  }).forEach(function(row) { tbody.appendChild(row); });",
+      "}",
       "function update() {",
       "  shell.querySelectorAll('tbody tr').forEach(function(row) {",
       "    const yearMatch = year.value === 'All' || row.dataset.season === year.value;",
@@ -396,6 +415,8 @@ make_filterable_table <- function(
       "    row.hidden = !(yearMatch && teamMatch);",
       "  });",
       "}",
+      "sort.addEventListener('change', sortRows);",
+      "direction.addEventListener('change', sortRows);",
       "year.addEventListener('change', update);",
       "team.addEventListener('change', update);",
       "update();",
@@ -403,7 +424,9 @@ make_filterable_table <- function(
     ),
     paste0(id, "-shell"),
     year_id,
-    team_id
+    team_id,
+    sort_id,
+    direction_id
   )
 
   htmltools::browsable(htmltools::div(
@@ -427,6 +450,28 @@ make_filterable_table <- function(
           id = team_id,
           htmltools::tags$option(value = "All", "All"),
           team_option_items(teams)
+        )
+      ),
+      htmltools::tags$label(
+        `for` = sort_id,
+        "Sort",
+        htmltools::tags$select(
+          id = sort_id,
+          lapply(seq_along(column_names), function(column_index) {
+            htmltools::tags$option(
+              value = column_index - 1,
+              column_names[[column_index]]
+            )
+          })
+        )
+      ),
+      htmltools::tags$label(
+        `for` = direction_id,
+        "Direction",
+        htmltools::tags$select(
+          id = direction_id,
+          htmltools::tags$option(value = "asc", "Ascending"),
+          htmltools::tags$option(value = "desc", "Descending")
         )
       )
     ),

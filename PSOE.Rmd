@@ -27,7 +27,7 @@ team_branding <- read.csv(
 ```
 
 <div id="header">
-<h1 class="title toc-ignore">2026 NFL Points Over Expected</h1>
+<h1 class="report-title">2026 NFL Points Over Expected</h1>
 <p class="subtitle">Drive-level scoring results for offensive, defensive, and overall team quality.</p>
 </div>
 
