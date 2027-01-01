@@ -1,0 +1,103 @@
+---
+title: "NFL Points Scored Over Expected"
+author: "Ryan Kline"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+source("R/drive_scoring.R")
+```
+
+# Objective
+
+This analysis estimates the probability that an offense scores a touchdown or
+attempts/makes a field goal from the situation at the start of a drive. Team
+offense is compared with the model's expected points, and team defense is
+compared with the points allowed relative to the same model.
+
+# Data and model
+
+The models use regular-season `nflfastR` play-by-play data. The drive table
+uses the initial field position and game clock, along with score state,
+weather, and roof. Three models are fit:
+
+1. probability of an offensive touchdown;
+2. probability of a field-goal attempt;
+3. probability of making a field goal, conditional on an attempt.
+
+The model is expected points, not a win-probability model. Offensive touchdowns
+are worth seven points and field goals are worth three points.
+
+```{r run-analysis}
+analysis <- run_drive_scoring_analysis(2023:2025)
+drives <- analysis$drives
+teams <- analysis$team_results
+```
+
+## Model summaries
+
+```{r model-summaries}
+model_summaries <- rbind(
+  data.frame(
+    model = "Touchdown",
+    term = rownames(summary(analysis$models$td)$coefficients),
+    estimate = coef(analysis$models$td),
+    p.value = summary(analysis$models$td)$coefficients[, 4]
+  ),
+  data.frame(
+    model = "Field-goal attempt",
+    term = rownames(summary(analysis$models$fg_attempt)$coefficients),
+    estimate = coef(analysis$models$fg_attempt),
+    p.value = summary(analysis$models$fg_attempt)$coefficients[, 4]
+  ),
+  data.frame(
+    model = "Field-goal make",
+    term = rownames(summary(analysis$models$fg_make)$coefficients),
+    estimate = coef(analysis$models$fg_make),
+    p.value = summary(analysis$models$fg_make)$coefficients[, 4]
+  )
+)
+knitr::kable(model_summaries, digits = 3)
+```
+
+# Team results
+
+`net_points_over_expected` is offense points over expected minus defense points
+allowed over expected. Positive values indicate that a team outperformed
+expectations relative to the circumstances of its drives.
+
+```{r team-results}
+team_output <- teams[
+  ,
+  c(
+    "season", "team", "drives", "offense_points_over_expected",
+    "defense_points_allowed_over_expected", "net_points_over_expected",
+    "net_points_over_expected_per_drive"
+  ),
+  with = FALSE
+]
+knitr::kable(team_output, digits = 1)
+```
+
+```{r team-plot}
+season_values <- sort(unique(teams[['season']]))
+old_par <- par(mfrow = c(1, length(season_values)), mar = c(5, 8, 4, 1))
+on.exit(par(old_par), add = TRUE)
+
+for (season_value in season_values) {
+  season_team <- teams[teams[['season']] == season_value]
+  season_team <- season_team[
+    order(season_team[['net_points_over_expected']])
+  ]
+  barplot(
+    season_team[['net_points_over_expected']],
+    names.arg = season_team[['team']],
+    horiz = TRUE,
+    las = 1,
+    main = season_value,
+    xlab = "Net points over expected"
+  )
+}
+```

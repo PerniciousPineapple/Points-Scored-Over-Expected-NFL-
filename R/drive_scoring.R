@@ -1,0 +1,278 @@
+parse_start_yardline <- function(yardline, posteam, defteam) {
+  yardline <- unlist(yardline, use.names = FALSE)
+  posteam <- unlist(posteam, use.names = FALSE)
+  defteam <- unlist(defteam, use.names = FALSE)
+  cleaned <- trimws(yardline)
+  number <- suppressWarnings(as.numeric(sub(".*[^0-9]", "", cleaned)))
+  result <- rep(NA_real_, length(cleaned))
+
+  result[cleaned == "50"] <- 50
+  starting_team <- sub(" ([0-9]+)$", "", cleaned)
+  own_side <- !is.na(starting_team) & !is.na(posteam) &
+    starting_team == posteam
+  opponent_side <- !is.na(starting_team) & !is.na(defteam) &
+    starting_team == defteam
+  result[own_side] <- 100 - number[own_side]
+  result[opponent_side] <- number[opponent_side]
+
+  result
+}
+
+load_regular_season_pbp <- function(seasons) {
+  nflfastR::load_pbp(seasons) |>
+    subset(season_type == "REG")
+}
+
+safe_max <- function(x) {
+  if (all(is.na(x))) NA_real_ else max(x, na.rm = TRUE)
+}
+
+safe_min <- function(x) {
+  if (all(is.na(x))) NA_real_ else min(x, na.rm = TRUE)
+}
+
+last_non_na <- function(x) {
+  x <- x[!is.na(x)]
+  if (length(x) == 0) NA_character_ else tail(x, 1)
+}
+
+build_drive_table <- function(plays) {
+  required_columns <- c(
+    "game_id", "play_id", "season", "week", "posteam", "defteam",
+    "drive", "drive_start_yard_line", "game_seconds_remaining",
+    "half_seconds_remaining", "field_goal_attempt", "field_goal_result",
+    "kick_distance", "extra_point_attempt", "extra_point_result",
+    "special_teams_play", "td_team", "touchdown", "posteam_score",
+    "defteam_score", "safety", "interception", "fumble_lost", "sack",
+    "yards_gained", "roof", "weather"
+  )
+  missing_columns <- setdiff(required_columns, names(plays))
+  if (length(missing_columns) > 0) {
+    stop("Missing nflfastR columns: ", paste(missing_columns, collapse = ", "))
+  }
+
+  plays <- data.table::as.data.table(plays)
+  plays <- plays[
+    !is.na(drive) & !is.na(posteam) & !is.na(defteam)
+  ]
+
+  group_columns <- c(
+    "game_id", "season", "week", "posteam", "defteam", "drive",
+    "drive_start_yard_line", "drive_start_transition", "drive_end_transition",
+    "drive_game_clock_start", "drive_ended_with_score", "drive_first_downs",
+    "drive_play_count", "drive_yards_penalized", "drive_end_yard_line",
+    "weather", "roof"
+  )
+  missing_group_columns <- setdiff(group_columns, names(plays))
+  if (length(missing_group_columns) > 0) {
+    stop(
+      "Missing nflfastR drive columns: ",
+      paste(missing_group_columns, collapse = ", ")
+    )
+  }
+
+  drives <- plays[
+    ,
+    .(
+      max_seconds_game = safe_max(game_seconds_remaining),
+      max_seconds_half = safe_max(half_seconds_remaining),
+      posteam_score_start = safe_min(posteam_score),
+      defteam_score_start = safe_min(defteam_score),
+      extra_point_att = sum(extra_point_attempt, na.rm = TRUE),
+      extra_point_result = if (any(extra_point_attempt == 1, na.rm = TRUE)) {
+        last_non_na(extra_point_result)
+      } else {
+        "none"
+      },
+      fg_att = sum(field_goal_attempt, na.rm = TRUE),
+      fg_makes = sum(field_goal_result == "made", na.rm = TRUE),
+      fg_distance = if (sum(field_goal_attempt, na.rm = TRUE) == 0) {
+        NA_real_
+      } else {
+        safe_max(kick_distance[field_goal_attempt == 1])
+      },
+      safety = sum(safety[special_teams_play == 0], na.rm = TRUE),
+      interceptions = sum(interception, na.rm = TRUE),
+      fumbles_lost = sum(fumble_lost[special_teams_play == 0], na.rm = TRUE),
+      sacks = sum(sack, na.rm = TRUE),
+      offensive_tds = sum(
+        touchdown == 1 &
+          special_teams_play == 0 &
+          td_team == posteam,
+        na.rm = TRUE
+      ),
+      defensive_tds = sum(
+        touchdown == 1 &
+          special_teams_play == 0 &
+          td_team == defteam,
+        na.rm = TRUE
+      ),
+      special_teams_offensive_tds = sum(
+        touchdown == 1 &
+          special_teams_play == 1 &
+          td_team == posteam,
+        na.rm = TRUE
+      ),
+      special_teams_defensive_tds = sum(
+        touchdown == 1 &
+          special_teams_play == 1 &
+          td_team == defteam,
+        na.rm = TRUE
+      ),
+      yards_gained = sum(yards_gained, na.rm = TRUE)
+    ),
+    by = group_columns
+  ]
+
+  drives[, yards_to_endzone :=
+    parse_start_yardline(drive_start_yard_line, posteam, defteam)]
+  drives[, sec_capped := pmin(max_seconds_half, 350)]
+  drives[, outdoors_ind := roof == "outdoors"]
+  drives[, rain_ind := outdoors_ind &
+    grepl("rain", weather, ignore.case = TRUE)]
+  drives[, snow_ind := outdoors_ind &
+    grepl("snow", weather, ignore.case = TRUE)]
+  drives[, winning_late_ind := posteam_score_start > defteam_score_start &
+    max_seconds_game < 180]
+  drives[, within_fg := (defteam_score_start - posteam_score_start) %in% 0:3]
+  drives[, fg_make_ind := fg_att == 1 & fg_makes == 1]
+
+  drives
+}
+
+fit_scoring_models <- function(drives) {
+  model_drives <- drives[
+    !is.na(yards_to_endzone) &
+      yards_to_endzone < 100 &
+      is.finite(max_seconds_half) &
+      is.finite(sec_capped)
+  ]
+
+  td_model <- glm(
+    offensive_tds ~ log(yards_to_endzone) + poly(sec_capped, 2) +
+      outdoors_ind + rain_ind + snow_ind + winning_late_ind + within_fg,
+    data = model_drives,
+    family = binomial()
+  )
+
+  fg_attempt_model <- glm(
+    fg_att ~ poly(log(yards_to_endzone), 2) + poly(sec_capped, 2) +
+      outdoors_ind + winning_late_ind + within_fg,
+    data = model_drives,
+    family = binomial()
+  )
+
+  fg_make_model <- glm(
+    fg_make_ind ~ poly(yards_to_endzone, 2) + poly(sec_capped, 1) +
+      outdoors_ind + snow_ind,
+    data = model_drives[fg_att == 1],
+    family = binomial()
+  )
+
+  list(
+    td = td_model,
+    fg_attempt = fg_attempt_model,
+    fg_make = fg_make_model
+  )
+}
+
+score_drives <- function(drives, models) {
+  scored <- data.table::copy(drives)
+  scored[, td_probability :=
+    predict(models$td, newdata = scored, type = "response")]
+  scored[, fg_attempt_probability :=
+    predict(models$fg_attempt, newdata = scored, type = "response")]
+  scored[, fg_make_probability :=
+    predict(models$fg_make, newdata = scored, type = "response")]
+
+  probability_sum <-
+    scored[['td_probability']] + scored[['fg_attempt_probability']]
+  scored[
+    probability_sum > 0.99,
+    fg_attempt_probability := 0.99 - td_probability
+  ]
+
+  scored
+}
+
+summarize_team_scoring <- function(drives) {
+  game_team <- drives[
+    !is.na(yards_to_endzone) & yards_to_endzone < 100,
+    .(
+      offensive_tds = sum(offensive_tds),
+      fg_attempts = sum(fg_att),
+      fg_makes = sum(fg_makes),
+      expected_offensive_tds = sum(td_probability),
+      expected_fg_attempts = sum(fg_attempt_probability),
+      expected_fg_makes = sum(fg_make_probability * fg_attempt_probability),
+      actual_fg_makes = sum(fg_make_probability * fg_att),
+      drives = .N
+    ),
+    by = .(game_id, season, posteam, defteam)
+  ]
+
+  offense <- game_team[
+    ,
+    .(
+      offensive_tds = sum(offensive_tds),
+      fg_attempts = sum(fg_attempts),
+      fg_makes = sum(fg_makes),
+      expected_offensive_tds = sum(expected_offensive_tds),
+      expected_fg_attempts = sum(expected_fg_attempts),
+      expected_fg_makes = sum(expected_fg_makes),
+      actual_fg_makes = sum(actual_fg_makes),
+      drives = sum(drives)
+    ),
+    by = .(season, posteam)
+  ]
+  offense[, offense_points_over_expected :=
+    7 * (offensive_tds - expected_offensive_tds) +
+      3 * (actual_fg_makes - expected_fg_makes)]
+
+  defense <- game_team[
+    ,
+    .(
+      points_allowed_tds = sum(offensive_tds),
+      points_allowed_fg_makes = sum(fg_makes),
+      expected_points_allowed_tds = sum(expected_offensive_tds),
+      expected_points_allowed_fg_makes = sum(expected_fg_makes),
+      actual_points_allowed_fg_makes = sum(actual_fg_makes),
+      drives_faced = sum(drives)
+    ),
+    by = .(season, defteam)
+  ]
+  defense[, defense_points_allowed_over_expected :=
+    7 * (points_allowed_tds - expected_points_allowed_tds) +
+      3 * (actual_points_allowed_fg_makes -
+        expected_points_allowed_fg_makes)]
+
+  teams <- merge(
+    offense,
+    defense,
+    by.x = c("season", "posteam"),
+    by.y = c("season", "defteam"),
+    all.x = TRUE
+  )
+  data.table::setnames(teams, "posteam", "team")
+  teams[, net_points_over_expected :=
+    offense_points_over_expected - defense_points_allowed_over_expected]
+  teams[, net_points_over_expected_per_drive :=
+    net_points_over_expected / drives]
+  teams <- teams[order(season, -net_points_over_expected)]
+  teams[]
+}
+
+run_drive_scoring_analysis <- function(seasons = 2023:2025) {
+  plays <- load_regular_season_pbp(seasons)
+  drives <- build_drive_table(plays)
+  models <- fit_scoring_models(drives)
+  scored_drives <- score_drives(drives, models)
+  team_results <- summarize_team_scoring(scored_drives)
+
+  list(
+    plays = plays,
+    drives = scored_drives,
+    models = models,
+    team_results = team_results
+  )
+}
