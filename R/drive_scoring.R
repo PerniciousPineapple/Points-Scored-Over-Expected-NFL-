@@ -202,6 +202,9 @@ summarize_team_scoring <- function(drives) {
       offensive_tds = sum(offensive_tds),
       fg_attempts = sum(fg_att),
       fg_makes = sum(fg_makes),
+      interceptions = sum(interceptions),
+      fumbles_lost = sum(fumbles_lost),
+      sacks = sum(sacks),
       expected_offensive_tds = sum(td_probability),
       expected_fg_attempts = sum(fg_attempt_probability),
       expected_fg_makes = sum(fg_make_probability * fg_attempt_probability),
@@ -217,6 +220,9 @@ summarize_team_scoring <- function(drives) {
       offensive_tds = sum(offensive_tds),
       fg_attempts = sum(fg_attempts),
       fg_makes = sum(fg_makes),
+      interceptions = sum(interceptions),
+      fumbles_lost = sum(fumbles_lost),
+      sacks = sum(sacks),
       expected_offensive_tds = sum(expected_offensive_tds),
       expected_fg_attempts = sum(expected_fg_attempts),
       expected_fg_makes = sum(expected_fg_makes),
@@ -236,6 +242,8 @@ summarize_team_scoring <- function(drives) {
     .(
       points_allowed_tds = sum(offensive_tds),
       points_allowed_fg_makes = sum(fg_makes),
+      defensive_interceptions = sum(interceptions),
+      defensive_fumbles = sum(fumbles_lost),
       expected_points_allowed_tds = sum(expected_offensive_tds),
       expected_points_allowed_fg_makes = sum(expected_fg_makes),
       actual_points_allowed_fg_makes = sum(actual_fg_makes),
@@ -272,15 +280,41 @@ make_filterable_table <- function(
   id,
   label,
   round_columns = character(),
-  conditional_columns = character()
+  conditional_columns = character(),
+  default_year = "All",
+  team_branding = NULL
 ) {
   seasons <- sort(unique(as.character(data[['season']])))
   teams <- sort(unique(as.character(data[['team']])))
   column_names <- names(data)
 
-  option_items <- function(values) {
+  team_branding_lookup <- function(team) {
+    if (is.null(team_branding)) {
+      return(NULL)
+    }
+    lookup_team <- if (team == "LA") "LAR" else team
+    match_index <- match(lookup_team, team_branding[['team']])
+    if (is.na(match_index)) {
+      return(NULL)
+    }
+    team_branding[match_index, ]
+  }
+
+  option_items <- function(values, selected_value = "All") {
     lapply(values, function(value) {
-      htmltools::tags$option(value = value, value)
+      htmltools::tags$option(
+        value = value,
+        selected = if (identical(value, selected_value)) NA else NULL,
+        value
+      )
+    })
+  }
+
+  team_option_items <- function(values) {
+    lapply(values, function(value) {
+      branding <- team_branding_lookup(value)
+      label_value <- if (is.null(branding)) value else branding[['short_name']]
+      htmltools::tags$option(value = value, label_value)
     })
   }
 
@@ -310,6 +344,19 @@ make_filterable_table <- function(
       lapply(seq_along(row_values), function(column_index) {
         column_name <- column_names[[column_index]]
         cell_class <- NULL
+        cell_style <- NULL
+        displayed_value <- row_values[[column_index]]
+        if (column_name == "team") {
+          branding <- team_branding_lookup(displayed_value)
+          if (!is.null(branding)) {
+            displayed_value <- branding[['short_name']]
+            cell_style <- sprintf(
+              "background:#%s;color:#%s;font-family:Arial,sans-serif;font-size:0.78rem;font-weight:800;letter-spacing:0.025em;",
+              branding[['background']],
+              branding[['text']]
+            )
+          }
+        }
         if (column_name %in% names(conditional_columns)) {
           numeric_value <- suppressWarnings(as.numeric(
             data[row_index, column_name, with = FALSE][[1]]
@@ -324,7 +371,11 @@ make_filterable_table <- function(
             cell_class <- if (favorable) "metric-good" else "metric-bad"
           }
         }
-        htmltools::tags$td(class = cell_class, row_values[[column_index]])
+        htmltools::tags$td(
+          class = cell_class,
+          style = cell_style,
+          displayed_value
+        )
       })
     )
   })
@@ -366,7 +417,7 @@ make_filterable_table <- function(
         "Year",
         htmltools::tags$select(
           id = year_id,
-          option_items(c("All", seasons))
+          option_items(c("All", seasons), as.character(default_year))
         )
       ),
       htmltools::tags$label(
@@ -374,7 +425,8 @@ make_filterable_table <- function(
         "Team",
         htmltools::tags$select(
           id = team_id,
-          option_items(c("All", teams))
+          htmltools::tags$option(value = "All", "All"),
+          team_option_items(teams)
         )
       )
     ),

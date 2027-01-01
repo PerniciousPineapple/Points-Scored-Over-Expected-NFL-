@@ -19,10 +19,16 @@ knitr::opts_chunk$set(
   fig.align = "center"
 )
 source("R/drive_scoring.R")
+team_branding <- read.csv(
+  "data/team_colors.csv",
+  stringsAsFactors = FALSE,
+  check.names = FALSE
+)
 ```
 
 <div id="header">
 <h1 class="title toc-ignore">2026 NFL Points Over Expected</h1>
+<p class="subtitle">Drive-level scoring results for offensive, defensive, and overall team quality.</p>
 </div>
 
 # Summary
@@ -77,11 +83,9 @@ ranking_output <- teams[
   ,
   c(
     "season", "team", "drives", "drives_faced",
-    "offense_points_over_expected",
+    "offensive_tds", "points_allowed_tds",
     "offense_points_over_expected_per_drive",
-    "defense_points_allowed_over_expected",
     "defense_points_allowed_over_expected_per_drive",
-    "point_differential_over_expected",
     "point_differential_over_expected_per_off_and_def_drive"
   ),
   with = FALSE
@@ -90,16 +94,14 @@ ranking_output <- teams[
 data.table::setnames(
   ranking_output,
   c(
-    "drives", "drives_faced", "offense_points_over_expected",
+    "drives", "drives_faced", "offensive_tds", "points_allowed_tds",
     "offense_points_over_expected_per_drive",
-    "defense_points_allowed_over_expected",
     "defense_points_allowed_over_expected_per_drive",
-    "point_differential_over_expected",
     "point_differential_over_expected_per_off_and_def_drive"
   ),
   c(
-    "Offensive Drives", "Defensive Drives", "PSOE",
-    "PSOE / Drive", "PAOE", "PAOE / Drive", "PDOE",
+    "Offensive Drives", "Defensive Drives", "Offensive TDs",
+    "Defensive TDs Allowed", "PSOE / Drive", "PAOE / Drive",
     "Overall Quality"
   )
 )
@@ -108,14 +110,16 @@ make_filterable_table(
   ranking_output,
   id = "ranking-table",
   label = "Filter team ranking",
+  default_year = 2026,
   round_columns = c(
-    "PSOE", "PSOE / Drive", "PAOE", "PAOE / Drive", "PDOE",
-    "Overall Quality"
+    "PSOE / Drive", "PAOE / Drive", "Overall Quality"
   ),
   conditional_columns = c(
+    "Overall Quality" = "higher",
     "PSOE / Drive" = "higher",
     "PAOE / Drive" = "lower"
-  )
+  ),
+  team_branding = team_branding
 )
 ```
 
@@ -125,16 +129,15 @@ make_filterable_table(
 
 ## Offense
 
-The offense table compares actual touchdown and field-goal production with
-expected production. Use the year and team filters in the table.
+The offense table shows touchdown production and per-drive points scored over
+expected. Use the year and team filters in the table.
 
 ```{r offense-table}
 offense_output <- teams[
   ,
   c(
-    "season", "team", "drives", "offensive_tds",
-    "expected_offensive_tds", "fg_makes", "expected_fg_makes",
-    "offense_points_over_expected",
+    "season", "team", "drives", "offensive_tds", "interceptions",
+    "fumbles_lost", "sacks",
     "offense_points_over_expected_per_drive"
   ),
   with = FALSE
@@ -142,21 +145,26 @@ offense_output <- teams[
 
 data.table::setnames(
   offense_output,
-  c("drives", "offensive_tds", "offense_points_over_expected",
-    "offense_points_over_expected_per_drive"),
-  c("Offensive Drives", "Offensive TDs", "Points Scored Over Expected",
-    "Points Scored Over Expected / Drive")
+  c(
+    "drives", "offensive_tds", "interceptions", "fumbles_lost", "sacks",
+    "offense_points_over_expected_per_drive"
+  ),
+  c(
+    "Offensive Drives", "Offensive TDs", "Interceptions", "Fumbles Lost",
+    "Sacks", "Points Scored Over Expected / Drive"
+  )
 )
 
 make_filterable_table(
   offense_output,
   id = "offense-table",
   label = "Filter offensive results",
-  round_columns = c(
-    "expected_offensive_tds", "expected_fg_makes",
-    "Points Scored Over Expected",
-    "Points Scored Over Expected / Drive"
-  )
+  default_year = 2026,
+  round_columns = c("Points Scored Over Expected / Drive"),
+  conditional_columns = c(
+    "Points Scored Over Expected / Drive" = "higher"
+  ),
+  team_branding = team_branding
 )
 ```
 
@@ -174,9 +182,7 @@ defense_output <- teams[
   ,
   c(
     "season", "team", "drives_faced", "points_allowed_tds",
-    "expected_points_allowed_tds", "points_allowed_fg_makes",
-    "expected_points_allowed_fg_makes",
-    "defense_points_allowed_over_expected",
+    "defensive_interceptions", "defensive_fumbles",
     "defense_points_allowed_over_expected_per_drive"
   ),
   with = FALSE
@@ -184,26 +190,24 @@ defense_output <- teams[
 
 data.table::setnames(
   defense_output,
-  c("drives_faced", "points_allowed_tds",
-    "expected_points_allowed_tds", "points_allowed_fg_makes",
-    "expected_points_allowed_fg_makes",
-    "defense_points_allowed_over_expected",
+  c("drives_faced", "points_allowed_tds", "defensive_interceptions",
+    "defensive_fumbles",
     "defense_points_allowed_over_expected_per_drive"),
-  c("Defensive Drives", "TDs Allowed", "Expected TDs Allowed",
-    "FG Makes Allowed", "Expected FG Makes Allowed",
-    "Points Allowed Over Expected", "Points Allowed Over Expected / Drive")
+  c("Defensive Drives", "TDs Allowed", "Takeaway Interceptions",
+    "Takeaway Fumbles",
+    "Points Allowed Over Expected / Drive")
 )
 
 make_filterable_table(
   defense_output,
   id = "defense-table",
   label = "Filter defensive results",
-  round_columns = c(
-    "Expected TDs Allowed",
-    "Expected FG Makes Allowed",
-    "Points Allowed Over Expected",
-    "Points Allowed Over Expected / Drive"
-  )
+  default_year = 2026,
+  round_columns = c("Points Allowed Over Expected / Drive"),
+  conditional_columns = c(
+    "Points Allowed Over Expected / Drive" = "lower"
+  ),
+  team_branding = team_branding
 )
 ```
 
