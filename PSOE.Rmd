@@ -25,12 +25,10 @@ source("R/drive_scoring.R")
 
 # Summary
 
-This report compares **points scored over expected**, **points allowed over
-expected**, and overall team quality. Overall quality is points scored over
-expected per drive minus points allowed over expected per drive.
-
-Data comes from [nflfastR](https://www.nflfastr.com/) play-by-play data for
-the 2023-2026 regular seasons.
+**Points over expected** measures how many points a team scored or allowed
+relative to an nflfastR play-by-play model. Dividing by drives gives a
+per-drive rate. **Overall quality** is offense per drive minus defense per
+drive; higher is better. Data covers the 2023-2026 regular seasons.
 
 ```{r run-analysis}
 analysis <- run_drive_scoring_analysis(2023:2026)
@@ -48,7 +46,7 @@ latest_teams <- latest_teams[
 <div class="report-tabs" role="tablist" aria-label="Report sections">
   <button class="report-tab-button active" type="button" role="tab"
           aria-selected="true" data-target="ranking-panel">
-    Team ranking
+    Rankings
   </button>
   <button class="report-tab-button" type="button" role="tab"
           aria-selected="false" data-target="offense-panel">
@@ -58,60 +56,21 @@ latest_teams <- latest_teams[
           aria-selected="false" data-target="defense-panel">
     Defense
   </button>
-  <button class="report-tab-button" type="button" role="tab"
-          aria-selected="false" data-target="exhibits-panel">
-    Exhibits
-  </button>
 </div>
 
 <div id="ranking-panel" class="report-tab-panel active" role="tabpanel">
 
-## Team ranking
+## Rankings
 
-The ranking is sorted by **overall team quality** for the selected season.
-Points allowed over expected is shown as points allowed above or below the
-expected level; negative values indicate better defensive performance.
-
-```{r ranking-exhibit}
-ranking_teams <- latest_teams[
-  seq_len(min(15, nrow(latest_teams)))
-]
-
-ggplot2::ggplot(
-  ranking_teams,
-  ggplot2::aes(
-    x = reorder(team, offense_points_over_expected_per_drive),
-    y = offense_points_over_expected_per_drive,
-    fill = offense_points_over_expected_per_drive >= 0
-  )
-) +
-  ggplot2::geom_col(width = 0.72, show.legend = FALSE) +
-  ggplot2::geom_hline(
-    yintercept = 0,
-    linewidth = 0.35,
-    color = "#716b60"
-  ) +
-  ggplot2::coord_flip() +
-  ggplot2::scale_fill_manual(values = c("#b42318", "#087f5b")) +
-  ggplot2::labs(
-    x = NULL,
-    y = "Points scored over expected per drive",
-    title = paste("Top offenses -", latest_season)
-  ) +
-  ggplot2::theme_minimal(base_size = 11) +
-  ggplot2::theme(
-    panel.grid.minor = ggplot2::element_blank(),
-    plot.title = ggplot2::element_text(face = "bold")
-  )
-```
+The ranking is sorted by **overall quality**. Negative points allowed over
+expected indicates better-than-expected defense.
 
 ```{r ranking-table}
-ranking_output <- latest_teams[
+ranking_output <- teams[
   ,
   c(
     "season", "team", "drives", "offensive_tds", "drives_faced",
     "points_allowed_tds",
-    "offense_points_over_expected",
     "offense_points_over_expected_per_drive"
   ),
   with = FALSE
@@ -121,13 +80,11 @@ data.table::setnames(
   ranking_output,
   c(
     "drives", "offensive_tds", "drives_faced", "points_allowed_tds",
-    "offense_points_over_expected",
     "offense_points_over_expected_per_drive"
   ),
   c(
     "Offensive Drives", "Offensive TDs", "Defensive Drives",
-    "TDs Allowed", "Points Scored Over Expected",
-    "Points Scored Over Expected / Drive"
+    "TDs Allowed", "Points Scored Over Expected / Drive"
   )
 )
 
@@ -136,7 +93,6 @@ make_filterable_table(
   id = "ranking-table",
   label = "Filter team ranking",
   round_columns = c(
-    "Points Scored Over Expected",
     "Points Scored Over Expected / Drive"
   )
 )
@@ -183,37 +139,6 @@ make_filterable_table(
 )
 ```
 
-<div class="exhibit-grid">
-<div class="exhibit-card">
-
-```{r offense-exhibit}
-ggplot2::ggplot(
-  teams,
-  ggplot2::aes(
-    x = offense_points_over_expected_per_drive,
-    y = reorder(team, offense_points_over_expected_per_drive),
-    color = offense_points_over_expected_per_drive >= 0
-  )
-) +
-  ggplot2::geom_point(size = 1.7, alpha = 0.72) +
-  ggplot2::facet_wrap(~season, scales = "free_y") +
-  ggplot2::scale_color_manual(values = c("#b42318", "#087f5b")) +
-  ggplot2::labs(
-    x = "Points scored over expected per drive",
-    y = NULL,
-    title = "Team offense by season"
-  ) +
-  ggplot2::theme_minimal(base_size = 9) +
-  ggplot2::theme(
-    legend.position = "none",
-    axis.text.y = ggplot2::element_text(size = 7),
-    panel.grid.minor = ggplot2::element_blank()
-  )
-```
-
-</div>
-</div>
-
 </div>
 
 <div id="defense-panel" class="report-tab-panel" role="tabpanel">
@@ -254,126 +179,6 @@ make_filterable_table(
     "Expected TDs Allowed",
     "Expected FG Makes Allowed",
     "Points Allowed Over Expected"
-  )
-)
-```
-
-```{r defense-exhibit}
-ggplot2::ggplot(
-  teams,
-  ggplot2::aes(
-    x = reorder(team, defense_points_allowed_over_expected),
-    y = defense_points_allowed_over_expected,
-    fill = defense_points_allowed_over_expected <= 0
-  )
-) +
-  ggplot2::geom_col(width = 0.72, show.legend = FALSE) +
-  ggplot2::coord_flip() +
-  ggplot2::facet_wrap(~season, scales = "free_y") +
-  ggplot2::scale_fill_manual(values = c("#b42318", "#087f5b")) +
-  ggplot2::labs(
-    x = NULL,
-    y = "Defense points allowed over expected",
-    title = "Defense: lower is better"
-  ) +
-  ggplot2::theme_minimal(base_size = 9) +
-  ggplot2::theme(
-    axis.text.y = ggplot2::element_text(size = 7),
-    panel.grid.minor = ggplot2::element_blank()
-  )
-```
-
-</div>
-
-<div id="exhibits-panel" class="report-tab-panel" role="tabpanel">
-
-## Exhibits
-
-These exhibits put per-drive scoring efficiency beside the broader
-point-differential measure.
-
-<div class="exhibit-grid">
-<div class="exhibit-card">
-
-```{r differential-exhibit}
-ggplot2::ggplot(
-  teams,
-  ggplot2::aes(
-    x = offense_points_over_expected_per_drive,
-    y = point_differential_over_expected_per_drive,
-    color = point_differential_over_expected_per_drive
-  )
-) +
-  ggplot2::geom_hline(yintercept = 0, linewidth = 0.35, color = "#716b60") +
-  ggplot2::geom_vline(xintercept = 0, linewidth = 0.35, color = "#716b60") +
-  ggplot2::geom_point(alpha = 0.72, size = 2) +
-  ggplot2::facet_wrap(~season) +
-  ggplot2::scale_color_gradient2(
-    low = "#b42318",
-    mid = "#716b60",
-    high = "#087f5b",
-    midpoint = 0
-  ) +
-  ggplot2::labs(
-    x = "Offense points over expected per drive",
-    y = "Point differential over expected per drive",
-    title = "Scoring efficiency versus overall differential"
-  ) +
-  ggplot2::theme_minimal(base_size = 9) +
-  ggplot2::theme(legend.position = "none")
-```
-
-</div>
-<div class="exhibit-card">
-
-```{r distribution-exhibit}
-ggplot2::ggplot(
-  teams,
-  ggplot2::aes(
-    x = point_differential_over_expected_per_drive,
-    fill = as.character(season)
-  )
-) +
-  ggplot2::geom_density(alpha = 0.18) +
-  ggplot2::geom_vline(
-    xintercept = 0,
-    linetype = "dashed",
-    color = "#716b60"
-  ) +
-  ggplot2::labs(
-    x = "Point differential over expected per drive",
-    y = "Density",
-    fill = "Season",
-    title = "Distribution of team efficiency"
-  ) +
-  ggplot2::theme_minimal(base_size = 9)
-```
-
-</div>
-</div>
-
-```{r team-table}
-team_output <- teams[
-  ,
-  c(
-    "season", "team", "drives",
-    "offense_points_over_expected_per_drive",
-    "defense_points_allowed_over_expected",
-    "point_differential_over_expected",
-    "point_differential_over_expected_per_drive"
-  ),
-  with = FALSE
-]
-
-make_filterable_table(
-  team_output,
-  id = "team-table",
-  label = "Filter team results",
-  round_columns = c(
-    "offense_points_over_expected_per_drive",
-    "defense_points_allowed_over_expected",
-    "point_differential_over_expected",
-    "point_differential_over_expected_per_drive"
   )
 )
 ```
