@@ -247,7 +247,8 @@ summarize_team_scoring <- function(drives) {
     7 * (points_allowed_tds - expected_points_allowed_tds) +
       3 * (actual_points_allowed_fg_makes -
         expected_points_allowed_fg_makes)]
-
+  defense[, defense_points_allowed_over_expected_per_drive :=
+    defense_points_allowed_over_expected / drives_faced]
   teams <- merge(
     offense,
     defense,
@@ -260,11 +261,19 @@ summarize_team_scoring <- function(drives) {
     offense_points_over_expected - defense_points_allowed_over_expected]
   teams[, point_differential_over_expected_per_drive :=
     point_differential_over_expected / drives]
-  teams <- teams[order(season, -point_differential_over_expected)]
+  teams[, point_differential_over_expected_per_off_and_def_drive :=
+    point_differential_over_expected / (drives + drives_faced)]
+  teams <- teams[order(season, -point_differential_over_expected_per_off_and_def_drive)]
   teams[]
 }
 
-make_filterable_table <- function(data, id, label, round_columns = character()) {
+make_filterable_table <- function(
+  data,
+  id,
+  label,
+  round_columns = character(),
+  conditional_columns = character()
+) {
   seasons <- sort(unique(as.character(data[['season']])))
   teams <- sort(unique(as.character(data[['team']])))
   column_names <- names(data)
@@ -298,7 +307,25 @@ make_filterable_table <- function(data, id, label, round_columns = character()) 
     htmltools::tags$tr(
       `data-season` = as.character(data[['season']][[row_index]]),
       `data-team` = as.character(data[['team']][[row_index]]),
-      lapply(row_values, htmltools::tags$td)
+      lapply(seq_along(row_values), function(column_index) {
+        column_name <- column_names[[column_index]]
+        cell_class <- NULL
+        if (column_name %in% names(conditional_columns)) {
+          numeric_value <- suppressWarnings(as.numeric(
+            data[row_index, column_name, with = FALSE][[1]]
+          ))
+          if (is.finite(numeric_value) && numeric_value != 0) {
+            direction <- conditional_columns[[column_name]]
+            favorable <- if (direction == "higher") {
+              numeric_value > 0
+            } else {
+              numeric_value < 0
+            }
+            cell_class <- if (favorable) "metric-good" else "metric-bad"
+          }
+        }
+        htmltools::tags$td(class = cell_class, row_values[[column_index]])
+      })
     )
   })
 

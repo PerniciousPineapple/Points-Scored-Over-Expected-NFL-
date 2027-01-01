@@ -1,14 +1,19 @@
 <!DOCTYPE html>
 
 <html>
+
 <head>
-<meta charset="utf-8"/>
-<meta content="pandoc" name="generator"/>
-<meta content="IE=EDGE" http-equiv="X-UA-Compatible"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Ryan Kline" name="author"/>
-<meta content="2027-01-01" name="date"/>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
 <title>2026 NFL Points Over Expected</title>
+
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
 document.addEventListener('DOMContentLoaded', function(e) {
@@ -22,6 +27,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
   }
 });
 </script>
+
 <style type="text/css">
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,234 +36,68 @@ div.column{display: inline-block; vertical-align: top; width: 50%;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 </style>
-<style type="text/css">:root {--canvas: #f3efe7;--paper: #ffffff;--ink: #211f1b;--muted: #716b60;--line: #ddd5c7;--brand: #8a5a16;--brand-soft: #f4ead6;--good: #087f5b;--good-soft: #e7f7f1;--bad: #b42318;--bad-soft: #fdeceb;--shadow: 0 12px 32px rgba(48, 41, 31, 0.08);}* {box-sizing: border-box;}body {margin: 0;background:radial-gradient(circle at top right, rgba(138, 90, 22, 0.10), transparent 34rem),var(--canvas);color: var(--ink);font-family: Inter, "Helvetica Neue", Arial, sans-serif;line-height: 1.55;}#header {position: relative;width: min(1180px, calc(100% - 2rem));margin: 1.25rem auto 0;padding: 2.2rem 2.4rem;overflow: hidden;border: 1px solid rgba(138, 90, 22, 0.18);border-radius: 18px;background:linear-gradient(135deg, rgba(244, 234, 214, 0.96), rgba(255, 255, 255, 0.96));box-shadow: var(--shadow);}#header::after {position: absolute;top: -4.5rem;right: -3.5rem;width: 13rem;height: 13rem;border: 2.2rem solid rgba(138, 90, 22, 0.08);border-radius: 50%;content: "";}#header h1,#header h2,#header h3,#header h4 {position: relative;z-index: 1;margin: 0;color: #26221c;font-family: Georgia, "Times New Roman", serif;letter-spacing: -0.035em;}#header h1 {font-size: clamp(2.1rem, 5vw, 4.1rem);line-height: 1.02;}#header .author,#header .date {position: relative;z-index: 1;display: inline-block;margin: 0.7rem 0.9rem 0 0;color: var(--muted);font-size: 0.86rem;font-weight: 700;letter-spacing: 0.04em;text-transform: uppercase;}.container-fluid,.main-container {max-width: 1180px;padding: 0;}#content,.container-fluid > .row,.main-container {width: min(1180px, calc(100% - 2rem));margin: 1.2rem auto 2.5rem;}h1,h2,h3,h4 {color: #26221c;font-family: Georgia, "Times New Roman", serif;letter-spacing: -0.025em;}h1 {margin-top: 2.2rem;}h2 {margin-top: 1.8rem;padding-bottom: 0.45rem;border-bottom: 1px solid var(--line);}a {color: var(--brand);}pre,code {border-radius: 7px;}pre {border: 1px solid var(--line);background: #f8f5ef;}.section.level2,.tab-pane,.section.level3 {padding: 1.25rem;border: 1px solid var(--line);border-radius: 14px;background: var(--paper);box-shadow: 0 5px 18px rgba(20, 29, 38, 0.045);}.report-tabs {display: grid;grid-template-columns: repeat(4, 1fr);gap: 0.45rem;margin: 1.5rem 0 0.85rem;padding: 0.38rem;border: 1px solid var(--line);border-radius: 12px;background: #ffffff;box-shadow: 0 4px 16px rgba(48, 41, 31, 0.045);}.report-tab-button {min-height: 2.7rem;border: 0;border-radius: 8px;background: transparent;color: var(--muted);font: inherit;font-size: 0.73rem;font-weight: 800;letter-spacing: 0.055em;text-transform: uppercase;cursor: pointer;}.report-tab-button:hover,.report-tab-button:focus-visible {background: var(--brand-soft);color: #5f3d0b;}.report-tab-button.active {background: #26221c;color: #ffffff;}.report-tab-panel {display: none;}.report-tab-panel.active {display: block;}.exhibit-grid {display: grid;grid-template-columns: repeat(2, minmax(0, 1fr));gap: 1rem;margin: 1.15rem 0;}.exhibit-card {padding: 0.85rem;border: 1px solid var(--line);border-radius: 12px;background: #ffffff;box-shadow: 0 4px 16px rgba(48, 41, 31, 0.045);}.exhibit-card .plot {margin: 0;padding: 0;border: 0;box-shadow: none;}.plot {margin: 1.25rem 0;padding: 0.75rem;border: 1px solid var(--line);border-radius: 12px;background: #ffffff;}.filter-table-shell {margin: 1rem 0;overflow-x: auto;border: 1px solid var(--line);border-radius: 12px;background: #ffffff;}.table-filter {display: flex;flex-wrap: wrap;align-items: end;gap: 0.75rem;padding: 0.85rem;border-bottom: 1px solid var(--line);background: #f8f4ec;}.table-filter strong {margin-right: auto;color: #26221c;font-size: 0.82rem;letter-spacing: 0.04em;text-transform: uppercase;}.table-filter label {display: grid;gap: 0.25rem;color: var(--muted);font-size: 0.72rem;font-weight: 800;letter-spacing: 0.04em;text-transform: uppercase;}.table-filter select {min-width: 8rem;padding: 0.42rem 0.55rem;border: 1px solid var(--line);border-radius: 7px;background: #ffffff;color: var(--ink);}.filter-table {width: 100%;border-collapse: collapse;font-size: 0.84rem;}.filter-table th,.filter-table td {padding: 0.55rem 0.7rem;border-bottom: 1px solid #ece6dc;text-align: left;white-space: nowrap;}.filter-table th {background: #f8f4ec;color: #26221c;font-size: 0.72rem;font-weight: 800;letter-spacing: 0.04em;text-transform: uppercase;}.filter-table tbody tr:hover {background: var(--brand-soft);}.filter-table tr[hidden] {display: none;}hr {border-top-color: var(--line);}@media (max-width: 760px) {#header {width: calc(100% - 1rem);margin-top: 0.5rem;padding: 1.5rem 1.25rem;}#content,.container-fluid > .row,.main-container {width: calc(100% - 1rem);}.report-tabs {grid-template-columns: repeat(2, 1fr);}.section.level2,.tab-pane,.section.level3 {padding: 0.85rem;}.exhibit-grid {grid-template-columns: 1fr;}}</style>
-<style type="text/css">
-body {
-  background: #f4f6f8;
-  color: #17202a;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-}
 
-#header {
-  border: 0;
-  border-top: 4px solid #d4af37;
-  background: #321800;
-  box-shadow: 0 14px 34px rgba(17, 24, 39, 0.18);
-  margin-top: 0.5rem;
-  padding: 1rem 1.25rem;
-}
 
-#header::after {
-  display: none;
-}
 
-#header h1 {
-  color: #ffffff;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: clamp(2.1rem, 5vw, 3.8rem);
-  font-weight: 750;
-  letter-spacing: -0.045em;
-  text-transform: none;
-}
 
-#header .author,
-#header .date {
-  color: #cbd5e1;
-}
 
-#header .author {
-  margin: 0.55rem 0 0;
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
 
-a {
-  color: #9a7610;
-}
 
-h2 {
-  border-bottom-color: #d4af37;
-}
+<style type="text/css">:root {--canvas: #f3efe7;--paper: #ffffff;--ink: #211f1b;--muted: #716b60;--line: #ddd5c7;--brand: #8a5a16;--brand-soft: #f4ead6;--good: #087f5b;--good-soft: #e7f7f1;--bad: #b42318;--bad-soft: #fdeceb;--shadow: 0 12px 32px rgba(48, 41, 31, 0.08);}* {box-sizing: border-box;}body {margin: 0;background:radial-gradient(circle at top right, rgba(138, 90, 22, 0.10), transparent 34rem),var(--canvas);color: var(--ink);font-family: Inter, "Helvetica Neue", Arial, sans-serif;line-height: 1.55;}#header {position: relative;width: min(1180px, calc(100% - 2rem));margin: 0.5rem auto 0;padding: 1rem 1.25rem;overflow: hidden;border: 0;border-top: 4px solid #d4af37;border-radius: 18px;background: #321800;box-shadow: var(--shadow);}#header::after {display: none;}#header h1,#header h2,#header h3,#header h4 {position: relative;z-index: 1;margin: 0;color: #26221c;font-family: Georgia, "Times New Roman", serif;letter-spacing: -0.035em;}#header h1 {color: #ffffff;font-family: "Segoe UI", Arial, sans-serif;font-size: clamp(2.1rem, 5vw, 4.1rem);line-height: 1.02;}#header .author,#header .date {position: relative;z-index: 1;display: inline-block;margin: 0.7rem 0.9rem 0 0;color: var(--muted);font-size: 0.86rem;font-weight: 700;letter-spacing: 0.04em;text-transform: uppercase;}.container-fluid,.main-container {max-width: 1180px;padding: 0;}#content,.container-fluid > .row,.main-container {width: min(1180px, calc(100% - 2rem));margin: 0.65rem auto 2rem;}h1,h2,h3,h4 {color: #26221c;font-family: Inter, "Segoe UI", Arial, sans-serif;letter-spacing: -0.018em;}h1 {margin: 0.65rem 0 0.35rem;}h2 {margin-top: 0.75rem;padding-bottom: 0.45rem;border-bottom: 1px solid var(--line);}a {color: var(--brand);}pre,code {border-radius: 7px;}pre {border: 1px solid var(--line);background: #f8f5ef;}.section.level2,.tab-pane,.section.level3 {padding: 1.25rem;border: 1px solid var(--line);border-radius: 14px;background: var(--paper);box-shadow: 0 5px 18px rgba(20, 29, 38, 0.045);}.report-tabs {display: flex;gap: 0.35rem;margin: 0.65rem 0;padding: 0.35rem;border: 1px solid #d5dae0;border-radius: 10px;background: #eceff2;}.report-tab-button {min-height: 0;padding: 0.55rem 0.9rem;border: 1px solid transparent;border-radius: 7px;background: transparent;color: #334155;font: inherit;font-family: Inter, "Segoe UI", Arial, sans-serif;font-size: 0.92rem;font-weight: 650;letter-spacing: 0.015em;cursor: pointer;}.report-tab-button:hover,.report-tab-button:focus-visible {background: #ffffff;color: #321800;}.report-tab-button.active {border-color: #cbd1d8;background: #ffffff;color: #321800;box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);}.report-tab-panel {display: none;}.report-tab-panel.active {display: block;}.exhibit-grid {display: grid;grid-template-columns: repeat(2, minmax(0, 1fr));gap: 1rem;margin: 1.15rem 0;}.exhibit-card {padding: 0.85rem;border: 1px solid var(--line);border-radius: 12px;background: #ffffff;box-shadow: 0 4px 16px rgba(48, 41, 31, 0.045);}.exhibit-card .plot {margin: 0;padding: 0;border: 0;box-shadow: none;}.plot {margin: 1.25rem 0;padding: 0.75rem;border: 1px solid var(--line);border-radius: 12px;background: #ffffff;}.filter-table-shell {margin: 1rem 0;overflow-x: auto;border: 1px solid var(--line);border-radius: 12px;background: #ffffff;}.table-filter {display: flex;flex-wrap: wrap;align-items: end;gap: 0.75rem;padding: 0.85rem;border-bottom: 1px solid var(--line);background: #f8f4ec;}.table-filter strong {margin-right: auto;color: #26221c;font-size: 0.82rem;letter-spacing: 0.04em;text-transform: uppercase;}.table-filter label {display: grid;gap: 0.25rem;color: var(--muted);font-size: 0.72rem;font-weight: 800;letter-spacing: 0.04em;text-transform: uppercase;}.table-filter select {min-width: 8rem;padding: 0.42rem 0.55rem;border: 1px solid var(--line);border-radius: 7px;background: #ffffff;color: var(--ink);}.filter-table {width: 100%;border-collapse: collapse;font-size: 0.84rem;}.filter-table th,.filter-table td {padding: 0.55rem 0.7rem;border-bottom: 1px solid #ece6dc;text-align: left;white-space: nowrap;}.filter-table th {background: #f8f4ec;color: #26221c;font-family: Inter, "Segoe UI", Arial, sans-serif;font-size: 0.72rem;font-weight: 700;letter-spacing: 0.025em;text-transform: none;}.filter-table tbody tr:hover {background: var(--brand-soft);}.filter-table td.metric-good {background: var(--good-soft);color: #066b4c;font-weight: 750;}.filter-table td.metric-bad {background: var(--bad-soft);color: #9f1c13;font-weight: 750;}.filter-table td.metric-good:hover,.filter-table td.metric-bad:hover {filter: brightness(0.97);}.filter-table tr[hidden] {display: none;}hr {border-top-color: var(--line);}@media (max-width: 760px) {#header {width: calc(100% - 1rem);margin-top: 0.5rem;padding: 1.5rem 1.25rem;}#content,.container-fluid > .row,.main-container {width: calc(100% - 1rem);}.report-tabs {flex-wrap: wrap;}.section.level2,.tab-pane,.section.level3 {padding: 0.85rem;}.exhibit-grid {grid-template-columns: 1fr;}}</style>
 
-h1,
-h2,
-h3,
-h4 {
-  color: #17202a;
-  font-family: "Segoe UI", Arial, sans-serif;
-  letter-spacing: -0.02em;
-}
 
-.section.level1 > h1 {
-  margin: 0.65rem 0 0.35rem;
-}
 
-.section.level2,
-.tab-pane,
-.section.level3 {
-  border-color: #dbe3ea;
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-}
 
-.report-tabs {
-  display: flex;
-  gap: 0.35rem;
-  margin: 0.65rem 0;
-  padding: 0.35rem;
-  border: 1px solid #d5dae0;
-  border-radius: 10px;
-  background: #eceff2;
-  box-shadow: none;
-}
-
-.report-tab-button {
-  min-height: 0;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  color: #334155;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.025em;
-  text-transform: none;
-}
-
-.report-tab-button.active {
-  border-color: #cbd1d8;
-  background: #ffffff;
-  color: #321800;
-  box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
-}
-
-.exhibit-card h3 {
-  margin: 0 0 0.65rem;
-  font-size: 1rem;
-  font-weight: 750;
-  letter-spacing: -0.01em;
-}
-
-.filter-table-shell {
-  border-color: #dbe3ea;
-  border-radius: 10px;
-}
-
-.table-filter {
-  background: #f1f5f9;
-}
-
-.table-filter strong,
-.table-filter label {
-  text-transform: none;
-}
-
-.filter-table {
-  font-size: 0.88rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.filter-table th,
-.filter-table td {
-  padding: 0.62rem 0.72rem;
-  border-bottom-color: #e5eaf0;
-  white-space: nowrap;
-}
-
-.filter-table th {
-  background: #edf2f7;
-  color: #334155;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.015em;
-  text-transform: none;
-}
-
-.filter-table tbody tr:nth-child(even) {
-  background: #f8fafc;
-}
-
-.filter-table tbody tr:hover {
-  background: #e8f1f8;
-}
-
-.metric-good {
-  color: #087f5b;
-  font-weight: 750;
-  background: #e7f7f1;
-}
-
-.metric-bad {
-  color: #b42318;
-  font-weight: 750;
-  background: #fdeceb;
-}
-
-.metric-neutral {
-  color: #334155;
-  background: #f8fafc;
-}
-
-.metric-good,
-.metric-bad,
-.metric-neutral {
-  border-radius: 4px;
-}
-
-.filter-table th[data-sortable] {
-  cursor: pointer;
-}
-
-.filter-table th[data-sortable]::after {
-  content: " ↕";
-  color: #94a3b8;
-}
-
-@media (max-width: 760px) {
-  #header h1 {
-    font-size: 2.2rem;
-  }
-}
-</style>
 </head>
+
 <body>
-<div id="header">
+
+
+
+
 <h1 class="title toc-ignore">2026 NFL Points Over Expected</h1>
+
+
+
+<div id="header">
+<h1 class="title toc-ignore">
+2026 NFL Points Over Expected
+</h1>
 </div>
-<div class="section level1" id="objective">
+<div id="summary" class="section level1">
 <h1>Summary</h1>
 <p><strong>Points over expected</strong> measures how many points a team
-scored or allowed relative to an <a href="https://www.nflfastr.com/">nflfastR</a>
-play-by-play model. Dividing by drives gives a per-drive rate.
-<strong>Overall quality</strong> is offense per drive minus defense per drive;
-higher is better. Data covers the 2023-2026 regular seasons.</p>
+scored or allowed relative to an nflfastR play-by-play model. Dividing
+by drives gives a per-drive rate. <strong>Overall quality</strong> is
+points differential over expected divided by the team’s combined
+offensive and defensive drives; higher is better. Data covers the
+2023-2026 regular seasons.</p>
 </div>
-<div class="section level1" id="analysis">
+<div id="analysis" class="section level1">
 <h1>Analysis</h1>
-<div aria-label="Report sections" class="report-tabs" role="tablist">
-<p><button aria-selected="true" class="report-tab-button active" data-target="ranking-panel" role="tab" type="button"> Rankings </button> <button aria-selected="false" class="report-tab-button" data-target="offense-panel" role="tab" type="button"> Offense
-</button> <button aria-selected="false" class="report-tab-button" data-target="defense-panel" role="tab" type="button"> Defense
-</button> </p>
+<div class="report-tabs" role="tablist" aria-label="Report sections">
+<p><button class="report-tab-button active" type="button" role="tab" aria-selected="true" data-target="ranking-panel"> Rankings
+</button> <button class="report-tab-button" type="button" role="tab" aria-selected="false" data-target="offense-panel"> Offense
+</button> <button class="report-tab-button" type="button" role="tab" aria-selected="false" data-target="defense-panel"> Defense
+</button> <button class="report-tab-button" type="button" role="tab" aria-selected="false" data-target="model-panel"> Model
+</button></p>
 </div>
-<div class="report-tab-panel active" id="ranking-panel" role="tabpanel">
-<div class="section level2" id="team-ranking">
+<div id="ranking-panel" class="report-tab-panel active" role="tabpanel">
+<div id="rankings" class="section level2">
 <h2>Rankings</h2>
-<p>The ranking below is sorted by <strong>overall team quality</strong>
-for the selected season. Overall quality is points scored over expected
-per drive minus points allowed over expected per drive.</p>
-<p></p>
-<div class="filter-table-shell" id="ranking-table-shell">
+<p>The ranking is sorted by <strong>overall quality</strong>. Negative
+points allowed over expected indicates better-than-expected defense.</p>
+<div id="ranking-table-shell" class="filter-table-shell">
 <div class="table-filter">
 <strong>Filter team ranking</strong>
 <label for="ranking-table-year">
 Year
 <select id="ranking-table-year">
-<option value="2026" selected>2026</option>
-<option value="2025">2025</option>
-<option value="2024">2024</option>
-<option value="2023">2023</option>
 <option value="All">All</option>
+<option value="2023">2023</option>
+<option value="2024">2024</option>
+<option value="2025">2025</option>
+<option value="2026">2026</option>
 </select>
 </label>
 <label for="ranking-table-team">
@@ -299,273 +139,1557 @@ Team
 </select>
 </label>
 </div>
-<table class="filter-table" id="ranking-table">
+<table id="ranking-table" class="filter-table">
 <thead>
 <tr>
 <th>season</th>
 <th>team</th>
-<th>drives</th>
-<th>offensive_tds</th>
-<th>offense_points_over_expected</th>
-<th>offense_points_over_expected_per_drive</th>
+<th>Offensive Drives</th>
+<th>Defensive Drives</th>
+<th>PSOE</th>
+<th>PSOE / Drive</th>
+<th>PAOE</th>
+<th>PAOE / Drive</th>
+<th>PDOE</th>
+<th>Overall Quality</th>
 </tr>
 </thead>
 <tbody>
-<tr data-season="2026" data-team="DAL">
-<td>2026</td>
+<tr data-season="2023" data-team="SF">
+<td>2023</td>
+<td>SF</td>
+<td>179</td>
+<td>174</td>
+<td>129.41</td>
+<td class="metric-good">0.72</td>
+<td>-42.75</td>
+<td class="metric-good">-0.25</td>
+<td>172.16</td>
+<td>0.49</td>
+</tr>
+<tr data-season="2023" data-team="BAL">
+<td>2023</td>
+<td>BAL</td>
+<td>198</td>
+<td>195</td>
+<td>62.99</td>
+<td class="metric-good">0.32</td>
+<td>-100.59</td>
+<td class="metric-good">-0.52</td>
+<td>163.58</td>
+<td>0.42</td>
+</tr>
+<tr data-season="2023" data-team="DAL">
+<td>2023</td>
 <td>DAL</td>
-<td>150</td>
-<td>52</td>
-<td>121.4</td>
-<td>0.8</td>
+<td>170</td>
+<td>178</td>
+<td>106.12</td>
+<td class="metric-good">0.62</td>
+<td>-36.39</td>
+<td class="metric-good">-0.20</td>
+<td>142.51</td>
+<td>0.41</td>
+</tr>
+<tr data-season="2023" data-team="BUF">
+<td>2023</td>
+<td>BUF</td>
+<td>181</td>
+<td>180</td>
+<td>87.62</td>
+<td class="metric-good">0.48</td>
+<td>-35.52</td>
+<td class="metric-good">-0.20</td>
+<td>123.13</td>
+<td>0.34</td>
+</tr>
+<tr data-season="2023" data-team="MIA">
+<td>2023</td>
+<td>MIA</td>
+<td>186</td>
+<td>187</td>
+<td>100.99</td>
+<td class="metric-good">0.54</td>
+<td>-15.28</td>
+<td class="metric-good">-0.08</td>
+<td>116.27</td>
+<td>0.31</td>
+</tr>
+<tr data-season="2023" data-team="KC">
+<td>2023</td>
+<td>KC</td>
+<td>179</td>
+<td>179</td>
+<td>-0.74</td>
+<td class="metric-bad">-0.00</td>
+<td>-83.26</td>
+<td class="metric-good">-0.47</td>
+<td>82.52</td>
+<td>0.23</td>
+</tr>
+<tr data-season="2023" data-team="LA">
+<td>2023</td>
+<td>LA</td>
+<td>185</td>
+<td>185</td>
+<td>51.53</td>
+<td class="metric-good">0.28</td>
+<td>-8.45</td>
+<td class="metric-good">-0.05</td>
+<td>59.98</td>
+<td>0.16</td>
+</tr>
+<tr data-season="2023" data-team="DET">
+<td>2023</td>
+<td>DET</td>
+<td>187</td>
+<td>185</td>
+<td>63.06</td>
+<td class="metric-good">0.34</td>
+<td>7.45</td>
+<td class="metric-bad">0.04</td>
+<td>55.61</td>
+<td>0.15</td>
+</tr>
+<tr data-season="2023" data-team="NO">
+<td>2023</td>
+<td>NO</td>
+<td>195</td>
+<td>196</td>
+<td>-31.49</td>
+<td class="metric-bad">-0.16</td>
+<td>-77.40</td>
+<td class="metric-good">-0.39</td>
+<td>45.91</td>
+<td>0.12</td>
+</tr>
+<tr data-season="2023" data-team="GB">
+<td>2023</td>
+<td>GB</td>
+<td>174</td>
+<td>173</td>
+<td>26.64</td>
+<td class="metric-good">0.15</td>
+<td>6.04</td>
+<td class="metric-bad">0.03</td>
+<td>20.59</td>
+<td>0.06</td>
+</tr>
+<tr data-season="2023" data-team="CLE">
+<td>2023</td>
+<td>CLE</td>
+<td>224</td>
+<td>222</td>
+<td>-100.79</td>
+<td class="metric-bad">-0.45</td>
+<td>-127.20</td>
+<td class="metric-good">-0.57</td>
+<td>26.42</td>
+<td>0.06</td>
+</tr>
+<tr data-season="2023" data-team="HOU">
+<td>2023</td>
+<td>HOU</td>
+<td>191</td>
+<td>191</td>
+<td>-24.03</td>
+<td class="metric-bad">-0.13</td>
+<td>-46.29</td>
+<td class="metric-good">-0.24</td>
+<td>22.26</td>
+<td>0.06</td>
+</tr>
+<tr data-season="2023" data-team="MIN">
+<td>2023</td>
+<td>MIN</td>
+<td>179</td>
+<td>186</td>
+<td>-13.74</td>
+<td class="metric-bad">-0.08</td>
+<td>-31.35</td>
+<td class="metric-good">-0.17</td>
+<td>17.61</td>
+<td>0.05</td>
+</tr>
+<tr data-season="2023" data-team="PHI">
+<td>2023</td>
+<td>PHI</td>
+<td>177</td>
+<td>175</td>
+<td>76.05</td>
+<td class="metric-good">0.43</td>
+<td>72.19</td>
+<td class="metric-bad">0.41</td>
+<td>3.86</td>
+<td>0.01</td>
+</tr>
+<tr data-season="2023" data-team="JAX">
+<td>2023</td>
+<td>JAX</td>
+<td>195</td>
+<td>195</td>
+<td>-32.64</td>
+<td class="metric-bad">-0.17</td>
+<td>-29.51</td>
+<td class="metric-good">-0.15</td>
+<td>-3.13</td>
+<td>-0.01</td>
+</tr>
+<tr data-season="2023" data-team="IND">
+<td>2023</td>
+<td>IND</td>
+<td>196</td>
+<td>203</td>
+<td>-20.37</td>
+<td class="metric-bad">-0.10</td>
+<td>-8.91</td>
+<td class="metric-good">-0.04</td>
+<td>-11.46</td>
+<td>-0.03</td>
+</tr>
+<tr data-season="2023" data-team="TB">
+<td>2023</td>
+<td>TB</td>
+<td>183</td>
+<td>184</td>
+<td>-41.28</td>
+<td class="metric-bad">-0.23</td>
+<td>-28.46</td>
+<td class="metric-good">-0.15</td>
+<td>-12.82</td>
+<td>-0.03</td>
+</tr>
+<tr data-season="2023" data-team="ATL">
+<td>2023</td>
+<td>ATL</td>
+<td>196</td>
+<td>195</td>
+<td>-77.29</td>
+<td class="metric-bad">-0.39</td>
+<td>-57.28</td>
+<td class="metric-good">-0.29</td>
+<td>-20.01</td>
+<td>-0.05</td>
+</tr>
+<tr data-season="2023" data-team="PIT">
+<td>2023</td>
+<td>PIT</td>
+<td>194</td>
+<td>190</td>
+<td>-79.28</td>
+<td class="metric-bad">-0.41</td>
+<td>-59.53</td>
+<td class="metric-good">-0.31</td>
+<td>-19.75</td>
+<td>-0.05</td>
+</tr>
+<tr data-season="2023" data-team="CIN">
+<td>2023</td>
+<td>CIN</td>
+<td>188</td>
+<td>187</td>
+<td>-13.43</td>
+<td class="metric-bad">-0.07</td>
+<td>7.50</td>
+<td class="metric-bad">0.04</td>
+<td>-20.93</td>
+<td>-0.06</td>
+</tr>
+<tr data-season="2023" data-team="CHI">
+<td>2023</td>
+<td>CHI</td>
+<td>185</td>
+<td>184</td>
+<td>-31.39</td>
+<td class="metric-bad">-0.17</td>
+<td>-8.24</td>
+<td class="metric-good">-0.04</td>
+<td>-23.16</td>
+<td>-0.06</td>
+</tr>
+<tr data-season="2023" data-team="TEN">
+<td>2023</td>
+<td>TEN</td>
+<td>181</td>
+<td>176</td>
+<td>-56.86</td>
+<td class="metric-bad">-0.31</td>
+<td>-15.90</td>
+<td class="metric-good">-0.09</td>
+<td>-40.96</td>
+<td>-0.11</td>
+</tr>
+<tr data-season="2023" data-team="LAC">
+<td>2023</td>
+<td>LAC</td>
+<td>190</td>
+<td>189</td>
+<td>-42.49</td>
+<td class="metric-bad">-0.22</td>
+<td>3.02</td>
+<td class="metric-bad">0.02</td>
+<td>-45.51</td>
+<td>-0.12</td>
+</tr>
+<tr data-season="2023" data-team="LV">
+<td>2023</td>
+<td>LV</td>
+<td>179</td>
+<td>185</td>
+<td>-75.15</td>
+<td class="metric-bad">-0.42</td>
+<td>-25.16</td>
+<td class="metric-good">-0.14</td>
+<td>-49.99</td>
+<td>-0.14</td>
+</tr>
+<tr data-season="2023" data-team="NE">
+<td>2023</td>
+<td>NE</td>
+<td>203</td>
+<td>203</td>
+<td>-137.89</td>
+<td class="metric-bad">-0.68</td>
+<td>-77.71</td>
+<td class="metric-good">-0.38</td>
+<td>-60.18</td>
+<td>-0.15</td>
+</tr>
+<tr data-season="2023" data-team="SEA">
+<td>2023</td>
+<td>SEA</td>
+<td>178</td>
+<td>184</td>
+<td>-6.92</td>
+<td class="metric-bad">-0.04</td>
+<td>47.87</td>
+<td class="metric-bad">0.26</td>
+<td>-54.79</td>
+<td>-0.15</td>
+</tr>
+<tr data-season="2023" data-team="DEN">
+<td>2023</td>
+<td>DEN</td>
+<td>188</td>
+<td>185</td>
+<td>-45.31</td>
+<td class="metric-bad">-0.24</td>
+<td>23.11</td>
+<td class="metric-bad">0.12</td>
+<td>-68.42</td>
+<td>-0.18</td>
+</tr>
+<tr data-season="2023" data-team="NYJ">
+<td>2023</td>
+<td>NYJ</td>
+<td>208</td>
+<td>212</td>
+<td>-185.39</td>
+<td class="metric-bad">-0.89</td>
+<td>-73.83</td>
+<td class="metric-good">-0.35</td>
+<td>-111.56</td>
+<td>-0.27</td>
+</tr>
+<tr data-season="2023" data-team="ARI">
+<td>2023</td>
+<td>ARI</td>
+<td>181</td>
+<td>176</td>
+<td>-34.71</td>
+<td class="metric-bad">-0.19</td>
+<td>70.11</td>
+<td class="metric-bad">0.40</td>
+<td>-104.82</td>
+<td>-0.29</td>
+</tr>
+<tr data-season="2023" data-team="WAS">
+<td>2023</td>
+<td>WAS</td>
+<td>197</td>
+<td>189</td>
+<td>-39.26</td>
+<td class="metric-bad">-0.20</td>
+<td>88.59</td>
+<td class="metric-bad">0.47</td>
+<td>-127.85</td>
+<td>-0.33</td>
+</tr>
+<tr data-season="2023" data-team="CAR">
+<td>2023</td>
+<td>CAR</td>
+<td>180</td>
+<td>184</td>
+<td>-127.79</td>
+<td class="metric-bad">-0.71</td>
+<td>4.55</td>
+<td class="metric-bad">0.02</td>
+<td>-132.34</td>
+<td>-0.36</td>
+</tr>
+<tr data-season="2023" data-team="NYG">
+<td>2023</td>
+<td>NYG</td>
+<td>199</td>
+<td>199</td>
+<td>-138.79</td>
+<td class="metric-bad">-0.70</td>
+<td>5.94</td>
+<td class="metric-bad">0.03</td>
+<td>-144.73</td>
+<td>-0.36</td>
+</tr>
+<tr data-season="2024" data-team="DET">
+<td>2024</td>
+<td>DET</td>
+<td>182</td>
+<td>181</td>
+<td>155.22</td>
+<td class="metric-good">0.85</td>
+<td>-34.44</td>
+<td class="metric-good">-0.19</td>
+<td>189.67</td>
+<td>0.52</td>
+</tr>
+<tr data-season="2024" data-team="BAL">
+<td>2024</td>
+<td>BAL</td>
+<td>183</td>
+<td>186</td>
+<td>158.31</td>
+<td class="metric-good">0.87</td>
+<td>-16.22</td>
+<td class="metric-good">-0.09</td>
+<td>174.52</td>
+<td>0.47</td>
+</tr>
+<tr data-season="2024" data-team="PHI">
+<td>2024</td>
+<td>PHI</td>
+<td>182</td>
+<td>177</td>
+<td>93.12</td>
+<td class="metric-good">0.51</td>
+<td>-66.99</td>
+<td class="metric-good">-0.38</td>
+<td>160.11</td>
+<td>0.45</td>
+</tr>
+<tr data-season="2024" data-team="BUF">
+<td>2024</td>
+<td>BUF</td>
+<td>173</td>
+<td>171</td>
+<td>130.43</td>
+<td class="metric-good">0.75</td>
+<td>15.65</td>
+<td class="metric-bad">0.09</td>
+<td>114.78</td>
+<td>0.33</td>
+</tr>
+<tr data-season="2024" data-team="GB">
+<td>2024</td>
+<td>GB</td>
+<td>181</td>
+<td>179</td>
+<td>68.04</td>
+<td class="metric-good">0.38</td>
+<td>-42.72</td>
+<td class="metric-good">-0.24</td>
+<td>110.77</td>
+<td>0.31</td>
+</tr>
+<tr data-season="2024" data-team="TB">
+<td>2024</td>
+<td>TB</td>
+<td>181</td>
+<td>183</td>
+<td>117.76</td>
+<td class="metric-good">0.65</td>
+<td>12.79</td>
+<td class="metric-bad">0.07</td>
+<td>104.97</td>
+<td>0.29</td>
+</tr>
+<tr data-season="2024" data-team="MIN">
+<td>2024</td>
+<td>MIN</td>
+<td>192</td>
+<td>187</td>
+<td>24.50</td>
+<td class="metric-good">0.13</td>
+<td>-61.39</td>
+<td class="metric-good">-0.33</td>
+<td>85.89</td>
+<td>0.23</td>
+</tr>
+<tr data-season="2024" data-team="LAC">
+<td>2024</td>
+<td>LAC</td>
+<td>183</td>
+<td>181</td>
+<td>16.58</td>
+<td class="metric-good">0.09</td>
+<td>-63.60</td>
+<td class="metric-good">-0.35</td>
+<td>80.18</td>
+<td>0.22</td>
+</tr>
+<tr data-season="2024" data-team="WAS">
+<td>2024</td>
+<td>WAS</td>
+<td>176</td>
+<td>171</td>
+<td>116.94</td>
+<td class="metric-good">0.66</td>
+<td>45.26</td>
+<td class="metric-bad">0.26</td>
+<td>71.68</td>
+<td>0.21</td>
+</tr>
+<tr data-season="2024" data-team="KC">
+<td>2024</td>
+<td>KC</td>
+<td>169</td>
+<td>167</td>
+<td>44.36</td>
+<td class="metric-good">0.26</td>
+<td>-5.82</td>
+<td class="metric-good">-0.03</td>
+<td>50.17</td>
+<td>0.15</td>
+</tr>
+<tr data-season="2024" data-team="DEN">
+<td>2024</td>
+<td>DEN</td>
+<td>190</td>
+<td>194</td>
+<td>-14.05</td>
+<td class="metric-bad">-0.07</td>
+<td>-64.41</td>
+<td class="metric-good">-0.33</td>
+<td>50.36</td>
+<td>0.13</td>
+</tr>
+<tr data-season="2024" data-team="CIN">
+<td>2024</td>
+<td>CIN</td>
+<td>181</td>
+<td>183</td>
+<td>97.86</td>
+<td class="metric-good">0.54</td>
+<td>57.73</td>
+<td class="metric-bad">0.32</td>
+<td>40.13</td>
+<td>0.11</td>
+</tr>
+<tr data-season="2024" data-team="ARI">
+<td>2024</td>
+<td>ARI</td>
+<td>168</td>
+<td>167</td>
+<td>43.73</td>
+<td class="metric-good">0.26</td>
+<td>17.67</td>
+<td class="metric-bad">0.11</td>
+<td>26.06</td>
+<td>0.08</td>
+</tr>
+<tr data-season="2024" data-team="SEA">
+<td>2024</td>
+<td>SEA</td>
+<td>185</td>
+<td>194</td>
+<td>-16.09</td>
+<td class="metric-bad">-0.09</td>
+<td>-37.19</td>
+<td class="metric-good">-0.19</td>
+<td>21.10</td>
+<td>0.06</td>
+</tr>
+<tr data-season="2024" data-team="MIA">
+<td>2024</td>
+<td>MIA</td>
+<td>182</td>
+<td>181</td>
+<td>-24.46</td>
+<td class="metric-bad">-0.13</td>
+<td>-28.88</td>
+<td class="metric-good">-0.16</td>
+<td>4.42</td>
+<td>0.01</td>
+</tr>
+<tr data-season="2024" data-team="SF">
+<td>2024</td>
+<td>SF</td>
+<td>175</td>
+<td>178</td>
+<td>46.24</td>
+<td class="metric-good">0.26</td>
+<td>49.25</td>
+<td class="metric-bad">0.28</td>
+<td>-3.01</td>
+<td>-0.01</td>
+</tr>
+<tr data-season="2024" data-team="PIT">
+<td>2024</td>
+<td>PIT</td>
+<td>190</td>
+<td>182</td>
+<td>-36.06</td>
+<td class="metric-bad">-0.19</td>
+<td>-30.65</td>
+<td class="metric-good">-0.17</td>
+<td>-5.41</td>
+<td>-0.01</td>
+</tr>
+<tr data-season="2024" data-team="ATL">
+<td>2024</td>
+<td>ATL</td>
+<td>171</td>
+<td>174</td>
+<td>33.38</td>
+<td class="metric-good">0.20</td>
+<td>44.23</td>
+<td class="metric-bad">0.25</td>
+<td>-10.85</td>
+<td>-0.03</td>
+</tr>
+<tr data-season="2024" data-team="IND">
+<td>2024</td>
+<td>IND</td>
+<td>194</td>
+<td>196</td>
+<td>-22.56</td>
+<td class="metric-bad">-0.12</td>
+<td>1.66</td>
+<td class="metric-bad">0.01</td>
+<td>-24.21</td>
+<td>-0.06</td>
+</tr>
+<tr data-season="2024" data-team="NYJ">
+<td>2024</td>
+<td>NYJ</td>
+<td>173</td>
+<td>175</td>
+<td>3.10</td>
+<td class="metric-good">0.02</td>
+<td>33.64</td>
+<td class="metric-bad">0.19</td>
+<td>-30.54</td>
+<td>-0.09</td>
+</tr>
+<tr data-season="2024" data-team="HOU">
+<td>2024</td>
+<td>HOU</td>
+<td>193</td>
+<td>193</td>
+<td>-60.25</td>
+<td class="metric-bad">-0.31</td>
+<td>-25.05</td>
+<td class="metric-good">-0.13</td>
+<td>-35.20</td>
+<td>-0.09</td>
+</tr>
+<tr data-season="2024" data-team="LA">
+<td>2024</td>
+<td>LA</td>
+<td>169</td>
+<td>172</td>
+<td>14.55</td>
+<td class="metric-good">0.09</td>
+<td>46.81</td>
+<td class="metric-bad">0.27</td>
+<td>-32.26</td>
+<td>-0.09</td>
+</tr>
+<tr data-season="2024" data-team="CHI">
+<td>2024</td>
+<td>CHI</td>
+<td>182</td>
+<td>186</td>
+<td>-80.25</td>
+<td class="metric-bad">-0.44</td>
+<td>-9.34</td>
+<td class="metric-good">-0.05</td>
+<td>-70.91</td>
+<td>-0.19</td>
+</tr>
+<tr data-season="2024" data-team="NO">
+<td>2024</td>
+<td>NO</td>
+<td>181</td>
+<td>183</td>
+<td>-54.96</td>
+<td class="metric-bad">-0.30</td>
+<td>25.85</td>
+<td class="metric-bad">0.14</td>
+<td>-80.81</td>
+<td>-0.22</td>
+</tr>
+<tr data-season="2024" data-team="LV">
+<td>2024</td>
+<td>LV</td>
+<td>191</td>
+<td>187</td>
+<td>-89.63</td>
+<td class="metric-bad">-0.47</td>
+<td>7.97</td>
+<td class="metric-bad">0.04</td>
+<td>-97.61</td>
+<td>-0.26</td>
+</tr>
+<tr data-season="2024" data-team="DAL">
+<td>2024</td>
+<td>DAL</td>
+<td>189</td>
+<td>193</td>
+<td>-63.24</td>
+<td class="metric-bad">-0.33</td>
+<td>41.95</td>
+<td class="metric-bad">0.22</td>
+<td>-105.19</td>
+<td>-0.28</td>
+</tr>
+<tr data-season="2024" data-team="TEN">
+<td>2024</td>
+<td>TEN</td>
+<td>191</td>
+<td>184</td>
+<td>-78.16</td>
+<td class="metric-bad">-0.41</td>
+<td>34.61</td>
+<td class="metric-bad">0.19</td>
+<td>-112.77</td>
+<td>-0.30</td>
+</tr>
+<tr data-season="2024" data-team="NE">
+<td>2024</td>
+<td>NE</td>
+<td>178</td>
+<td>173</td>
+<td>-68.74</td>
+<td class="metric-bad">-0.39</td>
+<td>39.48</td>
+<td class="metric-bad">0.23</td>
+<td>-108.23</td>
+<td>-0.31</td>
+</tr>
+<tr data-season="2024" data-team="JAX">
+<td>2024</td>
+<td>JAX</td>
+<td>177</td>
+<td>180</td>
+<td>-43.90</td>
+<td class="metric-bad">-0.25</td>
+<td>78.38</td>
+<td class="metric-bad">0.44</td>
+<td>-122.28</td>
+<td>-0.34</td>
+</tr>
+<tr data-season="2024" data-team="NYG">
+<td>2024</td>
+<td>NYG</td>
+<td>183</td>
+<td>181</td>
+<td>-93.75</td>
+<td class="metric-bad">-0.51</td>
+<td>33.92</td>
+<td class="metric-bad">0.19</td>
+<td>-127.68</td>
+<td>-0.35</td>
+</tr>
+<tr data-season="2024" data-team="CLE">
+<td>2024</td>
+<td>CLE</td>
+<td>201</td>
+<td>208</td>
+<td>-154.32</td>
+<td class="metric-bad">-0.77</td>
+<td>-4.95</td>
+<td class="metric-good">-0.02</td>
+<td>-149.36</td>
+<td>-0.37</td>
+</tr>
+<tr data-season="2024" data-team="CAR">
+<td>2024</td>
+<td>CAR</td>
+<td>186</td>
+<td>185</td>
+<td>-31.77</td>
+<td class="metric-bad">-0.17</td>
+<td>136.70</td>
+<td class="metric-bad">0.74</td>
+<td>-168.47</td>
+<td>-0.45</td>
+</tr>
+<tr data-season="2025" data-team="LA">
+<td>2025</td>
+<td>LA</td>
+<td>181</td>
+<td>176</td>
+<td>138.24</td>
+<td class="metric-good">0.76</td>
+<td>-34.43</td>
+<td class="metric-good">-0.20</td>
+<td>172.67</td>
+<td>0.48</td>
+</tr>
+<tr data-season="2025" data-team="SEA">
+<td>2025</td>
+<td>SEA</td>
+<td>185</td>
+<td>188</td>
+<td>54.71</td>
+<td class="metric-good">0.30</td>
+<td>-121.21</td>
+<td class="metric-good">-0.64</td>
+<td>175.93</td>
+<td>0.47</td>
+</tr>
+<tr data-season="2025" data-team="NE">
+<td>2025</td>
+<td>NE</td>
+<td>175</td>
+<td>172</td>
+<td>100.29</td>
+<td class="metric-good">0.57</td>
+<td>-29.90</td>
+<td class="metric-good">-0.17</td>
+<td>130.19</td>
+<td>0.38</td>
+</tr>
+<tr data-season="2025" data-team="BUF">
+<td>2025</td>
+<td>BUF</td>
+<td>174</td>
+<td>177</td>
+<td>116.60</td>
+<td class="metric-good">0.67</td>
+<td>4.06</td>
+<td class="metric-bad">0.02</td>
+<td>112.54</td>
+<td>0.32</td>
+</tr>
+<tr data-season="2025" data-team="JAX">
+<td>2025</td>
+<td>JAX</td>
+<td>189</td>
+<td>186</td>
+<td>49.60</td>
+<td class="metric-good">0.26</td>
+<td>-52.91</td>
+<td class="metric-good">-0.28</td>
+<td>102.52</td>
+<td>0.27</td>
+</tr>
+<tr data-season="2025" data-team="DEN">
+<td>2025</td>
+<td>DEN</td>
+<td>189</td>
+<td>191</td>
+<td>10.17</td>
+<td class="metric-good">0.05</td>
+<td>-88.69</td>
+<td class="metric-good">-0.46</td>
+<td>98.86</td>
+<td>0.26</td>
+</tr>
+<tr data-season="2025" data-team="IND">
+<td>2025</td>
+<td>IND</td>
+<td>172</td>
+<td>176</td>
+<td>79.18</td>
+<td class="metric-good">0.46</td>
+<td>12.41</td>
+<td class="metric-bad">0.07</td>
+<td>66.76</td>
+<td>0.19</td>
+</tr>
+<tr data-season="2025" data-team="PHI">
+<td>2025</td>
+<td>PHI</td>
+<td>178</td>
+<td>180</td>
+<td>22.90</td>
+<td class="metric-good">0.13</td>
+<td>-40.28</td>
+<td class="metric-good">-0.22</td>
+<td>63.18</td>
+<td>0.18</td>
+</tr>
+<tr data-season="2025" data-team="KC">
+<td>2025</td>
+<td>KC</td>
+<td>169</td>
+<td>167</td>
+<td>18.35</td>
+<td class="metric-good">0.11</td>
+<td>-32.75</td>
+<td class="metric-good">-0.20</td>
+<td>51.09</td>
+<td>0.15</td>
+</tr>
+<tr data-season="2025" data-team="LAC">
+<td>2025</td>
+<td>LAC</td>
+<td>175</td>
+<td>177</td>
+<td>-16.09</td>
+<td class="metric-bad">-0.09</td>
+<td>-66.49</td>
+<td class="metric-good">-0.38</td>
+<td>50.40</td>
+<td>0.14</td>
+</tr>
+<tr data-season="2025" data-team="DET">
+<td>2025</td>
+<td>DET</td>
+<td>187</td>
+<td>187</td>
+<td>71.43</td>
+<td class="metric-good">0.38</td>
+<td>18.75</td>
+<td class="metric-bad">0.10</td>
+<td>52.69</td>
+<td>0.14</td>
+</tr>
+<tr data-season="2025" data-team="GB">
+<td>2025</td>
+<td>GB</td>
+<td>167</td>
+<td>159</td>
+<td>75.69</td>
+<td class="metric-good">0.45</td>
+<td>38.08</td>
+<td class="metric-bad">0.24</td>
+<td>37.61</td>
+<td>0.12</td>
+</tr>
+<tr data-season="2025" data-team="SF">
+<td>2025</td>
+<td>SF</td>
+<td>170</td>
+<td>166</td>
+<td>75.60</td>
+<td class="metric-good">0.44</td>
+<td>41.68</td>
+<td class="metric-bad">0.25</td>
+<td>33.92</td>
+<td>0.10</td>
+</tr>
+<tr data-season="2025" data-team="BAL">
+<td>2025</td>
+<td>BAL</td>
+<td>178</td>
+<td>178</td>
+<td>45.66</td>
+<td class="metric-good">0.26</td>
+<td>16.38</td>
+<td class="metric-bad">0.09</td>
+<td>29.27</td>
+<td>0.08</td>
+</tr>
+<tr data-season="2025" data-team="HOU">
+<td>2025</td>
+<td>HOU</td>
+<td>191</td>
+<td>185</td>
+<td>-47.67</td>
+<td class="metric-bad">-0.25</td>
+<td>-74.41</td>
+<td class="metric-good">-0.40</td>
+<td>26.73</td>
+<td>0.07</td>
+</tr>
+<tr data-season="2025" data-team="MIN">
+<td>2025</td>
+<td>MIN</td>
+<td>181</td>
+<td>181</td>
+<td>-64.22</td>
+<td class="metric-bad">-0.35</td>
+<td>-70.38</td>
+<td class="metric-good">-0.39</td>
+<td>6.16</td>
+<td>0.02</td>
+</tr>
+<tr data-season="2025" data-team="CHI">
+<td>2025</td>
+<td>CHI</td>
+<td>184</td>
+<td>182</td>
+<td>45.64</td>
+<td class="metric-good">0.25</td>
+<td>44.40</td>
+<td class="metric-bad">0.24</td>
+<td>1.24</td>
+<td>0.00</td>
+</tr>
+<tr data-season="2025" data-team="PIT">
+<td>2025</td>
+<td>PIT</td>
+<td>177</td>
+<td>177</td>
+<td>24.11</td>
+<td class="metric-good">0.14</td>
+<td>38.79</td>
+<td class="metric-bad">0.22</td>
+<td>-14.68</td>
+<td>-0.04</td>
+</tr>
+<tr data-season="2025" data-team="NO">
+<td>2025</td>
+<td>NO</td>
+<td>176</td>
+<td>182</td>
+<td>-58.19</td>
+<td class="metric-bad">-0.33</td>
+<td>-41.21</td>
+<td class="metric-good">-0.23</td>
+<td>-16.98</td>
+<td>-0.05</td>
+</tr>
+<tr data-season="2025" data-team="ATL">
+<td>2025</td>
+<td>ATL</td>
+<td>183</td>
+<td>177</td>
+<td>-17.78</td>
+<td class="metric-bad">-0.10</td>
+<td>4.48</td>
+<td class="metric-bad">0.03</td>
+<td>-22.26</td>
+<td>-0.06</td>
+</tr>
+<tr data-season="2025" data-team="TB">
+<td>2025</td>
+<td>TB</td>
+<td>180</td>
+<td>179</td>
+<td>4.33</td>
+<td class="metric-good">0.02</td>
+<td>40.50</td>
+<td class="metric-bad">0.23</td>
+<td>-36.17</td>
+<td>-0.10</td>
+</tr>
+<tr data-season="2025" data-team="DAL">
+<td>2025</td>
+<td>DAL</td>
+<td>177</td>
+<td>177</td>
+<td>94.01</td>
+<td class="metric-good">0.53</td>
+<td>131.09</td>
+<td class="metric-bad">0.74</td>
+<td>-37.08</td>
+<td>-0.10</td>
+</tr>
+<tr data-season="2025" data-team="CIN">
+<td>2025</td>
+<td>CIN</td>
+<td>179</td>
+<td>176</td>
+<td>41.31</td>
+<td class="metric-good">0.23</td>
+<td>85.26</td>
+<td class="metric-bad">0.48</td>
+<td>-43.94</td>
+<td>-0.12</td>
+</tr>
+<tr data-season="2025" data-team="CLE">
+<td>2025</td>
+<td>CLE</td>
+<td>195</td>
+<td>197</td>
+<td>-139.22</td>
+<td class="metric-bad">-0.71</td>
+<td>-70.62</td>
+<td class="metric-good">-0.36</td>
+<td>-68.60</td>
+<td>-0.17</td>
+</tr>
+<tr data-season="2025" data-team="NYG">
+<td>2025</td>
+<td>NYG</td>
+<td>170</td>
+<td>180</td>
+<td>7.38</td>
+<td class="metric-good">0.04</td>
+<td>72.83</td>
+<td class="metric-bad">0.40</td>
+<td>-65.45</td>
+<td>-0.19</td>
+</tr>
+<tr data-season="2025" data-team="CAR">
+<td>2025</td>
+<td>CAR</td>
+<td>167</td>
+<td>163</td>
+<td>-31.99</td>
+<td class="metric-bad">-0.19</td>
+<td>34.39</td>
+<td class="metric-bad">0.21</td>
+<td>-66.38</td>
+<td>-0.20</td>
+</tr>
+<tr data-season="2025" data-team="MIA">
+<td>2025</td>
+<td>MIA</td>
+<td>176</td>
+<td>174</td>
+<td>-21.43</td>
+<td class="metric-bad">-0.12</td>
+<td>59.42</td>
+<td class="metric-bad">0.34</td>
+<td>-80.85</td>
+<td>-0.23</td>
+</tr>
+<tr data-season="2025" data-team="ARI">
+<td>2025</td>
+<td>ARI</td>
+<td>172</td>
+<td>180</td>
+<td>-14.40</td>
+<td class="metric-bad">-0.08</td>
+<td>90.99</td>
+<td class="metric-bad">0.51</td>
+<td>-105.39</td>
+<td>-0.30</td>
+</tr>
+<tr data-season="2025" data-team="WAS">
+<td>2025</td>
+<td>WAS</td>
+<td>166</td>
+<td>169</td>
+<td>9.87</td>
+<td class="metric-good">0.06</td>
+<td>113.43</td>
+<td class="metric-bad">0.67</td>
+<td>-103.56</td>
+<td>-0.31</td>
+</tr>
+<tr data-season="2025" data-team="LV">
+<td>2025</td>
+<td>LV</td>
+<td>181</td>
+<td>177</td>
+<td>-126.87</td>
+<td class="metric-bad">-0.70</td>
+<td>1.50</td>
+<td class="metric-bad">0.01</td>
+<td>-128.37</td>
+<td>-0.36</td>
+</tr>
+<tr data-season="2025" data-team="TEN">
+<td>2025</td>
+<td>TEN</td>
+<td>181</td>
+<td>184</td>
+<td>-113.60</td>
+<td class="metric-bad">-0.63</td>
+<td>74.19</td>
+<td class="metric-bad">0.40</td>
+<td>-187.79</td>
+<td>-0.51</td>
+</tr>
+<tr data-season="2025" data-team="NYJ">
+<td>2025</td>
+<td>NYJ</td>
+<td>181</td>
+<td>186</td>
+<td>-102.07</td>
+<td class="metric-bad">-0.56</td>
+<td>132.18</td>
+<td class="metric-bad">0.71</td>
+<td>-234.25</td>
+<td>-0.64</td>
 </tr>
 <tr data-season="2026" data-team="SF">
 <td>2026</td>
 <td>SF</td>
 <td>153</td>
-<td>52</td>
-<td>123.5</td>
-<td>0.8</td>
-</tr>
-<tr data-season="2026" data-team="BUF">
-<td>2026</td>
-<td>BUF</td>
-<td>159</td>
-<td>52</td>
-<td>123.6</td>
-<td>0.8</td>
-</tr>
-<tr data-season="2026" data-team="CIN">
-<td>2026</td>
-<td>CIN</td>
-<td>163</td>
-<td>51</td>
-<td>94.9</td>
-<td>0.6</td>
-</tr>
-<tr data-season="2026" data-team="DET">
-<td>2026</td>
-<td>DET</td>
-<td>160</td>
-<td>48</td>
-<td>80.1</td>
-<td>0.5</td>
+<td>157</td>
+<td>123.52</td>
+<td class="metric-good">0.81</td>
+<td>-30.47</td>
+<td class="metric-good">-0.19</td>
+<td>153.99</td>
+<td>0.50</td>
 </tr>
 <tr data-season="2026" data-team="KC">
 <td>2026</td>
 <td>KC</td>
 <td>159</td>
-<td>41</td>
-<td>58.0</td>
-<td>0.4</td>
-</tr>
-<tr data-season="2026" data-team="CHI">
-<td>2026</td>
-<td>CHI</td>
-<td>172</td>
-<td>47</td>
-<td>55.2</td>
-<td>0.3</td>
+<td>156</td>
+<td>58.04</td>
+<td class="metric-good">0.37</td>
+<td>-88.96</td>
+<td class="metric-good">-0.57</td>
+<td>147.00</td>
+<td>0.47</td>
 </tr>
 <tr data-season="2026" data-team="JAX">
 <td>2026</td>
 <td>JAX</td>
 <td>162</td>
-<td>43</td>
-<td>51.2</td>
-<td>0.3</td>
+<td>163</td>
+<td>51.19</td>
+<td class="metric-good">0.32</td>
+<td>-66.87</td>
+<td class="metric-good">-0.41</td>
+<td>118.06</td>
+<td>0.36</td>
 </tr>
-<tr data-season="2026" data-team="CAR">
+<tr data-season="2026" data-team="BUF">
 <td>2026</td>
-<td>CAR</td>
-<td>170</td>
-<td>51</td>
-<td>49.7</td>
-<td>0.3</td>
-</tr>
-<tr data-season="2026" data-team="LA">
-<td>2026</td>
-<td>LA</td>
-<td>154</td>
-<td>39</td>
-<td>33.6</td>
-<td>0.2</td>
-</tr>
-<tr data-season="2026" data-team="GB">
-<td>2026</td>
-<td>GB</td>
-<td>164</td>
-<td>41</td>
-<td>26.2</td>
-<td>0.2</td>
+<td>BUF</td>
+<td>159</td>
+<td>159</td>
+<td>123.58</td>
+<td class="metric-good">0.78</td>
+<td>16.23</td>
+<td class="metric-bad">0.10</td>
+<td>107.35</td>
+<td>0.34</td>
 </tr>
 <tr data-season="2026" data-team="SEA">
 <td>2026</td>
 <td>SEA</td>
 <td>159</td>
-<td>40</td>
-<td>22.0</td>
-<td>0.1</td>
+<td>157</td>
+<td>22.02</td>
+<td class="metric-good">0.14</td>
+<td>-72.85</td>
+<td class="metric-good">-0.46</td>
+<td>94.87</td>
+<td>0.30</td>
 </tr>
-<tr data-season="2026" data-team="NO">
+<tr data-season="2026" data-team="LA">
 <td>2026</td>
-<td>NO</td>
-<td>167</td>
-<td>41</td>
-<td>14.3</td>
-<td>0.1</td>
+<td>LA</td>
+<td>154</td>
+<td>149</td>
+<td>33.60</td>
+<td class="metric-good">0.22</td>
+<td>-48.98</td>
+<td class="metric-good">-0.33</td>
+<td>82.58</td>
+<td>0.27</td>
+</tr>
+<tr data-season="2026" data-team="DET">
+<td>2026</td>
+<td>DET</td>
+<td>160</td>
+<td>161</td>
+<td>80.06</td>
+<td class="metric-good">0.50</td>
+<td>15.87</td>
+<td class="metric-bad">0.10</td>
+<td>64.19</td>
+<td>0.20</td>
+</tr>
+<tr data-season="2026" data-team="CHI">
+<td>2026</td>
+<td>CHI</td>
+<td>172</td>
+<td>164</td>
+<td>55.20</td>
+<td class="metric-good">0.32</td>
+<td>-9.64</td>
+<td class="metric-good">-0.06</td>
+<td>64.84</td>
+<td>0.19</td>
+</tr>
+<tr data-season="2026" data-team="CIN">
+<td>2026</td>
+<td>CIN</td>
+<td>163</td>
+<td>166</td>
+<td>94.95</td>
+<td class="metric-good">0.58</td>
+<td>39.35</td>
+<td class="metric-bad">0.24</td>
+<td>55.59</td>
+<td>0.17</td>
+</tr>
+<tr data-season="2026" data-team="GB">
+<td>2026</td>
+<td>GB</td>
+<td>164</td>
+<td>166</td>
+<td>26.16</td>
+<td class="metric-good">0.16</td>
+<td>-12.37</td>
+<td class="metric-good">-0.07</td>
+<td>38.53</td>
+<td>0.12</td>
 </tr>
 <tr data-season="2026" data-team="HOU">
 <td>2026</td>
 <td>HOU</td>
 <td>168</td>
-<td>35</td>
-<td>6.4</td>
-<td>0.0</td>
+<td>167</td>
+<td>6.35</td>
+<td class="metric-good">0.04</td>
+<td>-21.80</td>
+<td class="metric-good">-0.13</td>
+<td>28.15</td>
+<td>0.08</td>
 </tr>
 <tr data-season="2026" data-team="DEN">
 <td>2026</td>
 <td>DEN</td>
 <td>169</td>
-<td>36</td>
-<td>-0.4</td>
-<td>-0.0</td>
-</tr>
-<tr data-season="2026" data-team="NYG">
-<td>2026</td>
-<td>NYG</td>
-<td>167</td>
-<td>34</td>
-<td>-2.4</td>
-<td>-0.0</td>
-</tr>
-<tr data-season="2026" data-team="LV">
-<td>2026</td>
-<td>LV</td>
-<td>163</td>
-<td>35</td>
-<td>-5.5</td>
-<td>-0.0</td>
-</tr>
-<tr data-season="2026" data-team="NYJ">
-<td>2026</td>
-<td>NYJ</td>
-<td>160</td>
-<td>31</td>
-<td>-7.9</td>
-<td>-0.0</td>
-</tr>
-<tr data-season="2026" data-team="TEN">
-<td>2026</td>
-<td>TEN</td>
-<td>151</td>
-<td>30</td>
-<td>-13.8</td>
-<td>-0.1</td>
-</tr>
-<tr data-season="2026" data-team="NE">
-<td>2026</td>
-<td>NE</td>
-<td>164</td>
-<td>35</td>
-<td>-15.6</td>
-<td>-0.1</td>
-</tr>
-<tr data-season="2026" data-team="WAS">
-<td>2026</td>
-<td>WAS</td>
-<td>167</td>
-<td>31</td>
-<td>-16.7</td>
-<td>-0.1</td>
-</tr>
-<tr data-season="2026" data-team="BAL">
-<td>2026</td>
-<td>BAL</td>
-<td>190</td>
-<td>38</td>
-<td>-29.8</td>
-<td>-0.2</td>
-</tr>
-<tr data-season="2026" data-team="TB">
-<td>2026</td>
-<td>TB</td>
 <td>165</td>
-<td>33</td>
-<td>-34.9</td>
-<td>-0.2</td>
+<td>-0.36</td>
+<td class="metric-bad">-0.00</td>
+<td>-17.07</td>
+<td class="metric-good">-0.10</td>
+<td>16.71</td>
+<td>0.05</td>
 </tr>
-<tr data-season="2026" data-team="CLE">
+<tr data-season="2026" data-team="DAL">
 <td>2026</td>
-<td>CLE</td>
-<td>172</td>
-<td>27</td>
-<td>-43.4</td>
-<td>-0.3</td>
+<td>DAL</td>
+<td>150</td>
+<td>155</td>
+<td>121.43</td>
+<td class="metric-good">0.81</td>
+<td>108.16</td>
+<td class="metric-bad">0.70</td>
+<td>13.27</td>
+<td>0.04</td>
 </tr>
-<tr data-season="2026" data-team="IND">
+<tr data-season="2026" data-team="CAR">
 <td>2026</td>
-<td>IND</td>
-<td>169</td>
-<td>30</td>
-<td>-50.6</td>
-<td>-0.3</td>
-</tr>
-<tr data-season="2026" data-team="ATL">
-<td>2026</td>
-<td>ATL</td>
-<td>168</td>
-<td>29</td>
-<td>-66.3</td>
-<td>-0.4</td>
-</tr>
-<tr data-season="2026" data-team="PHI">
-<td>2026</td>
-<td>PHI</td>
-<td>163</td>
-<td>30</td>
-<td>-65.0</td>
-<td>-0.4</td>
-</tr>
-<tr data-season="2026" data-team="PIT">
-<td>2026</td>
-<td>PIT</td>
-<td>168</td>
-<td>24</td>
-<td>-72.1</td>
-<td>-0.4</td>
-</tr>
-<tr data-season="2026" data-team="MIA">
-<td>2026</td>
-<td>MIA</td>
-<td>149</td>
-<td>22</td>
-<td>-64.5</td>
-<td>-0.4</td>
+<td>CAR</td>
+<td>170</td>
+<td>170</td>
+<td>49.66</td>
+<td class="metric-good">0.29</td>
+<td>35.00</td>
+<td class="metric-bad">0.21</td>
+<td>14.66</td>
+<td>0.04</td>
 </tr>
 <tr data-season="2026" data-team="MIN">
 <td>2026</td>
 <td>MIN</td>
 <td>163</td>
-<td>26</td>
-<td>-76.3</td>
-<td>-0.5</td>
+<td>159</td>
+<td>-76.33</td>
+<td class="metric-bad">-0.47</td>
+<td>-80.30</td>
+<td class="metric-good">-0.51</td>
+<td>3.97</td>
+<td>0.01</td>
+</tr>
+<tr data-season="2026" data-team="NO">
+<td>2026</td>
+<td>NO</td>
+<td>167</td>
+<td>171</td>
+<td>14.29</td>
+<td class="metric-good">0.09</td>
+<td>12.16</td>
+<td class="metric-bad">0.07</td>
+<td>2.14</td>
+<td>0.01</td>
+</tr>
+<tr data-season="2026" data-team="PIT">
+<td>2026</td>
+<td>PIT</td>
+<td>168</td>
+<td>168</td>
+<td>-72.08</td>
+<td class="metric-bad">-0.43</td>
+<td>-62.42</td>
+<td class="metric-good">-0.37</td>
+<td>-9.66</td>
+<td>-0.03</td>
+</tr>
+<tr data-season="2026" data-team="TB">
+<td>2026</td>
+<td>TB</td>
+<td>165</td>
+<td>165</td>
+<td>-34.90</td>
+<td class="metric-bad">-0.21</td>
+<td>-23.49</td>
+<td class="metric-good">-0.14</td>
+<td>-11.41</td>
+<td>-0.03</td>
+</tr>
+<tr data-season="2026" data-team="CLE">
+<td>2026</td>
+<td>CLE</td>
+<td>172</td>
+<td>172</td>
+<td>-43.43</td>
+<td class="metric-bad">-0.25</td>
+<td>-23.82</td>
+<td class="metric-good">-0.14</td>
+<td>-19.61</td>
+<td>-0.06</td>
+</tr>
+<tr data-season="2026" data-team="NYJ">
+<td>2026</td>
+<td>NYJ</td>
+<td>160</td>
+<td>159</td>
+<td>-7.94</td>
+<td class="metric-bad">-0.05</td>
+<td>12.73</td>
+<td class="metric-bad">0.08</td>
+<td>-20.68</td>
+<td>-0.06</td>
+</tr>
+<tr data-season="2026" data-team="NYG">
+<td>2026</td>
+<td>NYG</td>
+<td>167</td>
+<td>165</td>
+<td>-2.40</td>
+<td class="metric-bad">-0.01</td>
+<td>25.42</td>
+<td class="metric-bad">0.15</td>
+<td>-27.82</td>
+<td>-0.08</td>
+</tr>
+<tr data-season="2026" data-team="WAS">
+<td>2026</td>
+<td>WAS</td>
+<td>167</td>
+<td>168</td>
+<td>-16.73</td>
+<td class="metric-bad">-0.10</td>
+<td>14.70</td>
+<td class="metric-bad">0.09</td>
+<td>-31.43</td>
+<td>-0.09</td>
+</tr>
+<tr data-season="2026" data-team="NE">
+<td>2026</td>
+<td>NE</td>
+<td>164</td>
+<td>164</td>
+<td>-15.62</td>
+<td class="metric-bad">-0.10</td>
+<td>15.26</td>
+<td class="metric-bad">0.09</td>
+<td>-30.88</td>
+<td>-0.09</td>
+</tr>
+<tr data-season="2026" data-team="BAL">
+<td>2026</td>
+<td>BAL</td>
+<td>190</td>
+<td>183</td>
+<td>-29.75</td>
+<td class="metric-bad">-0.16</td>
+<td>10.79</td>
+<td class="metric-bad">0.06</td>
+<td>-40.54</td>
+<td>-0.11</td>
+</tr>
+<tr data-season="2026" data-team="IND">
+<td>2026</td>
+<td>IND</td>
+<td>169</td>
+<td>167</td>
+<td>-50.65</td>
+<td class="metric-bad">-0.30</td>
+<td>7.05</td>
+<td class="metric-bad">0.04</td>
+<td>-57.70</td>
+<td>-0.17</td>
+</tr>
+<tr data-season="2026" data-team="ATL">
+<td>2026</td>
+<td>ATL</td>
+<td>168</td>
+<td>166</td>
+<td>-66.29</td>
+<td class="metric-bad">-0.39</td>
+<td>6.13</td>
+<td class="metric-bad">0.04</td>
+<td>-72.42</td>
+<td>-0.22</td>
+</tr>
+<tr data-season="2026" data-team="LV">
+<td>2026</td>
+<td>LV</td>
+<td>163</td>
+<td>162</td>
+<td>-5.55</td>
+<td class="metric-bad">-0.03</td>
+<td>75.79</td>
+<td class="metric-bad">0.47</td>
+<td>-81.34</td>
+<td>-0.25</td>
 </tr>
 <tr data-season="2026" data-team="LAC">
 <td>2026</td>
 <td>LAC</td>
 <td>164</td>
-<td>26</td>
-<td>-77.3</td>
-<td>-0.5</td>
+<td>169</td>
+<td>-77.27</td>
+<td class="metric-bad">-0.47</td>
+<td>22.10</td>
+<td class="metric-bad">0.13</td>
+<td>-99.37</td>
+<td>-0.30</td>
+</tr>
+<tr data-season="2026" data-team="TEN">
+<td>2026</td>
+<td>TEN</td>
+<td>151</td>
+<td>158</td>
+<td>-13.84</td>
+<td class="metric-bad">-0.09</td>
+<td>81.87</td>
+<td class="metric-bad">0.52</td>
+<td>-95.71</td>
+<td>-0.31</td>
+</tr>
+<tr data-season="2026" data-team="PHI">
+<td>2026</td>
+<td>PHI</td>
+<td>163</td>
+<td>168</td>
+<td>-65.03</td>
+<td class="metric-bad">-0.40</td>
+<td>52.60</td>
+<td class="metric-bad">0.31</td>
+<td>-117.63</td>
+<td>-0.36</td>
+</tr>
+<tr data-season="2026" data-team="MIA">
+<td>2026</td>
+<td>MIA</td>
+<td>149</td>
+<td>156</td>
+<td>-64.50</td>
+<td class="metric-bad">-0.43</td>
+<td>63.17</td>
+<td class="metric-bad">0.40</td>
+<td>-127.67</td>
+<td>-0.42</td>
 </tr>
 <tr data-season="2026" data-team="ARI">
 <td>2026</td>
 <td>ARI</td>
 <td>168</td>
-<td>27</td>
-<td>-80.3</td>
-<td>-0.5</td>
+<td>165</td>
+<td>-80.28</td>
+<td class="metric-bad">-0.48</td>
+<td>81.73</td>
+<td class="metric-bad">0.50</td>
+<td>-162.02</td>
+<td>-0.49</td>
 </tr>
 </tbody>
 </table>
@@ -573,13 +1697,13 @@ Team
 </div>
 </div>
 </div>
-<div class="report-tab-panel" id="offense-panel" role="tabpanel">
-<div class="section level2" id="offense">
+<div id="offense-panel" class="report-tab-panel" role="tabpanel">
+<div id="offense" class="section level2">
 <h2>Offense</h2>
-<p>The offense table and chart compare actual touchdown and field-goal
-production with expected production. Use the year and team filters in
-the table.</p>
-<div class="filter-table-shell" id="offense-table-shell">
+<p>The offense table compares actual touchdown and field-goal production
+with expected production. Use the year and team filters in the
+table.</p>
+<div id="offense-table-shell" class="filter-table-shell">
 <div class="table-filter">
 <strong>Filter offensive results</strong>
 <label for="offense-table-year">
@@ -631,18 +1755,18 @@ Team
 </select>
 </label>
 </div>
-<table class="filter-table" id="offense-table">
+<table id="offense-table" class="filter-table">
 <thead>
 <tr>
 <th>season</th>
 <th>team</th>
-<th>drives</th>
-<th>offensive_tds</th>
+<th>Offensive Drives</th>
+<th>Offensive TDs</th>
 <th>expected_offensive_tds</th>
 <th>fg_makes</th>
 <th>expected_fg_makes</th>
-<th>offense_points_over_expected</th>
-<th>offense_points_over_expected_per_drive</th>
+<th>Points Scored Over Expected</th>
+<th>Points Scored Over Expected / Drive</th>
 </tr>
 </thead>
 <tbody>
@@ -651,1408 +1775,1408 @@ Team
 <td>SF</td>
 <td>179</td>
 <td>60</td>
-<td>39.4</td>
+<td>39.41</td>
 <td>21</td>
-<td>26.3</td>
-<td>129.4</td>
-<td>0.7</td>
+<td>26.34</td>
+<td>129.41</td>
+<td>0.72</td>
 </tr>
 <tr data-season="2023" data-team="BAL">
 <td>2023</td>
 <td>BAL</td>
 <td>198</td>
 <td>53</td>
-<td>44.1</td>
+<td>44.08</td>
 <td>32</td>
-<td>31.5</td>
-<td>63.0</td>
-<td>0.3</td>
+<td>31.53</td>
+<td>62.99</td>
+<td>0.32</td>
 </tr>
 <tr data-season="2023" data-team="DAL">
 <td>2023</td>
 <td>DAL</td>
 <td>170</td>
 <td>50</td>
-<td>37.6</td>
+<td>37.64</td>
 <td>36</td>
-<td>26.2</td>
-<td>106.1</td>
-<td>0.6</td>
+<td>26.23</td>
+<td>106.12</td>
+<td>0.62</td>
 </tr>
 <tr data-season="2023" data-team="BUF">
 <td>2023</td>
 <td>BUF</td>
 <td>181</td>
 <td>51</td>
-<td>37.3</td>
+<td>37.34</td>
 <td>24</td>
-<td>27.5</td>
-<td>87.6</td>
-<td>0.5</td>
+<td>27.48</td>
+<td>87.62</td>
+<td>0.48</td>
 </tr>
 <tr data-season="2023" data-team="MIA">
 <td>2023</td>
 <td>MIA</td>
 <td>186</td>
 <td>57</td>
-<td>41.5</td>
+<td>41.49</td>
 <td>24</td>
-<td>26.4</td>
-<td>101.0</td>
-<td>0.5</td>
+<td>26.41</td>
+<td>100.99</td>
+<td>0.54</td>
 </tr>
 <tr data-season="2023" data-team="KC">
 <td>2023</td>
 <td>KC</td>
 <td>179</td>
 <td>37</td>
-<td>38.3</td>
+<td>38.34</td>
 <td>33</td>
-<td>26.3</td>
-<td>-0.7</td>
-<td>-0.0</td>
+<td>26.27</td>
+<td>-0.74</td>
+<td>-0.00</td>
 </tr>
 <tr data-season="2023" data-team="LA">
 <td>2023</td>
 <td>LA</td>
 <td>185</td>
 <td>44</td>
-<td>39.9</td>
+<td>39.86</td>
 <td>32</td>
-<td>29.1</td>
-<td>51.5</td>
-<td>0.3</td>
+<td>29.11</td>
+<td>51.53</td>
+<td>0.28</td>
 </tr>
 <tr data-season="2023" data-team="DET">
 <td>2023</td>
 <td>DET</td>
 <td>187</td>
 <td>57</td>
-<td>43.0</td>
+<td>43.04</td>
 <td>19</td>
-<td>29.6</td>
-<td>63.1</td>
-<td>0.3</td>
+<td>29.64</td>
+<td>63.06</td>
+<td>0.34</td>
 </tr>
 <tr data-season="2023" data-team="NO">
 <td>2023</td>
 <td>NO</td>
 <td>195</td>
 <td>41</td>
-<td>45.3</td>
+<td>45.27</td>
 <td>30</td>
-<td>32.4</td>
-<td>-31.5</td>
-<td>-0.2</td>
-</tr>
-<tr data-season="2023" data-team="CLE">
-<td>2023</td>
-<td>CLE</td>
-<td>224</td>
-<td>39</td>
-<td>51.6</td>
-<td>34</td>
-<td>35.7</td>
-<td>-100.8</td>
-<td>-0.4</td>
-</tr>
-<tr data-season="2023" data-team="HOU">
-<td>2023</td>
-<td>HOU</td>
-<td>191</td>
-<td>37</td>
-<td>41.6</td>
-<td>34</td>
-<td>29.8</td>
-<td>-24.0</td>
-<td>-0.1</td>
+<td>32.37</td>
+<td>-31.49</td>
+<td>-0.16</td>
 </tr>
 <tr data-season="2023" data-team="GB">
 <td>2023</td>
 <td>GB</td>
 <td>174</td>
 <td>42</td>
-<td>38.8</td>
+<td>38.79</td>
 <td>27</td>
-<td>26.8</td>
-<td>26.6</td>
-<td>0.2</td>
+<td>26.78</td>
+<td>26.64</td>
+<td>0.15</td>
+</tr>
+<tr data-season="2023" data-team="CLE">
+<td>2023</td>
+<td>CLE</td>
+<td>224</td>
+<td>39</td>
+<td>51.56</td>
+<td>34</td>
+<td>35.70</td>
+<td>-100.79</td>
+<td>-0.45</td>
+</tr>
+<tr data-season="2023" data-team="HOU">
+<td>2023</td>
+<td>HOU</td>
+<td>191</td>
+<td>37</td>
+<td>41.55</td>
+<td>34</td>
+<td>29.77</td>
+<td>-24.03</td>
+<td>-0.13</td>
 </tr>
 <tr data-season="2023" data-team="MIN">
 <td>2023</td>
 <td>MIN</td>
 <td>179</td>
 <td>37</td>
-<td>38.3</td>
+<td>38.26</td>
 <td>24</td>
-<td>27.4</td>
-<td>-13.7</td>
-<td>-0.1</td>
+<td>27.37</td>
+<td>-13.74</td>
+<td>-0.08</td>
 </tr>
 <tr data-season="2023" data-team="PHI">
 <td>2023</td>
 <td>PHI</td>
 <td>177</td>
 <td>46</td>
-<td>35.8</td>
+<td>35.80</td>
 <td>30</td>
-<td>25.6</td>
-<td>76.1</td>
-<td>0.4</td>
+<td>25.62</td>
+<td>76.05</td>
+<td>0.43</td>
 </tr>
 <tr data-season="2023" data-team="JAX">
 <td>2023</td>
 <td>JAX</td>
 <td>195</td>
 <td>39</td>
-<td>44.2</td>
+<td>44.18</td>
 <td>30</td>
-<td>30.4</td>
-<td>-32.6</td>
-<td>-0.2</td>
+<td>30.41</td>
+<td>-32.64</td>
+<td>-0.17</td>
 </tr>
 <tr data-season="2023" data-team="IND">
 <td>2023</td>
 <td>IND</td>
 <td>196</td>
 <td>37</td>
-<td>41.9</td>
+<td>41.86</td>
 <td>33</td>
-<td>30.4</td>
-<td>-20.4</td>
-<td>-0.1</td>
+<td>30.41</td>
+<td>-20.37</td>
+<td>-0.10</td>
 </tr>
 <tr data-season="2023" data-team="TB">
 <td>2023</td>
 <td>TB</td>
 <td>183</td>
 <td>36</td>
-<td>41.1</td>
+<td>41.11</td>
 <td>29</td>
-<td>28.3</td>
-<td>-41.3</td>
-<td>-0.2</td>
-</tr>
-<tr data-season="2023" data-team="PIT">
-<td>2023</td>
-<td>PIT</td>
-<td>194</td>
-<td>29</td>
-<td>39.9</td>
-<td>29</td>
-<td>27.8</td>
-<td>-79.3</td>
-<td>-0.4</td>
+<td>28.32</td>
+<td>-41.28</td>
+<td>-0.23</td>
 </tr>
 <tr data-season="2023" data-team="ATL">
 <td>2023</td>
 <td>ATL</td>
 <td>196</td>
 <td>31</td>
-<td>42.6</td>
+<td>42.56</td>
 <td>32</td>
-<td>30.1</td>
-<td>-77.3</td>
-<td>-0.4</td>
+<td>30.07</td>
+<td>-77.29</td>
+<td>-0.39</td>
+</tr>
+<tr data-season="2023" data-team="PIT">
+<td>2023</td>
+<td>PIT</td>
+<td>194</td>
+<td>29</td>
+<td>39.86</td>
+<td>29</td>
+<td>27.76</td>
+<td>-79.28</td>
+<td>-0.41</td>
 </tr>
 <tr data-season="2023" data-team="CIN">
 <td>2023</td>
 <td>CIN</td>
 <td>188</td>
 <td>39</td>
-<td>40.4</td>
+<td>40.38</td>
 <td>26</td>
-<td>27.8</td>
-<td>-13.4</td>
-<td>-0.1</td>
+<td>27.83</td>
+<td>-13.43</td>
+<td>-0.07</td>
 </tr>
 <tr data-season="2023" data-team="CHI">
 <td>2023</td>
 <td>CHI</td>
 <td>185</td>
 <td>35</td>
-<td>41.0</td>
+<td>40.99</td>
 <td>35</td>
-<td>28.5</td>
-<td>-31.4</td>
-<td>-0.2</td>
+<td>28.51</td>
+<td>-31.39</td>
+<td>-0.17</td>
 </tr>
 <tr data-season="2023" data-team="TEN">
 <td>2023</td>
 <td>TEN</td>
 <td>181</td>
 <td>30</td>
-<td>37.6</td>
+<td>37.59</td>
 <td>29</td>
-<td>26.8</td>
-<td>-56.9</td>
-<td>-0.3</td>
+<td>26.78</td>
+<td>-56.86</td>
+<td>-0.31</td>
 </tr>
 <tr data-season="2023" data-team="LAC">
 <td>2023</td>
 <td>LAC</td>
 <td>190</td>
 <td>35</td>
-<td>40.6</td>
+<td>40.62</td>
 <td>31</td>
-<td>29.3</td>
-<td>-42.5</td>
-<td>-0.2</td>
+<td>29.28</td>
+<td>-42.49</td>
+<td>-0.22</td>
 </tr>
 <tr data-season="2023" data-team="LV">
 <td>2023</td>
 <td>LV</td>
 <td>179</td>
 <td>31</td>
-<td>40.4</td>
+<td>40.36</td>
 <td>26</td>
-<td>29.0</td>
-<td>-75.2</td>
-<td>-0.4</td>
-</tr>
-<tr data-season="2023" data-team="SEA">
-<td>2023</td>
-<td>SEA</td>
-<td>178</td>
-<td>34</td>
-<td>38.5</td>
-<td>35</td>
-<td>27.3</td>
-<td>-6.9</td>
-<td>-0.0</td>
+<td>28.99</td>
+<td>-75.15</td>
+<td>-0.42</td>
 </tr>
 <tr data-season="2023" data-team="NE">
 <td>2023</td>
 <td>NE</td>
 <td>203</td>
 <td>25</td>
-<td>41.4</td>
+<td>41.43</td>
 <td>16</td>
-<td>28.9</td>
-<td>-137.9</td>
-<td>-0.7</td>
+<td>28.87</td>
+<td>-137.89</td>
+<td>-0.68</td>
+</tr>
+<tr data-season="2023" data-team="SEA">
+<td>2023</td>
+<td>SEA</td>
+<td>178</td>
+<td>34</td>
+<td>38.51</td>
+<td>35</td>
+<td>27.34</td>
+<td>-6.92</td>
+<td>-0.04</td>
 </tr>
 <tr data-season="2023" data-team="DEN">
 <td>2023</td>
 <td>DEN</td>
 <td>188</td>
 <td>36</td>
-<td>42.5</td>
+<td>42.51</td>
 <td>30</td>
-<td>28.4</td>
-<td>-45.3</td>
-<td>-0.2</td>
-</tr>
-<tr data-season="2023" data-team="ARI">
-<td>2023</td>
-<td>ARI</td>
-<td>181</td>
-<td>35</td>
-<td>40.0</td>
-<td>28</td>
-<td>28.1</td>
-<td>-34.7</td>
-<td>-0.2</td>
+<td>28.38</td>
+<td>-45.31</td>
+<td>-0.24</td>
 </tr>
 <tr data-season="2023" data-team="NYJ">
 <td>2023</td>
 <td>NYJ</td>
 <td>208</td>
 <td>18</td>
-<td>44.4</td>
+<td>44.44</td>
 <td>36</td>
-<td>32.9</td>
-<td>-185.4</td>
-<td>-0.9</td>
+<td>32.93</td>
+<td>-185.39</td>
+<td>-0.89</td>
+</tr>
+<tr data-season="2023" data-team="ARI">
+<td>2023</td>
+<td>ARI</td>
+<td>181</td>
+<td>35</td>
+<td>40.03</td>
+<td>28</td>
+<td>28.12</td>
+<td>-34.71</td>
+<td>-0.19</td>
 </tr>
 <tr data-season="2023" data-team="WAS">
 <td>2023</td>
 <td>WAS</td>
 <td>197</td>
 <td>39</td>
-<td>41.2</td>
+<td>41.23</td>
 <td>19</td>
-<td>28.2</td>
-<td>-39.3</td>
-<td>-0.2</td>
+<td>28.24</td>
+<td>-39.26</td>
+<td>-0.20</td>
 </tr>
 <tr data-season="2023" data-team="CAR">
 <td>2023</td>
 <td>CAR</td>
 <td>180</td>
 <td>20</td>
-<td>37.9</td>
+<td>37.88</td>
 <td>25</td>
-<td>26.6</td>
-<td>-127.8</td>
-<td>-0.7</td>
+<td>26.61</td>
+<td>-127.79</td>
+<td>-0.71</td>
 </tr>
 <tr data-season="2023" data-team="NYG">
 <td>2023</td>
 <td>NYG</td>
 <td>199</td>
 <td>25</td>
-<td>42.9</td>
+<td>42.87</td>
 <td>22</td>
-<td>31.1</td>
-<td>-138.8</td>
-<td>-0.7</td>
+<td>31.09</td>
+<td>-138.79</td>
+<td>-0.70</td>
 </tr>
 <tr data-season="2024" data-team="DET">
 <td>2024</td>
 <td>DET</td>
 <td>182</td>
 <td>68</td>
-<td>43.3</td>
+<td>43.33</td>
 <td>26</td>
-<td>30.3</td>
-<td>155.2</td>
-<td>0.9</td>
+<td>30.33</td>
+<td>155.22</td>
+<td>0.85</td>
 </tr>
 <tr data-season="2024" data-team="BAL">
 <td>2024</td>
 <td>BAL</td>
 <td>183</td>
 <td>63</td>
-<td>39.2</td>
+<td>39.21</td>
 <td>22</td>
-<td>28.1</td>
-<td>158.3</td>
-<td>0.9</td>
+<td>28.14</td>
+<td>158.31</td>
+<td>0.87</td>
 </tr>
 <tr data-season="2024" data-team="PHI">
 <td>2024</td>
 <td>PHI</td>
 <td>182</td>
 <td>53</td>
-<td>40.3</td>
+<td>40.33</td>
 <td>28</td>
-<td>29.5</td>
-<td>93.1</td>
-<td>0.5</td>
+<td>29.45</td>
+<td>93.12</td>
+<td>0.51</td>
 </tr>
 <tr data-season="2024" data-team="BUF">
 <td>2024</td>
 <td>BUF</td>
 <td>173</td>
 <td>62</td>
-<td>41.6</td>
+<td>41.63</td>
 <td>24</td>
-<td>28.7</td>
-<td>130.4</td>
-<td>0.8</td>
+<td>28.70</td>
+<td>130.43</td>
+<td>0.75</td>
 </tr>
 <tr data-season="2024" data-team="GB">
 <td>2024</td>
 <td>GB</td>
 <td>181</td>
 <td>51</td>
-<td>42.6</td>
+<td>42.58</td>
 <td>32</td>
-<td>29.3</td>
-<td>68.0</td>
-<td>0.4</td>
+<td>29.34</td>
+<td>68.04</td>
+<td>0.38</td>
 </tr>
 <tr data-season="2024" data-team="TB">
 <td>2024</td>
 <td>TB</td>
 <td>181</td>
 <td>57</td>
-<td>39.7</td>
+<td>39.70</td>
 <td>30</td>
-<td>28.3</td>
-<td>117.8</td>
-<td>0.7</td>
+<td>28.34</td>
+<td>117.76</td>
+<td>0.65</td>
 </tr>
 <tr data-season="2024" data-team="MIN">
 <td>2024</td>
 <td>MIN</td>
 <td>192</td>
 <td>44</td>
-<td>43.2</td>
+<td>43.17</td>
 <td>35</td>
-<td>29.9</td>
-<td>24.5</td>
-<td>0.1</td>
+<td>29.88</td>
+<td>24.50</td>
+<td>0.13</td>
 </tr>
 <tr data-season="2024" data-team="LAC">
 <td>2024</td>
 <td>LAC</td>
 <td>183</td>
 <td>40</td>
-<td>40.5</td>
+<td>40.49</td>
 <td>39</td>
-<td>29.4</td>
-<td>16.6</td>
-<td>0.1</td>
+<td>29.42</td>
+<td>16.58</td>
+<td>0.09</td>
 </tr>
 <tr data-season="2024" data-team="WAS">
 <td>2024</td>
 <td>WAS</td>
 <td>176</td>
 <td>54</td>
-<td>40.1</td>
+<td>40.07</td>
 <td>34</td>
-<td>29.3</td>
-<td>116.9</td>
-<td>0.7</td>
-</tr>
-<tr data-season="2024" data-team="DEN">
-<td>2024</td>
-<td>DEN</td>
-<td>190</td>
-<td>42</td>
-<td>43.2</td>
-<td>31</td>
-<td>30.6</td>
-<td>-14.1</td>
-<td>-0.1</td>
+<td>29.32</td>
+<td>116.94</td>
+<td>0.66</td>
 </tr>
 <tr data-season="2024" data-team="KC">
 <td>2024</td>
 <td>KC</td>
 <td>169</td>
 <td>41</td>
-<td>36.9</td>
+<td>36.88</td>
 <td>32</td>
-<td>26.0</td>
-<td>44.4</td>
-<td>0.3</td>
+<td>26.05</td>
+<td>44.36</td>
+<td>0.26</td>
+</tr>
+<tr data-season="2024" data-team="DEN">
+<td>2024</td>
+<td>DEN</td>
+<td>190</td>
+<td>42</td>
+<td>43.23</td>
+<td>31</td>
+<td>30.60</td>
+<td>-14.05</td>
+<td>-0.07</td>
 </tr>
 <tr data-season="2024" data-team="CIN">
 <td>2024</td>
 <td>CIN</td>
 <td>181</td>
 <td>54</td>
-<td>39.6</td>
+<td>39.56</td>
 <td>25</td>
-<td>29.2</td>
-<td>97.9</td>
-<td>0.5</td>
+<td>29.20</td>
+<td>97.86</td>
+<td>0.54</td>
 </tr>
 <tr data-season="2024" data-team="ARI">
 <td>2024</td>
 <td>ARI</td>
 <td>168</td>
 <td>41</td>
-<td>37.0</td>
+<td>37.04</td>
 <td>34</td>
-<td>26.9</td>
-<td>43.7</td>
-<td>0.3</td>
+<td>26.93</td>
+<td>43.73</td>
+<td>0.26</td>
 </tr>
 <tr data-season="2024" data-team="SEA">
 <td>2024</td>
 <td>SEA</td>
 <td>185</td>
 <td>38</td>
-<td>39.1</td>
+<td>39.14</td>
 <td>26</td>
-<td>28.0</td>
-<td>-16.1</td>
-<td>-0.1</td>
+<td>28.01</td>
+<td>-16.09</td>
+<td>-0.09</td>
 </tr>
 <tr data-season="2024" data-team="MIA">
 <td>2024</td>
 <td>MIA</td>
 <td>182</td>
 <td>34</td>
-<td>40.1</td>
+<td>40.10</td>
 <td>37</td>
-<td>28.8</td>
-<td>-24.5</td>
-<td>-0.1</td>
+<td>28.78</td>
+<td>-24.46</td>
+<td>-0.13</td>
 </tr>
 <tr data-season="2024" data-team="SF">
 <td>2024</td>
 <td>SF</td>
 <td>175</td>
 <td>40</td>
-<td>37.4</td>
+<td>37.37</td>
 <td>33</td>
-<td>26.8</td>
-<td>46.2</td>
-<td>0.3</td>
+<td>26.82</td>
+<td>46.24</td>
+<td>0.26</td>
 </tr>
 <tr data-season="2024" data-team="PIT">
 <td>2024</td>
 <td>PIT</td>
 <td>190</td>
 <td>35</td>
-<td>43.4</td>
+<td>43.44</td>
 <td>41</td>
-<td>29.4</td>
-<td>-36.1</td>
-<td>-0.2</td>
+<td>29.43</td>
+<td>-36.06</td>
+<td>-0.19</td>
 </tr>
 <tr data-season="2024" data-team="ATL">
 <td>2024</td>
 <td>ATL</td>
 <td>171</td>
 <td>39</td>
-<td>37.2</td>
+<td>37.16</td>
 <td>29</td>
-<td>28.1</td>
-<td>33.4</td>
-<td>0.2</td>
+<td>28.06</td>
+<td>33.38</td>
+<td>0.20</td>
 </tr>
 <tr data-season="2024" data-team="IND">
 <td>2024</td>
 <td>IND</td>
 <td>194</td>
 <td>40</td>
-<td>43.6</td>
+<td>43.55</td>
 <td>31</td>
-<td>30.8</td>
-<td>-22.6</td>
-<td>-0.1</td>
+<td>30.84</td>
+<td>-22.56</td>
+<td>-0.12</td>
 </tr>
 <tr data-season="2024" data-team="NYJ">
 <td>2024</td>
 <td>NYJ</td>
 <td>173</td>
 <td>39</td>
-<td>37.1</td>
+<td>37.12</td>
 <td>20</td>
-<td>27.3</td>
-<td>3.1</td>
-<td>0.0</td>
-</tr>
-<tr data-season="2024" data-team="LA">
-<td>2024</td>
-<td>LA</td>
-<td>169</td>
-<td>37</td>
-<td>35.8</td>
-<td>29</td>
-<td>26.9</td>
-<td>14.6</td>
-<td>0.1</td>
+<td>27.25</td>
+<td>3.10</td>
+<td>0.02</td>
 </tr>
 <tr data-season="2024" data-team="HOU">
 <td>2024</td>
 <td>HOU</td>
 <td>193</td>
 <td>35</td>
-<td>45.2</td>
+<td>45.19</td>
 <td>36</td>
-<td>32.2</td>
-<td>-60.3</td>
-<td>-0.3</td>
+<td>32.19</td>
+<td>-60.25</td>
+<td>-0.31</td>
+</tr>
+<tr data-season="2024" data-team="LA">
+<td>2024</td>
+<td>LA</td>
+<td>169</td>
+<td>37</td>
+<td>35.78</td>
+<td>29</td>
+<td>26.88</td>
+<td>14.55</td>
+<td>0.09</td>
 </tr>
 <tr data-season="2024" data-team="CHI">
 <td>2024</td>
 <td>CHI</td>
 <td>182</td>
 <td>33</td>
-<td>41.1</td>
+<td>41.10</td>
 <td>21</td>
-<td>29.0</td>
-<td>-80.3</td>
-<td>-0.4</td>
+<td>29.04</td>
+<td>-80.25</td>
+<td>-0.44</td>
 </tr>
 <tr data-season="2024" data-team="NO">
 <td>2024</td>
 <td>NO</td>
 <td>181</td>
 <td>36</td>
-<td>42.3</td>
+<td>42.29</td>
 <td>27</td>
-<td>30.1</td>
-<td>-55.0</td>
-<td>-0.3</td>
+<td>30.14</td>
+<td>-54.96</td>
+<td>-0.30</td>
 </tr>
 <tr data-season="2024" data-team="LV">
 <td>2024</td>
 <td>LV</td>
 <td>191</td>
 <td>29</td>
-<td>43.2</td>
+<td>43.20</td>
 <td>34</td>
-<td>30.9</td>
-<td>-89.6</td>
-<td>-0.5</td>
+<td>30.92</td>
+<td>-89.63</td>
+<td>-0.47</td>
 </tr>
 <tr data-season="2024" data-team="DAL">
 <td>2024</td>
 <td>DAL</td>
 <td>189</td>
 <td>29</td>
-<td>42.4</td>
+<td>42.41</td>
 <td>40</td>
-<td>29.8</td>
-<td>-63.2</td>
-<td>-0.3</td>
-</tr>
-<tr data-season="2024" data-team="NE">
-<td>2024</td>
-<td>NE</td>
-<td>178</td>
-<td>29</td>
-<td>39.0</td>
-<td>26</td>
-<td>27.7</td>
-<td>-68.7</td>
-<td>-0.4</td>
+<td>29.84</td>
+<td>-63.24</td>
+<td>-0.33</td>
 </tr>
 <tr data-season="2024" data-team="TEN">
 <td>2024</td>
 <td>TEN</td>
 <td>191</td>
 <td>33</td>
-<td>41.3</td>
+<td>41.32</td>
 <td>25</td>
-<td>29.6</td>
-<td>-78.2</td>
-<td>-0.4</td>
+<td>29.63</td>
+<td>-78.16</td>
+<td>-0.41</td>
+</tr>
+<tr data-season="2024" data-team="NE">
+<td>2024</td>
+<td>NE</td>
+<td>178</td>
+<td>29</td>
+<td>38.98</td>
+<td>26</td>
+<td>27.72</td>
+<td>-68.74</td>
+<td>-0.39</td>
 </tr>
 <tr data-season="2024" data-team="JAX">
 <td>2024</td>
 <td>JAX</td>
 <td>177</td>
 <td>32</td>
-<td>37.7</td>
+<td>37.67</td>
 <td>27</td>
-<td>25.9</td>
-<td>-43.9</td>
-<td>-0.2</td>
+<td>25.89</td>
+<td>-43.90</td>
+<td>-0.25</td>
 </tr>
 <tr data-season="2024" data-team="NYG">
 <td>2024</td>
 <td>NYG</td>
 <td>183</td>
 <td>28</td>
-<td>39.4</td>
+<td>39.38</td>
 <td>23</td>
-<td>28.6</td>
-<td>-93.8</td>
-<td>-0.5</td>
+<td>28.59</td>
+<td>-93.75</td>
+<td>-0.51</td>
 </tr>
 <tr data-season="2024" data-team="CLE">
 <td>2024</td>
 <td>CLE</td>
 <td>201</td>
 <td>27</td>
-<td>45.7</td>
+<td>45.69</td>
 <td>18</td>
-<td>30.9</td>
-<td>-154.3</td>
-<td>-0.8</td>
+<td>30.87</td>
+<td>-154.32</td>
+<td>-0.77</td>
 </tr>
 <tr data-season="2024" data-team="CAR">
 <td>2024</td>
 <td>CAR</td>
 <td>186</td>
 <td>40</td>
-<td>41.1</td>
+<td>41.11</td>
 <td>22</td>
-<td>30.0</td>
-<td>-31.8</td>
-<td>-0.2</td>
-</tr>
-<tr data-season="2025" data-team="SEA">
-<td>2025</td>
-<td>SEA</td>
-<td>185</td>
-<td>44</td>
-<td>40.8</td>
-<td>41</td>
-<td>29.7</td>
-<td>54.7</td>
-<td>0.3</td>
+<td>30.00</td>
+<td>-31.77</td>
+<td>-0.17</td>
 </tr>
 <tr data-season="2025" data-team="LA">
 <td>2025</td>
 <td>LA</td>
 <td>181</td>
 <td>63</td>
-<td>40.9</td>
+<td>40.87</td>
 <td>22</td>
-<td>29.2</td>
-<td>138.2</td>
-<td>0.8</td>
+<td>29.25</td>
+<td>138.24</td>
+<td>0.76</td>
+</tr>
+<tr data-season="2025" data-team="SEA">
+<td>2025</td>
+<td>SEA</td>
+<td>185</td>
+<td>44</td>
+<td>40.78</td>
+<td>41</td>
+<td>29.73</td>
+<td>54.71</td>
+<td>0.30</td>
 </tr>
 <tr data-season="2025" data-team="NE">
 <td>2025</td>
 <td>NE</td>
 <td>175</td>
 <td>53</td>
-<td>39.1</td>
+<td>39.08</td>
 <td>27</td>
-<td>25.9</td>
-<td>100.3</td>
-<td>0.6</td>
+<td>25.87</td>
+<td>100.29</td>
+<td>0.57</td>
 </tr>
 <tr data-season="2025" data-team="BUF">
 <td>2025</td>
 <td>BUF</td>
 <td>174</td>
 <td>59</td>
-<td>38.7</td>
+<td>38.73</td>
 <td>19</td>
-<td>26.2</td>
-<td>116.6</td>
-<td>0.7</td>
+<td>26.20</td>
+<td>116.60</td>
+<td>0.67</td>
 </tr>
 <tr data-season="2025" data-team="JAX">
 <td>2025</td>
 <td>JAX</td>
 <td>189</td>
 <td>51</td>
-<td>42.6</td>
+<td>42.55</td>
 <td>30</td>
-<td>32.0</td>
-<td>49.6</td>
-<td>0.3</td>
+<td>31.96</td>
+<td>49.60</td>
+<td>0.26</td>
 </tr>
 <tr data-season="2025" data-team="DEN">
 <td>2025</td>
 <td>DEN</td>
 <td>189</td>
 <td>43</td>
-<td>40.8</td>
+<td>40.78</td>
 <td>28</td>
-<td>29.3</td>
-<td>10.2</td>
-<td>0.1</td>
+<td>29.28</td>
+<td>10.17</td>
+<td>0.05</td>
 </tr>
 <tr data-season="2025" data-team="IND">
 <td>2025</td>
 <td>IND</td>
 <td>172</td>
 <td>52</td>
-<td>41.3</td>
+<td>41.29</td>
 <td>34</td>
-<td>29.3</td>
-<td>79.2</td>
-<td>0.5</td>
+<td>29.26</td>
+<td>79.18</td>
+<td>0.46</td>
 </tr>
 <tr data-season="2025" data-team="PHI">
 <td>2025</td>
 <td>PHI</td>
 <td>178</td>
 <td>43</td>
-<td>37.8</td>
+<td>37.77</td>
 <td>20</td>
-<td>27.6</td>
-<td>22.9</td>
-<td>0.1</td>
-</tr>
-<tr data-season="2025" data-team="DET">
-<td>2025</td>
-<td>DET</td>
-<td>187</td>
-<td>56</td>
-<td>44.3</td>
-<td>27</td>
-<td>32.2</td>
-<td>71.4</td>
-<td>0.4</td>
+<td>27.56</td>
+<td>22.90</td>
+<td>0.13</td>
 </tr>
 <tr data-season="2025" data-team="KC">
 <td>2025</td>
 <td>KC</td>
 <td>169</td>
 <td>38</td>
-<td>37.4</td>
+<td>37.38</td>
 <td>33</td>
-<td>27.6</td>
-<td>18.3</td>
-<td>0.1</td>
+<td>27.63</td>
+<td>18.35</td>
+<td>0.11</td>
 </tr>
 <tr data-season="2025" data-team="LAC">
 <td>2025</td>
 <td>LAC</td>
 <td>175</td>
 <td>36</td>
-<td>40.8</td>
+<td>40.80</td>
 <td>38</td>
-<td>29.3</td>
-<td>-16.1</td>
-<td>-0.1</td>
+<td>29.25</td>
+<td>-16.09</td>
+<td>-0.09</td>
+</tr>
+<tr data-season="2025" data-team="DET">
+<td>2025</td>
+<td>DET</td>
+<td>187</td>
+<td>56</td>
+<td>44.32</td>
+<td>27</td>
+<td>32.25</td>
+<td>71.43</td>
+<td>0.38</td>
 </tr>
 <tr data-season="2025" data-team="GB">
 <td>2025</td>
 <td>GB</td>
 <td>167</td>
 <td>44</td>
-<td>34.6</td>
+<td>34.61</td>
 <td>28</td>
-<td>25.4</td>
-<td>75.7</td>
-<td>0.5</td>
+<td>25.41</td>
+<td>75.69</td>
+<td>0.45</td>
 </tr>
 <tr data-season="2025" data-team="SF">
 <td>2025</td>
 <td>SF</td>
 <td>170</td>
 <td>48</td>
-<td>38.3</td>
+<td>38.33</td>
 <td>33</td>
-<td>27.5</td>
-<td>75.6</td>
-<td>0.4</td>
+<td>27.51</td>
+<td>75.60</td>
+<td>0.44</td>
 </tr>
 <tr data-season="2025" data-team="BAL">
 <td>2025</td>
 <td>BAL</td>
 <td>178</td>
 <td>46</td>
-<td>40.1</td>
+<td>40.07</td>
 <td>30</td>
-<td>27.5</td>
-<td>45.7</td>
-<td>0.3</td>
+<td>27.48</td>
+<td>45.66</td>
+<td>0.26</td>
 </tr>
 <tr data-season="2025" data-team="HOU">
 <td>2025</td>
 <td>HOU</td>
 <td>191</td>
 <td>34</td>
-<td>45.5</td>
+<td>45.52</td>
 <td>48</td>
-<td>33.7</td>
-<td>-47.7</td>
-<td>-0.2</td>
+<td>33.68</td>
+<td>-47.67</td>
+<td>-0.25</td>
 </tr>
 <tr data-season="2025" data-team="MIN">
 <td>2025</td>
 <td>MIN</td>
 <td>181</td>
 <td>33</td>
-<td>41.9</td>
+<td>41.90</td>
 <td>33</td>
-<td>30.4</td>
-<td>-64.2</td>
-<td>-0.4</td>
+<td>30.40</td>
+<td>-64.22</td>
+<td>-0.35</td>
 </tr>
 <tr data-season="2025" data-team="CHI">
 <td>2025</td>
 <td>CHI</td>
 <td>184</td>
 <td>47</td>
-<td>41.7</td>
+<td>41.73</td>
 <td>33</td>
-<td>30.3</td>
-<td>45.6</td>
-<td>0.2</td>
+<td>30.27</td>
+<td>45.64</td>
+<td>0.25</td>
 </tr>
 <tr data-season="2025" data-team="PIT">
 <td>2025</td>
 <td>PIT</td>
 <td>177</td>
 <td>42</td>
-<td>38.2</td>
+<td>38.24</td>
 <td>27</td>
-<td>28.1</td>
-<td>24.1</td>
-<td>0.1</td>
+<td>28.08</td>
+<td>24.11</td>
+<td>0.14</td>
 </tr>
 <tr data-season="2025" data-team="NO">
 <td>2025</td>
 <td>NO</td>
 <td>176</td>
 <td>28</td>
-<td>39.4</td>
+<td>39.40</td>
 <td>30</td>
-<td>28.6</td>
-<td>-58.2</td>
-<td>-0.3</td>
+<td>28.64</td>
+<td>-58.19</td>
+<td>-0.33</td>
 </tr>
 <tr data-season="2025" data-team="ATL">
 <td>2025</td>
 <td>ATL</td>
 <td>183</td>
 <td>36</td>
-<td>40.0</td>
+<td>39.99</td>
 <td>32</td>
-<td>30.0</td>
-<td>-17.8</td>
-<td>-0.1</td>
+<td>29.98</td>
+<td>-17.78</td>
+<td>-0.10</td>
 </tr>
 <tr data-season="2025" data-team="TB">
 <td>2025</td>
 <td>TB</td>
 <td>180</td>
 <td>39</td>
-<td>39.6</td>
+<td>39.64</td>
 <td>32</td>
-<td>29.2</td>
-<td>4.3</td>
-<td>0.0</td>
+<td>29.21</td>
+<td>4.33</td>
+<td>0.02</td>
 </tr>
 <tr data-season="2025" data-team="DAL">
 <td>2025</td>
 <td>DAL</td>
 <td>177</td>
 <td>49</td>
-<td>38.9</td>
+<td>38.88</td>
 <td>36</td>
-<td>27.9</td>
-<td>94.0</td>
-<td>0.5</td>
+<td>27.92</td>
+<td>94.01</td>
+<td>0.53</td>
 </tr>
 <tr data-season="2025" data-team="CIN">
 <td>2025</td>
 <td>CIN</td>
 <td>179</td>
 <td>47</td>
-<td>39.5</td>
+<td>39.49</td>
 <td>25</td>
-<td>27.5</td>
-<td>41.3</td>
-<td>0.2</td>
-</tr>
-<tr data-season="2025" data-team="NYG">
-<td>2025</td>
-<td>NYG</td>
-<td>170</td>
-<td>43</td>
-<td>39.7</td>
-<td>23</td>
-<td>27.1</td>
-<td>7.4</td>
-<td>0.0</td>
-</tr>
-<tr data-season="2025" data-team="CAR">
-<td>2025</td>
-<td>CAR</td>
-<td>167</td>
-<td>33</td>
-<td>36.4</td>
-<td>24</td>
-<td>27.3</td>
-<td>-32.0</td>
-<td>-0.2</td>
+<td>27.51</td>
+<td>41.31</td>
+<td>0.23</td>
 </tr>
 <tr data-season="2025" data-team="CLE">
 <td>2025</td>
 <td>CLE</td>
 <td>195</td>
 <td>26</td>
-<td>42.9</td>
+<td>42.92</td>
 <td>24</td>
-<td>29.8</td>
-<td>-139.2</td>
-<td>-0.7</td>
+<td>29.84</td>
+<td>-139.22</td>
+<td>-0.71</td>
+</tr>
+<tr data-season="2025" data-team="NYG">
+<td>2025</td>
+<td>NYG</td>
+<td>170</td>
+<td>43</td>
+<td>39.74</td>
+<td>23</td>
+<td>27.09</td>
+<td>7.38</td>
+<td>0.04</td>
+</tr>
+<tr data-season="2025" data-team="CAR">
+<td>2025</td>
+<td>CAR</td>
+<td>167</td>
+<td>33</td>
+<td>36.44</td>
+<td>24</td>
+<td>27.27</td>
+<td>-31.99</td>
+<td>-0.19</td>
 </tr>
 <tr data-season="2025" data-team="MIA">
 <td>2025</td>
 <td>MIA</td>
 <td>176</td>
 <td>37</td>
-<td>38.7</td>
+<td>38.68</td>
 <td>27</td>
-<td>28.1</td>
-<td>-21.4</td>
-<td>-0.1</td>
-</tr>
-<tr data-season="2025" data-team="WAS">
-<td>2025</td>
-<td>WAS</td>
-<td>166</td>
-<td>39</td>
-<td>37.3</td>
-<td>23</td>
-<td>26.2</td>
-<td>9.9</td>
-<td>0.1</td>
+<td>28.08</td>
+<td>-21.43</td>
+<td>-0.12</td>
 </tr>
 <tr data-season="2025" data-team="ARI">
 <td>2025</td>
 <td>ARI</td>
 <td>172</td>
 <td>38</td>
-<td>39.9</td>
+<td>39.92</td>
 <td>25</td>
-<td>28.5</td>
-<td>-14.4</td>
-<td>-0.1</td>
+<td>28.52</td>
+<td>-14.40</td>
+<td>-0.08</td>
+</tr>
+<tr data-season="2025" data-team="WAS">
+<td>2025</td>
+<td>WAS</td>
+<td>166</td>
+<td>39</td>
+<td>37.27</td>
+<td>23</td>
+<td>26.20</td>
+<td>9.87</td>
+<td>0.06</td>
 </tr>
 <tr data-season="2025" data-team="LV">
 <td>2025</td>
 <td>LV</td>
 <td>181</td>
 <td>25</td>
-<td>40.3</td>
+<td>40.29</td>
 <td>22</td>
-<td>29.6</td>
-<td>-126.9</td>
-<td>-0.7</td>
+<td>29.57</td>
+<td>-126.87</td>
+<td>-0.70</td>
 </tr>
 <tr data-season="2025" data-team="TEN">
 <td>2025</td>
 <td>TEN</td>
 <td>181</td>
 <td>25</td>
-<td>41.5</td>
+<td>41.54</td>
 <td>29</td>
-<td>29.9</td>
-<td>-113.6</td>
-<td>-0.6</td>
+<td>29.91</td>
+<td>-113.60</td>
+<td>-0.63</td>
 </tr>
 <tr data-season="2025" data-team="NYJ">
 <td>2025</td>
 <td>NYJ</td>
 <td>181</td>
 <td>26</td>
-<td>38.7</td>
+<td>38.69</td>
 <td>28</td>
-<td>29.2</td>
-<td>-102.1</td>
-<td>-0.6</td>
+<td>29.18</td>
+<td>-102.07</td>
+<td>-0.56</td>
 </tr>
 <tr data-season="2026" data-team="SF">
 <td>2026</td>
 <td>SF</td>
 <td>153</td>
 <td>52</td>
-<td>33.6</td>
+<td>33.61</td>
 <td>18</td>
-<td>23.1</td>
-<td>123.5</td>
-<td>0.8</td>
+<td>23.05</td>
+<td>123.52</td>
+<td>0.81</td>
 </tr>
 <tr data-season="2026" data-team="KC">
 <td>2026</td>
 <td>KC</td>
 <td>159</td>
 <td>41</td>
-<td>34.4</td>
+<td>34.35</td>
 <td>24</td>
-<td>25.5</td>
-<td>58.0</td>
-<td>0.4</td>
+<td>25.51</td>
+<td>58.04</td>
+<td>0.37</td>
 </tr>
 <tr data-season="2026" data-team="JAX">
 <td>2026</td>
 <td>JAX</td>
 <td>162</td>
 <td>43</td>
-<td>37.4</td>
+<td>37.38</td>
 <td>34</td>
-<td>26.8</td>
-<td>51.2</td>
-<td>0.3</td>
+<td>26.83</td>
+<td>51.19</td>
+<td>0.32</td>
 </tr>
 <tr data-season="2026" data-team="BUF">
 <td>2026</td>
 <td>BUF</td>
 <td>159</td>
 <td>52</td>
-<td>34.4</td>
+<td>34.44</td>
 <td>30</td>
-<td>27.2</td>
-<td>123.6</td>
-<td>0.8</td>
+<td>27.24</td>
+<td>123.58</td>
+<td>0.78</td>
 </tr>
 <tr data-season="2026" data-team="SEA">
 <td>2026</td>
 <td>SEA</td>
 <td>159</td>
 <td>40</td>
-<td>36.2</td>
+<td>36.20</td>
 <td>27</td>
-<td>27.2</td>
-<td>22.0</td>
-<td>0.1</td>
+<td>27.18</td>
+<td>22.02</td>
+<td>0.14</td>
 </tr>
 <tr data-season="2026" data-team="LA">
 <td>2026</td>
 <td>LA</td>
 <td>154</td>
 <td>39</td>
-<td>33.5</td>
+<td>33.51</td>
 <td>23</td>
-<td>25.5</td>
-<td>33.6</td>
-<td>0.2</td>
-</tr>
-<tr data-season="2026" data-team="CHI">
-<td>2026</td>
-<td>CHI</td>
-<td>172</td>
-<td>47</td>
-<td>37.9</td>
-<td>23</td>
-<td>27.6</td>
-<td>55.2</td>
-<td>0.3</td>
+<td>25.45</td>
+<td>33.60</td>
+<td>0.22</td>
 </tr>
 <tr data-season="2026" data-team="DET">
 <td>2026</td>
 <td>DET</td>
 <td>160</td>
 <td>48</td>
-<td>36.0</td>
+<td>36.05</td>
 <td>25</td>
-<td>25.8</td>
-<td>80.1</td>
-<td>0.5</td>
+<td>25.83</td>
+<td>80.06</td>
+<td>0.50</td>
+</tr>
+<tr data-season="2026" data-team="CHI">
+<td>2026</td>
+<td>CHI</td>
+<td>172</td>
+<td>47</td>
+<td>37.92</td>
+<td>23</td>
+<td>27.57</td>
+<td>55.20</td>
+<td>0.32</td>
 </tr>
 <tr data-season="2026" data-team="CIN">
 <td>2026</td>
 <td>CIN</td>
 <td>163</td>
 <td>51</td>
-<td>36.8</td>
+<td>36.83</td>
 <td>28</td>
-<td>26.9</td>
-<td>94.9</td>
-<td>0.6</td>
+<td>26.94</td>
+<td>94.95</td>
+<td>0.58</td>
 </tr>
 <tr data-season="2026" data-team="GB">
 <td>2026</td>
 <td>GB</td>
 <td>164</td>
 <td>41</td>
-<td>37.1</td>
+<td>37.11</td>
 <td>24</td>
-<td>27.1</td>
-<td>26.2</td>
-<td>0.2</td>
+<td>27.06</td>
+<td>26.16</td>
+<td>0.16</td>
 </tr>
 <tr data-season="2026" data-team="HOU">
 <td>2026</td>
 <td>HOU</td>
 <td>168</td>
 <td>35</td>
-<td>35.2</td>
+<td>35.17</td>
 <td>31</td>
-<td>28.1</td>
-<td>6.4</td>
-<td>0.0</td>
+<td>28.13</td>
+<td>6.35</td>
+<td>0.04</td>
 </tr>
 <tr data-season="2026" data-team="DEN">
 <td>2026</td>
 <td>DEN</td>
 <td>169</td>
 <td>36</td>
-<td>36.2</td>
+<td>36.22</td>
 <td>28</td>
-<td>27.1</td>
-<td>-0.4</td>
-<td>-0.0</td>
-</tr>
-<tr data-season="2026" data-team="CAR">
-<td>2026</td>
-<td>CAR</td>
-<td>170</td>
-<td>51</td>
-<td>40.4</td>
-<td>22</td>
-<td>28.7</td>
-<td>49.7</td>
-<td>0.3</td>
+<td>27.06</td>
+<td>-0.36</td>
+<td>-0.00</td>
 </tr>
 <tr data-season="2026" data-team="DAL">
 <td>2026</td>
 <td>DAL</td>
 <td>150</td>
 <td>52</td>
-<td>35.0</td>
+<td>35.03</td>
 <td>24</td>
-<td>24.6</td>
-<td>121.4</td>
-<td>0.8</td>
+<td>24.63</td>
+<td>121.43</td>
+<td>0.81</td>
+</tr>
+<tr data-season="2026" data-team="CAR">
+<td>2026</td>
+<td>CAR</td>
+<td>170</td>
+<td>51</td>
+<td>40.39</td>
+<td>22</td>
+<td>28.69</td>
+<td>49.66</td>
+<td>0.29</td>
 </tr>
 <tr data-season="2026" data-team="MIN">
 <td>2026</td>
 <td>MIN</td>
 <td>163</td>
 <td>26</td>
-<td>38.0</td>
+<td>38.03</td>
 <td>30</td>
-<td>26.6</td>
-<td>-76.3</td>
-<td>-0.5</td>
+<td>26.58</td>
+<td>-76.33</td>
+<td>-0.47</td>
 </tr>
 <tr data-season="2026" data-team="NO">
 <td>2026</td>
 <td>NO</td>
 <td>167</td>
 <td>41</td>
-<td>37.9</td>
+<td>37.93</td>
 <td>21</td>
-<td>27.0</td>
-<td>14.3</td>
-<td>0.1</td>
+<td>27.00</td>
+<td>14.29</td>
+<td>0.09</td>
 </tr>
 <tr data-season="2026" data-team="PIT">
 <td>2026</td>
 <td>PIT</td>
 <td>168</td>
 <td>24</td>
-<td>36.3</td>
+<td>36.33</td>
 <td>31</td>
-<td>26.8</td>
-<td>-72.1</td>
-<td>-0.4</td>
+<td>26.83</td>
+<td>-72.08</td>
+<td>-0.43</td>
 </tr>
 <tr data-season="2026" data-team="TB">
 <td>2026</td>
 <td>TB</td>
 <td>165</td>
 <td>33</td>
-<td>37.8</td>
+<td>37.82</td>
 <td>30</td>
-<td>28.0</td>
-<td>-34.9</td>
-<td>-0.2</td>
+<td>27.95</td>
+<td>-34.90</td>
+<td>-0.21</td>
 </tr>
 <tr data-season="2026" data-team="CLE">
 <td>2026</td>
 <td>CLE</td>
 <td>172</td>
 <td>27</td>
-<td>34.2</td>
+<td>34.23</td>
 <td>31</td>
-<td>26.5</td>
-<td>-43.4</td>
-<td>-0.3</td>
+<td>26.46</td>
+<td>-43.43</td>
+<td>-0.25</td>
 </tr>
 <tr data-season="2026" data-team="NYJ">
 <td>2026</td>
 <td>NYJ</td>
 <td>160</td>
 <td>31</td>
-<td>36.8</td>
+<td>36.80</td>
 <td>39</td>
-<td>26.8</td>
-<td>-7.9</td>
-<td>-0.0</td>
+<td>26.84</td>
+<td>-7.94</td>
+<td>-0.05</td>
 </tr>
 <tr data-season="2026" data-team="NYG">
 <td>2026</td>
 <td>NYG</td>
 <td>167</td>
 <td>34</td>
-<td>35.1</td>
+<td>35.13</td>
 <td>25</td>
-<td>27.9</td>
-<td>-2.4</td>
-<td>-0.0</td>
-</tr>
-<tr data-season="2026" data-team="NE">
-<td>2026</td>
-<td>NE</td>
-<td>164</td>
-<td>35</td>
-<td>35.4</td>
-<td>21</td>
-<td>24.8</td>
-<td>-15.6</td>
-<td>-0.1</td>
+<td>27.87</td>
+<td>-2.40</td>
+<td>-0.01</td>
 </tr>
 <tr data-season="2026" data-team="WAS">
 <td>2026</td>
 <td>WAS</td>
 <td>167</td>
 <td>31</td>
-<td>35.2</td>
+<td>35.19</td>
 <td>30</td>
-<td>26.4</td>
-<td>-16.7</td>
-<td>-0.1</td>
+<td>26.43</td>
+<td>-16.73</td>
+<td>-0.10</td>
+</tr>
+<tr data-season="2026" data-team="NE">
+<td>2026</td>
+<td>NE</td>
+<td>164</td>
+<td>35</td>
+<td>35.42</td>
+<td>21</td>
+<td>24.85</td>
+<td>-15.62</td>
+<td>-0.10</td>
 </tr>
 <tr data-season="2026" data-team="BAL">
 <td>2026</td>
 <td>BAL</td>
 <td>190</td>
 <td>38</td>
-<td>41.6</td>
+<td>41.56</td>
 <td>29</td>
-<td>30.4</td>
-<td>-29.8</td>
-<td>-0.2</td>
+<td>30.44</td>
+<td>-29.75</td>
+<td>-0.16</td>
 </tr>
 <tr data-season="2026" data-team="IND">
 <td>2026</td>
 <td>IND</td>
 <td>169</td>
 <td>30</td>
-<td>38.2</td>
+<td>38.24</td>
 <td>30</td>
-<td>28.1</td>
-<td>-50.6</td>
-<td>-0.3</td>
+<td>28.12</td>
+<td>-50.65</td>
+<td>-0.30</td>
 </tr>
 <tr data-season="2026" data-team="ATL">
 <td>2026</td>
 <td>ATL</td>
 <td>168</td>
 <td>29</td>
-<td>36.5</td>
+<td>36.53</td>
 <td>19</td>
-<td>26.0</td>
-<td>-66.3</td>
-<td>-0.4</td>
+<td>26.00</td>
+<td>-66.29</td>
+<td>-0.39</td>
 </tr>
 <tr data-season="2026" data-team="LV">
 <td>2026</td>
 <td>LV</td>
 <td>163</td>
 <td>35</td>
-<td>38.1</td>
+<td>38.06</td>
 <td>35</td>
-<td>27.9</td>
-<td>-5.5</td>
-<td>-0.0</td>
-</tr>
-<tr data-season="2026" data-team="TEN">
-<td>2026</td>
-<td>TEN</td>
-<td>151</td>
-<td>30</td>
-<td>32.3</td>
-<td>26</td>
-<td>22.9</td>
-<td>-13.8</td>
-<td>-0.1</td>
+<td>27.91</td>
+<td>-5.55</td>
+<td>-0.03</td>
 </tr>
 <tr data-season="2026" data-team="LAC">
 <td>2026</td>
 <td>LAC</td>
 <td>164</td>
 <td>26</td>
-<td>37.0</td>
+<td>36.97</td>
 <td>27</td>
-<td>26.7</td>
-<td>-77.3</td>
-<td>-0.5</td>
+<td>26.67</td>
+<td>-77.27</td>
+<td>-0.47</td>
+</tr>
+<tr data-season="2026" data-team="TEN">
+<td>2026</td>
+<td>TEN</td>
+<td>151</td>
+<td>30</td>
+<td>32.34</td>
+<td>26</td>
+<td>22.92</td>
+<td>-13.84</td>
+<td>-0.09</td>
 </tr>
 <tr data-season="2026" data-team="PHI">
 <td>2026</td>
 <td>PHI</td>
 <td>163</td>
 <td>30</td>
-<td>34.4</td>
+<td>34.42</td>
 <td>17</td>
-<td>26.7</td>
-<td>-65.0</td>
-<td>-0.4</td>
+<td>26.68</td>
+<td>-65.03</td>
+<td>-0.40</td>
 </tr>
 <tr data-season="2026" data-team="MIA">
 <td>2026</td>
 <td>MIA</td>
 <td>149</td>
 <td>22</td>
-<td>32.6</td>
+<td>32.62</td>
 <td>24</td>
-<td>23.1</td>
-<td>-64.5</td>
-<td>-0.4</td>
+<td>23.11</td>
+<td>-64.50</td>
+<td>-0.43</td>
 </tr>
 <tr data-season="2026" data-team="ARI">
 <td>2026</td>
 <td>ARI</td>
 <td>168</td>
 <td>27</td>
-<td>38.4</td>
+<td>38.43</td>
 <td>30</td>
-<td>28.1</td>
-<td>-80.3</td>
-<td>-0.5</td>
+<td>28.10</td>
+<td>-80.28</td>
+<td>-0.48</td>
 </tr>
 </tbody>
 </table>
@@ -2060,12 +3184,12 @@ Team
 </div>
 </div>
 </div>
-<div class="report-tab-panel" id="defense-panel" role="tabpanel">
-<div class="section level2" id="defense">
+<div id="defense-panel" class="report-tab-panel" role="tabpanel">
+<div id="defense" class="section level2">
 <h2>Defense</h2>
 <p>Defense measures points allowed relative to the model’s expected
 points allowed. Lower values are better.</p>
-<div class="filter-table-shell" id="defense-table-shell">
+<div id="defense-table-shell" class="filter-table-shell">
 <div class="table-filter">
 <strong>Filter defensive results</strong>
 <label for="defense-table-year">
@@ -2117,17 +3241,18 @@ Team
 </select>
 </label>
 </div>
-<table class="filter-table" id="defense-table">
+<table id="defense-table" class="filter-table">
 <thead>
 <tr>
 <th>season</th>
 <th>team</th>
-<th>drives_faced</th>
-<th>points_allowed_tds</th>
-<th>expected_points_allowed_tds</th>
-<th>points_allowed_fg_makes</th>
-<th>expected_points_allowed_fg_makes</th>
-<th>defense_points_allowed_over_expected</th>
+<th>Defensive Drives</th>
+<th>TDs Allowed</th>
+<th>Expected TDs Allowed</th>
+<th>FG Makes Allowed</th>
+<th>Expected FG Makes Allowed</th>
+<th>Points Allowed Over Expected</th>
+<th>Points Allowed Over Expected / Drive</th>
 </tr>
 </thead>
 <tbody>
@@ -2136,1289 +3261,1453 @@ Team
 <td>SF</td>
 <td>174</td>
 <td>30</td>
-<td>37.8</td>
+<td>37.75</td>
 <td>29</td>
-<td>24.3</td>
-<td>-42.7</td>
+<td>24.33</td>
+<td>-42.75</td>
+<td>-0.25</td>
 </tr>
 <tr data-season="2023" data-team="BAL">
 <td>2023</td>
 <td>BAL</td>
 <td>195</td>
 <td>24</td>
-<td>38.6</td>
+<td>38.64</td>
 <td>32</td>
-<td>29.1</td>
-<td>-100.6</td>
+<td>29.12</td>
+<td>-100.59</td>
+<td>-0.52</td>
 </tr>
 <tr data-season="2023" data-team="DAL">
 <td>2023</td>
 <td>DAL</td>
 <td>178</td>
 <td>35</td>
-<td>38.3</td>
+<td>38.31</td>
 <td>22</td>
-<td>26.6</td>
-<td>-36.4</td>
+<td>26.62</td>
+<td>-36.39</td>
+<td>-0.20</td>
 </tr>
 <tr data-season="2023" data-team="BUF">
 <td>2023</td>
 <td>BUF</td>
 <td>180</td>
 <td>32</td>
-<td>35.8</td>
+<td>35.84</td>
 <td>26</td>
-<td>26.9</td>
-<td>-35.5</td>
+<td>26.85</td>
+<td>-35.52</td>
+<td>-0.20</td>
 </tr>
 <tr data-season="2023" data-team="MIA">
 <td>2023</td>
 <td>MIA</td>
 <td>187</td>
 <td>42</td>
-<td>39.7</td>
+<td>39.70</td>
 <td>18</td>
-<td>28.3</td>
-<td>-15.3</td>
+<td>28.29</td>
+<td>-15.28</td>
+<td>-0.08</td>
 </tr>
 <tr data-season="2023" data-team="KC">
 <td>2023</td>
 <td>KC</td>
 <td>179</td>
 <td>29</td>
-<td>39.0</td>
+<td>39.00</td>
 <td>22</td>
-<td>26.5</td>
-<td>-83.3</td>
+<td>26.51</td>
+<td>-83.26</td>
+<td>-0.47</td>
 </tr>
 <tr data-season="2023" data-team="LA">
 <td>2023</td>
 <td>LA</td>
 <td>185</td>
 <td>38</td>
-<td>40.4</td>
+<td>40.37</td>
 <td>30</td>
-<td>29.7</td>
-<td>-8.5</td>
+<td>29.73</td>
+<td>-8.45</td>
+<td>-0.05</td>
 </tr>
 <tr data-season="2023" data-team="DET">
 <td>2023</td>
 <td>DET</td>
 <td>185</td>
 <td>43</td>
-<td>40.7</td>
+<td>40.70</td>
 <td>26</td>
-<td>28.6</td>
-<td>7.4</td>
+<td>28.62</td>
+<td>7.45</td>
+<td>0.04</td>
 </tr>
 <tr data-season="2023" data-team="NO">
 <td>2023</td>
 <td>NO</td>
 <td>196</td>
 <td>32</td>
-<td>43.1</td>
+<td>43.06</td>
 <td>30</td>
-<td>30.0</td>
-<td>-77.4</td>
-</tr>
-<tr data-season="2023" data-team="CLE">
-<td>2023</td>
-<td>CLE</td>
-<td>222</td>
-<td>38</td>
-<td>50.5</td>
-<td>17</td>
-<td>33.8</td>
-<td>-127.2</td>
-</tr>
-<tr data-season="2023" data-team="HOU">
-<td>2023</td>
-<td>HOU</td>
-<td>191</td>
-<td>36</td>
-<td>42.9</td>
-<td>30</td>
-<td>30.2</td>
-<td>-46.3</td>
+<td>30.01</td>
+<td>-77.40</td>
+<td>-0.39</td>
 </tr>
 <tr data-season="2023" data-team="GB">
 <td>2023</td>
 <td>GB</td>
 <td>173</td>
 <td>36</td>
-<td>38.2</td>
+<td>38.22</td>
 <td>31</td>
-<td>25.2</td>
-<td>6.0</td>
+<td>25.18</td>
+<td>6.04</td>
+<td>0.03</td>
+</tr>
+<tr data-season="2023" data-team="CLE">
+<td>2023</td>
+<td>CLE</td>
+<td>222</td>
+<td>38</td>
+<td>50.48</td>
+<td>17</td>
+<td>33.83</td>
+<td>-127.20</td>
+<td>-0.57</td>
+</tr>
+<tr data-season="2023" data-team="HOU">
+<td>2023</td>
+<td>HOU</td>
+<td>191</td>
+<td>36</td>
+<td>42.91</td>
+<td>30</td>
+<td>30.22</td>
+<td>-46.29</td>
+<td>-0.24</td>
 </tr>
 <tr data-season="2023" data-team="MIN">
 <td>2023</td>
 <td>MIN</td>
 <td>186</td>
 <td>37</td>
-<td>41.8</td>
+<td>41.83</td>
 <td>32</td>
-<td>30.1</td>
-<td>-31.4</td>
+<td>30.10</td>
+<td>-31.35</td>
+<td>-0.17</td>
 </tr>
 <tr data-season="2023" data-team="PHI">
 <td>2023</td>
 <td>PHI</td>
 <td>175</td>
 <td>49</td>
-<td>36.6</td>
+<td>36.57</td>
 <td>23</td>
-<td>27.0</td>
-<td>72.2</td>
+<td>27.03</td>
+<td>72.19</td>
+<td>0.41</td>
 </tr>
 <tr data-season="2023" data-team="JAX">
 <td>2023</td>
 <td>JAX</td>
 <td>195</td>
 <td>42</td>
-<td>42.9</td>
+<td>42.90</td>
 <td>21</td>
-<td>29.9</td>
-<td>-29.5</td>
+<td>29.87</td>
+<td>-29.51</td>
+<td>-0.15</td>
 </tr>
 <tr data-season="2023" data-team="IND">
 <td>2023</td>
 <td>IND</td>
 <td>203</td>
 <td>43</td>
-<td>45.4</td>
+<td>45.38</td>
 <td>36</td>
-<td>32.7</td>
-<td>-8.9</td>
+<td>32.71</td>
+<td>-8.91</td>
+<td>-0.04</td>
 </tr>
 <tr data-season="2023" data-team="TB">
 <td>2023</td>
 <td>TB</td>
 <td>184</td>
 <td>34</td>
-<td>39.4</td>
+<td>39.36</td>
 <td>29</td>
-<td>27.6</td>
-<td>-28.5</td>
-</tr>
-<tr data-season="2023" data-team="PIT">
-<td>2023</td>
-<td>PIT</td>
-<td>190</td>
-<td>32</td>
-<td>41.5</td>
-<td>32</td>
-<td>29.2</td>
-<td>-59.5</td>
+<td>27.60</td>
+<td>-28.46</td>
+<td>-0.15</td>
 </tr>
 <tr data-season="2023" data-team="ATL">
 <td>2023</td>
 <td>ATL</td>
 <td>195</td>
 <td>35</td>
-<td>44.7</td>
+<td>44.69</td>
 <td>39</td>
-<td>31.2</td>
-<td>-57.3</td>
+<td>31.16</td>
+<td>-57.28</td>
+<td>-0.29</td>
+</tr>
+<tr data-season="2023" data-team="PIT">
+<td>2023</td>
+<td>PIT</td>
+<td>190</td>
+<td>32</td>
+<td>41.46</td>
+<td>32</td>
+<td>29.24</td>
+<td>-59.53</td>
+<td>-0.31</td>
 </tr>
 <tr data-season="2023" data-team="CIN">
 <td>2023</td>
 <td>CIN</td>
 <td>187</td>
 <td>40</td>
-<td>39.9</td>
+<td>39.86</td>
 <td>32</td>
-<td>27.5</td>
-<td>7.5</td>
+<td>27.55</td>
+<td>7.50</td>
+<td>0.04</td>
 </tr>
 <tr data-season="2023" data-team="CHI">
 <td>2023</td>
 <td>CHI</td>
 <td>184</td>
 <td>39</td>
-<td>40.1</td>
+<td>40.06</td>
 <td>24</td>
-<td>27.8</td>
-<td>-8.2</td>
+<td>27.84</td>
+<td>-8.24</td>
+<td>-0.04</td>
 </tr>
 <tr data-season="2023" data-team="TEN">
 <td>2023</td>
 <td>TEN</td>
 <td>176</td>
 <td>30</td>
-<td>38.3</td>
+<td>38.28</td>
 <td>46</td>
-<td>26.3</td>
-<td>-15.9</td>
+<td>26.34</td>
+<td>-15.90</td>
+<td>-0.09</td>
 </tr>
 <tr data-season="2023" data-team="LAC">
 <td>2023</td>
 <td>LAC</td>
 <td>189</td>
 <td>44</td>
-<td>41.0</td>
+<td>40.97</td>
 <td>24</td>
-<td>28.9</td>
-<td>3.0</td>
+<td>28.89</td>
+<td>3.02</td>
+<td>0.02</td>
 </tr>
 <tr data-season="2023" data-team="LV">
 <td>2023</td>
 <td>LV</td>
 <td>185</td>
 <td>36</td>
-<td>39.1</td>
+<td>39.06</td>
 <td>25</td>
-<td>27.2</td>
-<td>-25.2</td>
-</tr>
-<tr data-season="2023" data-team="SEA">
-<td>2023</td>
-<td>SEA</td>
-<td>184</td>
-<td>45</td>
-<td>39.1</td>
-<td>29</td>
-<td>27.7</td>
-<td>47.9</td>
+<td>27.25</td>
+<td>-25.16</td>
+<td>-0.14</td>
 </tr>
 <tr data-season="2023" data-team="NE">
 <td>2023</td>
 <td>NE</td>
 <td>203</td>
 <td>33</td>
-<td>44.5</td>
+<td>44.53</td>
 <td>31</td>
-<td>31.0</td>
-<td>-77.7</td>
+<td>31.01</td>
+<td>-77.71</td>
+<td>-0.38</td>
+</tr>
+<tr data-season="2023" data-team="SEA">
+<td>2023</td>
+<td>SEA</td>
+<td>184</td>
+<td>45</td>
+<td>39.14</td>
+<td>29</td>
+<td>27.67</td>
+<td>47.87</td>
+<td>0.26</td>
 </tr>
 <tr data-season="2023" data-team="DEN">
 <td>2023</td>
 <td>DEN</td>
 <td>185</td>
 <td>44</td>
-<td>41.5</td>
+<td>41.47</td>
 <td>30</td>
-<td>27.4</td>
-<td>23.1</td>
-</tr>
-<tr data-season="2023" data-team="ARI">
-<td>2023</td>
-<td>ARI</td>
-<td>176</td>
-<td>51</td>
-<td>40.1</td>
-<td>26</td>
-<td>28.7</td>
-<td>70.1</td>
+<td>27.36</td>
+<td>23.11</td>
+<td>0.12</td>
 </tr>
 <tr data-season="2023" data-team="NYJ">
 <td>2023</td>
 <td>NYJ</td>
 <td>212</td>
 <td>33</td>
-<td>44.5</td>
+<td>44.53</td>
 <td>34</td>
-<td>30.9</td>
-<td>-73.8</td>
+<td>30.93</td>
+<td>-73.83</td>
+<td>-0.35</td>
+</tr>
+<tr data-season="2023" data-team="ARI">
+<td>2023</td>
+<td>ARI</td>
+<td>176</td>
+<td>51</td>
+<td>40.07</td>
+<td>26</td>
+<td>28.70</td>
+<td>70.11</td>
+<td>0.40</td>
 </tr>
 <tr data-season="2023" data-team="WAS">
 <td>2023</td>
 <td>WAS</td>
 <td>189</td>
 <td>54</td>
-<td>42.9</td>
+<td>42.85</td>
 <td>35</td>
-<td>29.8</td>
-<td>88.6</td>
+<td>29.83</td>
+<td>88.59</td>
+<td>0.47</td>
 </tr>
 <tr data-season="2023" data-team="CAR">
 <td>2023</td>
 <td>CAR</td>
 <td>184</td>
 <td>44</td>
-<td>40.3</td>
+<td>40.26</td>
 <td>25</td>
-<td>29.2</td>
-<td>4.5</td>
+<td>29.21</td>
+<td>4.55</td>
+<td>0.02</td>
 </tr>
 <tr data-season="2023" data-team="NYG">
 <td>2023</td>
 <td>NYG</td>
 <td>199</td>
 <td>45</td>
-<td>42.6</td>
+<td>42.61</td>
 <td>25</td>
-<td>30.9</td>
-<td>5.9</td>
+<td>30.94</td>
+<td>5.94</td>
+<td>0.03</td>
 </tr>
 <tr data-season="2024" data-team="DET">
 <td>2024</td>
 <td>DET</td>
 <td>181</td>
 <td>36</td>
-<td>41.5</td>
+<td>41.50</td>
 <td>28</td>
-<td>28.5</td>
-<td>-34.4</td>
+<td>28.53</td>
+<td>-34.44</td>
+<td>-0.19</td>
 </tr>
 <tr data-season="2024" data-team="BAL">
 <td>2024</td>
 <td>BAL</td>
 <td>186</td>
 <td>39</td>
-<td>40.8</td>
+<td>40.78</td>
 <td>29</td>
-<td>29.2</td>
-<td>-16.2</td>
+<td>29.23</td>
+<td>-16.22</td>
+<td>-0.09</td>
 </tr>
 <tr data-season="2024" data-team="PHI">
 <td>2024</td>
 <td>PHI</td>
 <td>177</td>
 <td>31</td>
-<td>40.1</td>
+<td>40.12</td>
 <td>25</td>
-<td>28.6</td>
-<td>-67.0</td>
+<td>28.58</td>
+<td>-66.99</td>
+<td>-0.38</td>
 </tr>
 <tr data-season="2024" data-team="BUF">
 <td>2024</td>
 <td>BUF</td>
 <td>171</td>
 <td>42</td>
-<td>37.6</td>
+<td>37.57</td>
 <td>20</td>
-<td>25.7</td>
-<td>15.6</td>
+<td>25.74</td>
+<td>15.65</td>
+<td>0.09</td>
 </tr>
 <tr data-season="2024" data-team="GB">
 <td>2024</td>
 <td>GB</td>
 <td>179</td>
 <td>36</td>
-<td>40.4</td>
+<td>40.37</td>
 <td>23</td>
-<td>26.9</td>
-<td>-42.7</td>
+<td>26.90</td>
+<td>-42.72</td>
+<td>-0.24</td>
 </tr>
 <tr data-season="2024" data-team="TB">
 <td>2024</td>
 <td>TB</td>
 <td>183</td>
 <td>40</td>
-<td>41.2</td>
+<td>41.24</td>
 <td>33</td>
-<td>29.9</td>
-<td>12.8</td>
+<td>29.92</td>
+<td>12.79</td>
+<td>0.07</td>
 </tr>
 <tr data-season="2024" data-team="MIN">
 <td>2024</td>
 <td>MIN</td>
 <td>187</td>
 <td>36</td>
-<td>42.6</td>
+<td>42.57</td>
 <td>23</td>
-<td>30.6</td>
-<td>-61.4</td>
+<td>30.56</td>
+<td>-61.39</td>
+<td>-0.33</td>
 </tr>
 <tr data-season="2024" data-team="LAC">
 <td>2024</td>
 <td>LAC</td>
 <td>181</td>
 <td>31</td>
-<td>40.9</td>
+<td>40.92</td>
 <td>28</td>
-<td>29.5</td>
-<td>-63.6</td>
+<td>29.51</td>
+<td>-63.60</td>
+<td>-0.35</td>
 </tr>
 <tr data-season="2024" data-team="WAS">
 <td>2024</td>
 <td>WAS</td>
 <td>171</td>
 <td>43</td>
-<td>38.1</td>
+<td>38.10</td>
 <td>28</td>
-<td>26.2</td>
-<td>45.3</td>
-</tr>
-<tr data-season="2024" data-team="DEN">
-<td>2024</td>
-<td>DEN</td>
-<td>194</td>
-<td>32</td>
-<td>40.6</td>
-<td>29</td>
-<td>29.3</td>
-<td>-64.4</td>
+<td>26.15</td>
+<td>45.26</td>
+<td>0.26</td>
 </tr>
 <tr data-season="2024" data-team="KC">
 <td>2024</td>
 <td>KC</td>
 <td>167</td>
 <td>37</td>
-<td>37.7</td>
+<td>37.72</td>
 <td>24</td>
-<td>26.5</td>
-<td>-5.8</td>
+<td>26.50</td>
+<td>-5.82</td>
+<td>-0.03</td>
+</tr>
+<tr data-season="2024" data-team="DEN">
+<td>2024</td>
+<td>DEN</td>
+<td>194</td>
+<td>32</td>
+<td>40.64</td>
+<td>29</td>
+<td>29.33</td>
+<td>-64.41</td>
+<td>-0.33</td>
 </tr>
 <tr data-season="2024" data-team="CIN">
 <td>2024</td>
 <td>CIN</td>
 <td>183</td>
 <td>50</td>
-<td>39.1</td>
+<td>39.09</td>
 <td>22</td>
-<td>28.3</td>
-<td>57.7</td>
+<td>28.30</td>
+<td>57.73</td>
+<td>0.32</td>
 </tr>
 <tr data-season="2024" data-team="ARI">
 <td>2024</td>
 <td>ARI</td>
 <td>167</td>
 <td>38</td>
-<td>37.7</td>
+<td>37.74</td>
 <td>34</td>
-<td>27.2</td>
-<td>17.7</td>
+<td>27.20</td>
+<td>17.67</td>
+<td>0.11</td>
 </tr>
 <tr data-season="2024" data-team="SEA">
 <td>2024</td>
 <td>SEA</td>
 <td>194</td>
 <td>37</td>
-<td>42.2</td>
+<td>42.21</td>
 <td>29</td>
-<td>29.6</td>
-<td>-37.2</td>
+<td>29.63</td>
+<td>-37.19</td>
+<td>-0.19</td>
 </tr>
 <tr data-season="2024" data-team="MIA">
 <td>2024</td>
 <td>MIA</td>
 <td>181</td>
 <td>34</td>
-<td>40.7</td>
+<td>40.75</td>
 <td>36</td>
-<td>29.5</td>
-<td>-28.9</td>
+<td>29.54</td>
+<td>-28.88</td>
+<td>-0.16</td>
 </tr>
 <tr data-season="2024" data-team="SF">
 <td>2024</td>
 <td>SF</td>
 <td>178</td>
 <td>49</td>
-<td>40.9</td>
+<td>40.90</td>
 <td>30</td>
-<td>29.6</td>
-<td>49.3</td>
+<td>29.56</td>
+<td>49.25</td>
+<td>0.28</td>
 </tr>
 <tr data-season="2024" data-team="PIT">
 <td>2024</td>
 <td>PIT</td>
 <td>182</td>
 <td>37</td>
-<td>41.0</td>
+<td>40.97</td>
 <td>26</td>
-<td>29.0</td>
-<td>-30.7</td>
+<td>29.01</td>
+<td>-30.65</td>
+<td>-0.17</td>
 </tr>
 <tr data-season="2024" data-team="ATL">
 <td>2024</td>
 <td>ATL</td>
 <td>174</td>
 <td>45</td>
-<td>37.9</td>
+<td>37.94</td>
 <td>31</td>
-<td>29.1</td>
-<td>44.2</td>
+<td>29.10</td>
+<td>44.23</td>
+<td>0.25</td>
 </tr>
 <tr data-season="2024" data-team="IND">
 <td>2024</td>
 <td>IND</td>
 <td>196</td>
 <td>45</td>
-<td>44.4</td>
+<td>44.45</td>
 <td>30</td>
-<td>33.1</td>
-<td>1.7</td>
+<td>33.08</td>
+<td>1.66</td>
+<td>0.01</td>
 </tr>
 <tr data-season="2024" data-team="NYJ">
 <td>2024</td>
 <td>NYJ</td>
 <td>175</td>
 <td>40</td>
-<td>38.5</td>
+<td>38.54</td>
 <td>38</td>
-<td>27.8</td>
-<td>33.6</td>
-</tr>
-<tr data-season="2024" data-team="LA">
-<td>2024</td>
-<td>LA</td>
-<td>172</td>
-<td>43</td>
-<td>36.6</td>
-<td>30</td>
-<td>27.3</td>
-<td>46.8</td>
+<td>27.80</td>
+<td>33.64</td>
+<td>0.19</td>
 </tr>
 <tr data-season="2024" data-team="HOU">
 <td>2024</td>
 <td>HOU</td>
 <td>193</td>
 <td>42</td>
-<td>43.3</td>
+<td>43.25</td>
 <td>26</td>
-<td>29.4</td>
-<td>-25.0</td>
+<td>29.38</td>
+<td>-25.05</td>
+<td>-0.13</td>
+</tr>
+<tr data-season="2024" data-team="LA">
+<td>2024</td>
+<td>LA</td>
+<td>172</td>
+<td>43</td>
+<td>36.64</td>
+<td>30</td>
+<td>27.33</td>
+<td>46.81</td>
+<td>0.27</td>
 </tr>
 <tr data-season="2024" data-team="CHI">
 <td>2024</td>
 <td>CHI</td>
 <td>186</td>
 <td>37</td>
-<td>41.5</td>
+<td>41.52</td>
 <td>38</td>
-<td>29.1</td>
-<td>-9.3</td>
+<td>29.09</td>
+<td>-9.34</td>
+<td>-0.05</td>
 </tr>
 <tr data-season="2024" data-team="NO">
 <td>2024</td>
 <td>NO</td>
 <td>183</td>
 <td>39</td>
-<td>38.8</td>
+<td>38.76</td>
 <td>33</td>
-<td>27.6</td>
-<td>25.9</td>
+<td>27.57</td>
+<td>25.85</td>
+<td>0.14</td>
 </tr>
 <tr data-season="2024" data-team="LV">
 <td>2024</td>
 <td>LV</td>
 <td>187</td>
 <td>43</td>
-<td>44.2</td>
+<td>44.25</td>
 <td>38</td>
-<td>31.3</td>
-<td>8.0</td>
+<td>31.34</td>
+<td>7.97</td>
+<td>0.04</td>
 </tr>
 <tr data-season="2024" data-team="DAL">
 <td>2024</td>
 <td>DAL</td>
 <td>193</td>
 <td>53</td>
-<td>44.6</td>
+<td>44.65</td>
 <td>29</td>
-<td>32.3</td>
-<td>41.9</td>
-</tr>
-<tr data-season="2024" data-team="NE">
-<td>2024</td>
-<td>NE</td>
-<td>173</td>
-<td>44</td>
-<td>39.4</td>
-<td>30</td>
-<td>27.4</td>
-<td>39.5</td>
+<td>32.25</td>
+<td>41.95</td>
+<td>0.22</td>
 </tr>
 <tr data-season="2024" data-team="TEN">
 <td>2024</td>
 <td>TEN</td>
 <td>184</td>
 <td>48</td>
-<td>41.6</td>
+<td>41.58</td>
 <td>26</td>
-<td>29.9</td>
-<td>34.6</td>
+<td>29.93</td>
+<td>34.61</td>
+<td>0.19</td>
+</tr>
+<tr data-season="2024" data-team="NE">
+<td>2024</td>
+<td>NE</td>
+<td>173</td>
+<td>44</td>
+<td>39.42</td>
+<td>30</td>
+<td>27.41</td>
+<td>39.48</td>
+<td>0.23</td>
 </tr>
 <tr data-season="2024" data-team="JAX">
 <td>2024</td>
 <td>JAX</td>
 <td>180</td>
 <td>48</td>
-<td>39.4</td>
+<td>39.43</td>
 <td>34</td>
-<td>28.0</td>
-<td>78.4</td>
+<td>28.01</td>
+<td>78.38</td>
+<td>0.44</td>
 </tr>
 <tr data-season="2024" data-team="NYG">
 <td>2024</td>
 <td>NYG</td>
 <td>181</td>
 <td>41</td>
-<td>38.0</td>
+<td>37.97</td>
 <td>29</td>
-<td>27.2</td>
-<td>33.9</td>
+<td>27.20</td>
+<td>33.92</td>
+<td>0.19</td>
 </tr>
 <tr data-season="2024" data-team="CLE">
 <td>2024</td>
 <td>CLE</td>
 <td>208</td>
 <td>48</td>
-<td>45.9</td>
+<td>45.88</td>
 <td>22</td>
-<td>32.7</td>
-<td>-5.0</td>
+<td>32.67</td>
+<td>-4.95</td>
+<td>-0.02</td>
 </tr>
 <tr data-season="2024" data-team="CAR">
 <td>2024</td>
 <td>CAR</td>
 <td>185</td>
 <td>59</td>
-<td>41.8</td>
+<td>41.78</td>
 <td>36</td>
-<td>30.2</td>
-<td>136.7</td>
-</tr>
-<tr data-season="2025" data-team="SEA">
-<td>2025</td>
-<td>SEA</td>
-<td>188</td>
-<td>29</td>
-<td>44.5</td>
-<td>25</td>
-<td>30.5</td>
-<td>-121.2</td>
+<td>30.21</td>
+<td>136.70</td>
+<td>0.74</td>
 </tr>
 <tr data-season="2025" data-team="LA">
 <td>2025</td>
 <td>LA</td>
 <td>176</td>
 <td>34</td>
-<td>38.3</td>
+<td>38.34</td>
 <td>27</td>
-<td>28.6</td>
-<td>-34.4</td>
+<td>28.64</td>
+<td>-34.43</td>
+<td>-0.20</td>
+</tr>
+<tr data-season="2025" data-team="SEA">
+<td>2025</td>
+<td>SEA</td>
+<td>188</td>
+<td>29</td>
+<td>44.54</td>
+<td>25</td>
+<td>30.53</td>
+<td>-121.21</td>
+<td>-0.64</td>
 </tr>
 <tr data-season="2025" data-team="NE">
 <td>2025</td>
 <td>NE</td>
 <td>172</td>
 <td>36</td>
-<td>37.4</td>
+<td>37.37</td>
 <td>19</td>
-<td>26.3</td>
-<td>-29.9</td>
+<td>26.31</td>
+<td>-29.90</td>
+<td>-0.17</td>
 </tr>
 <tr data-season="2025" data-team="BUF">
 <td>2025</td>
 <td>BUF</td>
 <td>177</td>
 <td>43</td>
-<td>39.6</td>
+<td>39.55</td>
 <td>23</td>
-<td>27.7</td>
-<td>4.1</td>
+<td>27.71</td>
+<td>4.06</td>
+<td>0.02</td>
 </tr>
 <tr data-season="2025" data-team="JAX">
 <td>2025</td>
 <td>JAX</td>
 <td>186</td>
 <td>38</td>
-<td>41.4</td>
+<td>41.36</td>
 <td>20</td>
-<td>30.3</td>
-<td>-52.9</td>
+<td>30.27</td>
+<td>-52.91</td>
+<td>-0.28</td>
 </tr>
 <tr data-season="2025" data-team="DEN">
 <td>2025</td>
 <td>DEN</td>
 <td>191</td>
 <td>29</td>
-<td>42.0</td>
+<td>41.99</td>
 <td>37</td>
-<td>32.6</td>
-<td>-88.7</td>
+<td>32.61</td>
+<td>-88.69</td>
+<td>-0.46</td>
 </tr>
 <tr data-season="2025" data-team="IND">
 <td>2025</td>
 <td>IND</td>
 <td>176</td>
 <td>40</td>
-<td>41.7</td>
+<td>41.65</td>
 <td>38</td>
-<td>29.3</td>
-<td>12.4</td>
+<td>29.31</td>
+<td>12.41</td>
+<td>0.07</td>
 </tr>
 <tr data-season="2025" data-team="PHI">
 <td>2025</td>
 <td>PHI</td>
 <td>180</td>
 <td>34</td>
-<td>40.2</td>
+<td>40.16</td>
 <td>29</td>
-<td>28.6</td>
-<td>-40.3</td>
-</tr>
-<tr data-season="2025" data-team="DET">
-<td>2025</td>
-<td>DET</td>
-<td>187</td>
-<td>47</td>
-<td>42.6</td>
-<td>28</td>
-<td>29.7</td>
-<td>18.7</td>
+<td>28.62</td>
+<td>-40.28</td>
+<td>-0.22</td>
 </tr>
 <tr data-season="2025" data-team="KC">
 <td>2025</td>
 <td>KC</td>
 <td>167</td>
 <td>32</td>
-<td>37.1</td>
+<td>37.10</td>
 <td>31</td>
-<td>26.4</td>
-<td>-32.7</td>
+<td>26.39</td>
+<td>-32.75</td>
+<td>-0.20</td>
 </tr>
 <tr data-season="2025" data-team="LAC">
 <td>2025</td>
 <td>LAC</td>
 <td>177</td>
 <td>32</td>
-<td>42.0</td>
+<td>42.00</td>
 <td>32</td>
-<td>29.6</td>
-<td>-66.5</td>
+<td>29.60</td>
+<td>-66.49</td>
+<td>-0.38</td>
+</tr>
+<tr data-season="2025" data-team="DET">
+<td>2025</td>
+<td>DET</td>
+<td>187</td>
+<td>47</td>
+<td>42.63</td>
+<td>28</td>
+<td>29.69</td>
+<td>18.75</td>
+<td>0.10</td>
 </tr>
 <tr data-season="2025" data-team="GB">
 <td>2025</td>
 <td>GB</td>
 <td>159</td>
 <td>39</td>
-<td>34.9</td>
+<td>34.94</td>
 <td>29</td>
-<td>24.8</td>
-<td>38.1</td>
+<td>24.82</td>
+<td>38.08</td>
+<td>0.24</td>
 </tr>
 <tr data-season="2025" data-team="SF">
 <td>2025</td>
 <td>SF</td>
 <td>166</td>
 <td>42</td>
-<td>36.6</td>
+<td>36.64</td>
 <td>22</td>
-<td>26.7</td>
-<td>41.7</td>
+<td>26.66</td>
+<td>41.68</td>
+<td>0.25</td>
 </tr>
 <tr data-season="2025" data-team="BAL">
 <td>2025</td>
 <td>BAL</td>
 <td>178</td>
 <td>41</td>
-<td>41.2</td>
+<td>41.21</td>
 <td>36</td>
-<td>29.0</td>
-<td>16.4</td>
+<td>29.03</td>
+<td>16.38</td>
+<td>0.09</td>
 </tr>
 <tr data-season="2025" data-team="HOU">
 <td>2025</td>
 <td>HOU</td>
 <td>185</td>
 <td>33</td>
-<td>40.9</td>
+<td>40.93</td>
 <td>18</td>
-<td>29.3</td>
-<td>-74.4</td>
+<td>29.29</td>
+<td>-74.41</td>
+<td>-0.40</td>
 </tr>
 <tr data-season="2025" data-team="MIN">
 <td>2025</td>
 <td>MIN</td>
 <td>181</td>
 <td>28</td>
-<td>41.3</td>
+<td>41.32</td>
 <td>36</td>
-<td>30.8</td>
-<td>-70.4</td>
+<td>30.76</td>
+<td>-70.38</td>
+<td>-0.39</td>
 </tr>
 <tr data-season="2025" data-team="CHI">
 <td>2025</td>
 <td>CHI</td>
 <td>182</td>
 <td>47</td>
-<td>39.7</td>
+<td>39.70</td>
 <td>24</td>
-<td>28.1</td>
-<td>44.4</td>
+<td>28.07</td>
+<td>44.40</td>
+<td>0.24</td>
 </tr>
 <tr data-season="2025" data-team="PIT">
 <td>2025</td>
 <td>PIT</td>
 <td>177</td>
 <td>40</td>
-<td>36.7</td>
+<td>36.68</td>
 <td>32</td>
-<td>26.2</td>
-<td>38.8</td>
+<td>26.16</td>
+<td>38.79</td>
+<td>0.22</td>
 </tr>
 <tr data-season="2025" data-team="NO">
 <td>2025</td>
 <td>NO</td>
 <td>182</td>
 <td>37</td>
-<td>43.5</td>
+<td>43.46</td>
 <td>36</td>
-<td>32.2</td>
-<td>-41.2</td>
+<td>32.17</td>
+<td>-41.21</td>
+<td>-0.23</td>
 </tr>
 <tr data-season="2025" data-team="ATL">
 <td>2025</td>
 <td>ATL</td>
 <td>177</td>
 <td>39</td>
-<td>40.5</td>
+<td>40.46</td>
 <td>34</td>
-<td>30.9</td>
-<td>4.5</td>
+<td>30.85</td>
+<td>4.48</td>
+<td>0.03</td>
 </tr>
 <tr data-season="2025" data-team="TB">
 <td>2025</td>
 <td>TB</td>
 <td>179</td>
 <td>46</td>
-<td>38.5</td>
+<td>38.53</td>
 <td>24</td>
-<td>29.3</td>
-<td>40.5</td>
+<td>29.34</td>
+<td>40.50</td>
+<td>0.23</td>
 </tr>
 <tr data-season="2025" data-team="DAL">
 <td>2025</td>
 <td>DAL</td>
 <td>177</td>
 <td>59</td>
-<td>40.2</td>
+<td>40.17</td>
 <td>32</td>
-<td>29.2</td>
-<td>131.1</td>
+<td>29.24</td>
+<td>131.09</td>
+<td>0.74</td>
 </tr>
 <tr data-season="2025" data-team="CIN">
 <td>2025</td>
 <td>CIN</td>
 <td>176</td>
 <td>51</td>
-<td>36.8</td>
+<td>36.76</td>
 <td>23</td>
-<td>25.7</td>
-<td>85.3</td>
-</tr>
-<tr data-season="2025" data-team="NYG">
-<td>2025</td>
-<td>NYG</td>
-<td>180</td>
-<td>46</td>
-<td>37.5</td>
-<td>32</td>
-<td>27.4</td>
-<td>72.8</td>
-</tr>
-<tr data-season="2025" data-team="CAR">
-<td>2025</td>
-<td>CAR</td>
-<td>163</td>
-<td>40</td>
-<td>36.1</td>
-<td>29</td>
-<td>25.5</td>
-<td>34.4</td>
+<td>25.72</td>
+<td>85.26</td>
+<td>0.48</td>
 </tr>
 <tr data-season="2025" data-team="CLE">
 <td>2025</td>
 <td>CLE</td>
 <td>197</td>
 <td>39</td>
-<td>46.8</td>
+<td>46.81</td>
 <td>27</td>
-<td>33.5</td>
-<td>-70.6</td>
+<td>33.50</td>
+<td>-70.62</td>
+<td>-0.36</td>
+</tr>
+<tr data-season="2025" data-team="NYG">
+<td>2025</td>
+<td>NYG</td>
+<td>180</td>
+<td>46</td>
+<td>37.53</td>
+<td>32</td>
+<td>27.38</td>
+<td>72.83</td>
+<td>0.40</td>
+</tr>
+<tr data-season="2025" data-team="CAR">
+<td>2025</td>
+<td>CAR</td>
+<td>163</td>
+<td>40</td>
+<td>36.13</td>
+<td>29</td>
+<td>25.54</td>
+<td>34.39</td>
+<td>0.21</td>
 </tr>
 <tr data-season="2025" data-team="MIA">
 <td>2025</td>
 <td>MIA</td>
 <td>174</td>
 <td>47</td>
-<td>38.2</td>
+<td>38.15</td>
 <td>25</td>
-<td>26.1</td>
-<td>59.4</td>
-</tr>
-<tr data-season="2025" data-team="WAS">
-<td>2025</td>
-<td>WAS</td>
-<td>169</td>
-<td>51</td>
-<td>36.8</td>
-<td>29</td>
-<td>26.1</td>
-<td>113.4</td>
+<td>26.12</td>
+<td>59.42</td>
+<td>0.34</td>
 </tr>
 <tr data-season="2025" data-team="ARI">
 <td>2025</td>
 <td>ARI</td>
 <td>180</td>
 <td>52</td>
-<td>41.0</td>
+<td>41.05</td>
 <td>37</td>
-<td>29.9</td>
-<td>91.0</td>
+<td>29.94</td>
+<td>90.99</td>
+<td>0.51</td>
+</tr>
+<tr data-season="2025" data-team="WAS">
+<td>2025</td>
+<td>WAS</td>
+<td>169</td>
+<td>51</td>
+<td>36.78</td>
+<td>29</td>
+<td>26.08</td>
+<td>113.43</td>
+<td>0.67</td>
 </tr>
 <tr data-season="2025" data-team="LV">
 <td>2025</td>
 <td>LV</td>
 <td>177</td>
 <td>45</td>
-<td>43.5</td>
+<td>43.46</td>
 <td>30</td>
-<td>31.4</td>
-<td>1.5</td>
+<td>31.42</td>
+<td>1.50</td>
+<td>0.01</td>
 </tr>
 <tr data-season="2025" data-team="TEN">
 <td>2025</td>
 <td>TEN</td>
 <td>184</td>
 <td>51</td>
-<td>41.0</td>
+<td>41.01</td>
 <td>32</td>
-<td>29.0</td>
-<td>74.2</td>
+<td>29.01</td>
+<td>74.19</td>
+<td>0.40</td>
 </tr>
 <tr data-season="2025" data-team="NYJ">
 <td>2025</td>
 <td>NYJ</td>
 <td>186</td>
 <td>56</td>
-<td>39.2</td>
+<td>39.24</td>
 <td>35</td>
-<td>29.2</td>
-<td>132.2</td>
+<td>29.16</td>
+<td>132.18</td>
+<td>0.71</td>
 </tr>
 <tr data-season="2026" data-team="SF">
 <td>2026</td>
 <td>SF</td>
 <td>157</td>
 <td>30</td>
-<td>35.5</td>
+<td>35.50</td>
 <td>28</td>
-<td>25.4</td>
-<td>-30.5</td>
+<td>25.44</td>
+<td>-30.47</td>
+<td>-0.19</td>
 </tr>
 <tr data-season="2026" data-team="KC">
 <td>2026</td>
 <td>KC</td>
 <td>156</td>
 <td>20</td>
-<td>34.4</td>
+<td>34.38</td>
 <td>33</td>
-<td>26.1</td>
-<td>-89.0</td>
+<td>26.10</td>
+<td>-88.96</td>
+<td>-0.57</td>
 </tr>
 <tr data-season="2026" data-team="JAX">
 <td>2026</td>
 <td>JAX</td>
 <td>163</td>
 <td>26</td>
-<td>34.8</td>
+<td>34.80</td>
 <td>25</td>
-<td>26.5</td>
-<td>-66.9</td>
+<td>26.46</td>
+<td>-66.87</td>
+<td>-0.41</td>
 </tr>
 <tr data-season="2026" data-team="BUF">
 <td>2026</td>
 <td>BUF</td>
 <td>159</td>
 <td>35</td>
-<td>34.2</td>
+<td>34.18</td>
 <td>28</td>
-<td>26.2</td>
-<td>16.2</td>
+<td>26.23</td>
+<td>16.23</td>
+<td>0.10</td>
 </tr>
 <tr data-season="2026" data-team="SEA">
 <td>2026</td>
 <td>SEA</td>
 <td>157</td>
 <td>24</td>
-<td>33.6</td>
+<td>33.57</td>
 <td>21</td>
-<td>23.8</td>
-<td>-72.9</td>
+<td>23.82</td>
+<td>-72.85</td>
+<td>-0.46</td>
 </tr>
 <tr data-season="2026" data-team="LA">
 <td>2026</td>
 <td>LA</td>
 <td>149</td>
 <td>25</td>
-<td>35.1</td>
+<td>35.12</td>
 <td>35</td>
-<td>27.1</td>
-<td>-49.0</td>
-</tr>
-<tr data-season="2026" data-team="CHI">
-<td>2026</td>
-<td>CHI</td>
-<td>164</td>
-<td>35</td>
-<td>35.6</td>
-<td>24</td>
-<td>25.3</td>
-<td>-9.6</td>
+<td>27.09</td>
+<td>-48.98</td>
+<td>-0.33</td>
 </tr>
 <tr data-season="2026" data-team="DET">
 <td>2026</td>
 <td>DET</td>
 <td>161</td>
 <td>41</td>
-<td>35.4</td>
+<td>35.36</td>
 <td>14</td>
-<td>25.7</td>
-<td>15.9</td>
+<td>25.71</td>
+<td>15.87</td>
+<td>0.10</td>
+</tr>
+<tr data-season="2026" data-team="CHI">
+<td>2026</td>
+<td>CHI</td>
+<td>164</td>
+<td>35</td>
+<td>35.65</td>
+<td>24</td>
+<td>25.33</td>
+<td>-9.64</td>
+<td>-0.06</td>
 </tr>
 <tr data-season="2026" data-team="CIN">
 <td>2026</td>
 <td>CIN</td>
 <td>166</td>
 <td>38</td>
-<td>34.1</td>
+<td>34.12</td>
 <td>32</td>
-<td>25.0</td>
-<td>39.4</td>
+<td>24.96</td>
+<td>39.35</td>
+<td>0.24</td>
 </tr>
 <tr data-season="2026" data-team="GB">
 <td>2026</td>
 <td>GB</td>
 <td>166</td>
 <td>41</td>
-<td>38.2</td>
+<td>38.24</td>
 <td>17</td>
-<td>26.2</td>
-<td>-12.4</td>
+<td>26.21</td>
+<td>-12.37</td>
+<td>-0.07</td>
 </tr>
 <tr data-season="2026" data-team="HOU">
 <td>2026</td>
 <td>HOU</td>
 <td>167</td>
 <td>31</td>
-<td>36.5</td>
+<td>36.50</td>
 <td>32</td>
-<td>28.7</td>
-<td>-21.8</td>
+<td>28.70</td>
+<td>-21.80</td>
+<td>-0.13</td>
 </tr>
 <tr data-season="2026" data-team="DEN">
 <td>2026</td>
 <td>DEN</td>
 <td>165</td>
 <td>32</td>
-<td>35.7</td>
+<td>35.70</td>
 <td>28</td>
-<td>26.7</td>
-<td>-17.1</td>
-</tr>
-<tr data-season="2026" data-team="CAR">
-<td>2026</td>
-<td>CAR</td>
-<td>170</td>
-<td>44</td>
-<td>36.7</td>
-<td>19</td>
-<td>25.8</td>
-<td>35.0</td>
+<td>26.73</td>
+<td>-17.07</td>
+<td>-0.10</td>
 </tr>
 <tr data-season="2026" data-team="DAL">
 <td>2026</td>
 <td>DAL</td>
 <td>155</td>
 <td>51</td>
-<td>35.2</td>
+<td>35.21</td>
 <td>29</td>
-<td>26.3</td>
-<td>108.2</td>
+<td>26.31</td>
+<td>108.16</td>
+<td>0.70</td>
+</tr>
+<tr data-season="2026" data-team="CAR">
+<td>2026</td>
+<td>CAR</td>
+<td>170</td>
+<td>44</td>
+<td>36.71</td>
+<td>19</td>
+<td>25.76</td>
+<td>35.00</td>
+<td>0.21</td>
 </tr>
 <tr data-season="2026" data-team="MIN">
 <td>2026</td>
 <td>MIN</td>
 <td>159</td>
 <td>23</td>
-<td>34.2</td>
+<td>34.16</td>
 <td>22</td>
-<td>24.9</td>
-<td>-80.3</td>
+<td>24.88</td>
+<td>-80.30</td>
+<td>-0.51</td>
 </tr>
 <tr data-season="2026" data-team="NO">
 <td>2026</td>
 <td>NO</td>
 <td>171</td>
 <td>43</td>
-<td>41.1</td>
+<td>41.10</td>
 <td>33</td>
-<td>30.0</td>
-<td>12.2</td>
+<td>30.03</td>
+<td>12.16</td>
+<td>0.07</td>
 </tr>
 <tr data-season="2026" data-team="PIT">
 <td>2026</td>
 <td>PIT</td>
 <td>168</td>
 <td>24</td>
-<td>35.7</td>
+<td>35.69</td>
 <td>32</td>
-<td>26.8</td>
-<td>-62.4</td>
+<td>26.85</td>
+<td>-62.42</td>
+<td>-0.37</td>
 </tr>
 <tr data-season="2026" data-team="TB">
 <td>2026</td>
 <td>TB</td>
 <td>165</td>
 <td>32</td>
-<td>37.1</td>
+<td>37.11</td>
 <td>30</td>
-<td>25.8</td>
-<td>-23.5</td>
+<td>25.78</td>
+<td>-23.49</td>
+<td>-0.14</td>
 </tr>
 <tr data-season="2026" data-team="CLE">
 <td>2026</td>
 <td>CLE</td>
 <td>172</td>
 <td>32</td>
-<td>35.3</td>
+<td>35.33</td>
 <td>27</td>
-<td>28.2</td>
-<td>-23.8</td>
+<td>28.16</td>
+<td>-23.82</td>
+<td>-0.14</td>
 </tr>
 <tr data-season="2026" data-team="NYJ">
 <td>2026</td>
 <td>NYJ</td>
 <td>159</td>
 <td>38</td>
-<td>33.5</td>
+<td>33.46</td>
 <td>19</td>
-<td>24.1</td>
-<td>12.7</td>
+<td>24.09</td>
+<td>12.73</td>
+<td>0.08</td>
 </tr>
 <tr data-season="2026" data-team="NYG">
 <td>2026</td>
 <td>NYG</td>
 <td>165</td>
 <td>40</td>
-<td>34.6</td>
+<td>34.56</td>
 <td>22</td>
-<td>26.1</td>
-<td>25.4</td>
-</tr>
-<tr data-season="2026" data-team="NE">
-<td>2026</td>
-<td>NE</td>
-<td>164</td>
-<td>38</td>
-<td>36.4</td>
-<td>25</td>
-<td>25.2</td>
-<td>15.3</td>
+<td>26.10</td>
+<td>25.42</td>
+<td>0.15</td>
 </tr>
 <tr data-season="2026" data-team="WAS">
 <td>2026</td>
 <td>WAS</td>
 <td>168</td>
 <td>38</td>
-<td>35.1</td>
+<td>35.15</td>
 <td>24</td>
-<td>26.3</td>
-<td>14.7</td>
+<td>26.34</td>
+<td>14.70</td>
+<td>0.09</td>
+</tr>
+<tr data-season="2026" data-team="NE">
+<td>2026</td>
+<td>NE</td>
+<td>164</td>
+<td>38</td>
+<td>36.35</td>
+<td>25</td>
+<td>25.17</td>
+<td>15.26</td>
+<td>0.09</td>
 </tr>
 <tr data-season="2026" data-team="BAL">
 <td>2026</td>
 <td>BAL</td>
 <td>183</td>
 <td>42</td>
-<td>42.1</td>
+<td>42.06</td>
 <td>36</td>
-<td>30.5</td>
-<td>10.8</td>
+<td>30.50</td>
+<td>10.79</td>
+<td>0.06</td>
 </tr>
 <tr data-season="2026" data-team="IND">
 <td>2026</td>
 <td>IND</td>
 <td>167</td>
 <td>40</td>
-<td>38.8</td>
+<td>38.83</td>
 <td>28</td>
-<td>28.6</td>
-<td>7.1</td>
+<td>28.64</td>
+<td>7.05</td>
+<td>0.04</td>
 </tr>
 <tr data-season="2026" data-team="ATL">
 <td>2026</td>
 <td>ATL</td>
 <td>166</td>
 <td>41</td>
-<td>38.6</td>
+<td>38.55</td>
 <td>22</td>
-<td>27.7</td>
-<td>6.1</td>
+<td>27.74</td>
+<td>6.13</td>
+<td>0.04</td>
 </tr>
 <tr data-season="2026" data-team="LV">
 <td>2026</td>
 <td>LV</td>
 <td>162</td>
 <td>50</td>
-<td>35.7</td>
+<td>35.65</td>
 <td>18</td>
-<td>26.2</td>
-<td>75.8</td>
-</tr>
-<tr data-season="2026" data-team="TEN">
-<td>2026</td>
-<td>TEN</td>
-<td>158</td>
-<td>45</td>
-<td>35.0</td>
-<td>31</td>
-<td>25.6</td>
-<td>81.9</td>
+<td>26.21</td>
+<td>75.79</td>
+<td>0.47</td>
 </tr>
 <tr data-season="2026" data-team="LAC">
 <td>2026</td>
 <td>LAC</td>
 <td>169</td>
 <td>43</td>
-<td>41.1</td>
+<td>41.06</td>
 <td>30</td>
-<td>28.8</td>
-<td>22.1</td>
+<td>28.75</td>
+<td>22.10</td>
+<td>0.13</td>
+</tr>
+<tr data-season="2026" data-team="TEN">
+<td>2026</td>
+<td>TEN</td>
+<td>158</td>
+<td>45</td>
+<td>35.04</td>
+<td>31</td>
+<td>25.56</td>
+<td>81.87</td>
+<td>0.52</td>
 </tr>
 <tr data-season="2026" data-team="PHI">
 <td>2026</td>
 <td>PHI</td>
 <td>168</td>
 <td>40</td>
-<td>36.8</td>
+<td>36.80</td>
 <td>36</td>
-<td>27.4</td>
-<td>52.6</td>
+<td>27.42</td>
+<td>52.60</td>
+<td>0.31</td>
 </tr>
 <tr data-season="2026" data-team="MIA">
 <td>2026</td>
 <td>MIA</td>
 <td>156</td>
 <td>42</td>
-<td>35.5</td>
+<td>35.54</td>
 <td>31</td>
-<td>25.7</td>
-<td>63.2</td>
+<td>25.74</td>
+<td>63.17</td>
+<td>0.40</td>
 </tr>
 <tr data-season="2026" data-team="ARI">
 <td>2026</td>
 <td>ARI</td>
 <td>165</td>
 <td>53</td>
-<td>38.8</td>
+<td>38.77</td>
 <td>25</td>
-<td>29.1</td>
-<td>81.7</td>
+<td>29.08</td>
+<td>81.73</td>
+<td>0.50</td>
 </tr>
 </tbody>
 </table>
 <script id="defense-table-script">(function() {const shell = document.getElementById('defense-table-shell');const year = document.getElementById('defense-table-year');const team = document.getElementById('defense-table-team');function update() {  shell.querySelectorAll('tbody tr').forEach(function(row) {    const yearMatch = year.value === 'All' || row.dataset.season === year.value;    const teamMatch = team.value === 'All' || row.dataset.team === team.value;    row.hidden = !(yearMatch && teamMatch);  });}year.addEventListener('change', update);team.addEventListener('change', update);update();}());</script>
 </div>
-<p></p>
 </div>
 </div>
-
+<div id="model-panel" class="report-tab-panel" role="tabpanel">
+<div id="model-description" class="section level2">
+<h2>Model Description</h2>
+<p>This model estimates the probability that a drive ends with a
+touchdown or field goal. It combines nflfastR drive context with three
+statistical models: a touchdown model, a field-goal attempt model, and a
+field-goal make model.</p>
+<p><strong>Inputs</strong></p>
+<ul>
+<li>Starting field position, represented by yards to the end zone.</li>
+<li>Time remaining in the half, capped for model stability.</li>
+<li>Whether the game is outdoors.</li>
+<li>Rain or snow indicators.</li>
+<li>Whether the offense is winning late.</li>
+<li>Whether the game is within a field-goal margin.</li>
+</ul>
+<p><strong>How expected points work</strong></p>
+<p>For each drive, the model predicts a touchdown probability and the
+probability of a field-goal attempt and make. Expected points are
+calculated from those probabilities: expected touchdowns are multiplied
+by seven and expected field goals are multiplied by three. Actual points
+are compared with those expected points.</p>
+<p><strong>Examples</strong></p>
+<ul>
+<li>A drive starting near midfield generally has a lower touchdown
+probability than a drive starting near the opponent’s goal line.</li>
+<li>As time left in the half decreases, scoring opportunities and model
+probabilities change.</li>
+<li>Outdoor, rain, and snow indicators adjust the estimates. Field
+position and time remain the strongest contextual drivers.</li>
+<li>A late win changes the probability of aggressive or conservative
+play.</li>
+</ul>
+<p>The model is descriptive rather than causal: it estimates expected
+outcomes from observed drive context and should not be interpreted as a
+guarantee.</p>
+</div>
+</div>
 <script>
 (function () {
   const buttons = document.querySelectorAll(".report-tab-button");
@@ -3444,160 +4733,12 @@ Team
 }());
 </script>
 </div>
-<script>
-(function() {
-  var rankingTable = document.getElementById('ranking-table');
-  var rankingShell = document.getElementById('ranking-table-shell');
-  var offenseTable = document.getElementById('offense-table');
-  var defenseTable = document.getElementById('defense-table');
-  if (!rankingTable || !rankingShell || !offenseTable || !defenseTable) return;
 
-  var defenseStats = {};
-  Array.prototype.forEach.call(defenseTable.querySelectorAll('tbody tr'), function(row) {
-    var cells = row.querySelectorAll('td');
-    defenseStats[row.dataset.season + ':' + row.dataset.team] = {
-      total: Number(cells[7].textContent),
-      drives: Number(cells[2].textContent),
-      touchdownsAllowed: Number(cells[3].textContent)
-    };
-  });
 
-  var rows = [];
-  Array.prototype.forEach.call(offenseTable.querySelectorAll('tbody tr'), function(row) {
-    var c = row.querySelectorAll('td');
-    var key = row.dataset.season + ':' + row.dataset.team;
-    var defense = defenseStats[key] || {};
-    var offensePerDrive = Number(c[8].textContent);
-    var defensePerDrive = Number.isFinite(defense.total) && Number.isFinite(defense.drives)
-      ? defense.total / defense.drives : NaN;
-    var overall = offensePerDrive - defensePerDrive;
-    var tr = document.createElement('tr');
-    tr.dataset.season = row.dataset.season;
-    tr.dataset.team = row.dataset.team;
-    tr.dataset.offensePerDrive = offensePerDrive;
-    tr.dataset.defensePerDrive = defensePerDrive;
-    tr.dataset.overallPerDrive = overall;
-    [c[0].textContent, c[1].textContent, c[2].textContent, c[3].textContent,
-      c[8].textContent,
-      Number.isFinite(defense.drives) ? defense.drives : 'n/a',
-      Number.isFinite(defense.touchdownsAllowed) ? defense.touchdownsAllowed : 'n/a',
-      Number.isFinite(defensePerDrive) ? defensePerDrive.toFixed(2) : 'n/a',
-      Number.isFinite(overall) ? overall.toFixed(2) : 'n/a'
-    ].forEach(function(value) {
-      var td = document.createElement('td');
-      td.textContent = value;
-      tr.appendChild(td);
-    });
-    rows.push(tr);
-  });
-
-  var tbody = rankingTable.querySelector('tbody');
-  tbody.replaceChildren.apply(tbody, rows);
-  rankingTable.querySelector('thead tr').innerHTML =
-    '<th>Season</th><th>Team</th><th>Offensive Drives</th><th>Offensive TDs</th>' +
-    '<th>Points Scored Over Expected / Drive</th>' +
-    '<th>Defensive Drives</th><th>TDs Allowed</th>' +
-    '<th>Points Allowed Over Expected / Drive</th><th>Overall Quality / Drive</th>';
-
-  var filter = rankingShell.querySelector('.table-filter');
-  var yearSelect = document.getElementById('ranking-table-year');
-  var teamSelect = document.getElementById('ranking-table-team');
-  function applyRankingFilters() {
-    rows.forEach(function(row) {
-      var yearMatch = yearSelect.value === 'All' ||
-        row.dataset.season === yearSelect.value;
-      var teamMatch = teamSelect.value === 'All' ||
-        row.dataset.team === teamSelect.value;
-      row.hidden = !(yearMatch && teamMatch);
-    });
-  }
-  yearSelect.addEventListener('change', applyRankingFilters);
-  teamSelect.addEventListener('change', applyRankingFilters);
-  var label = document.createElement('label');
-  label.setAttribute('for', 'ranking-table-sort');
-  label.appendChild(document.createTextNode('Sort by'));
-  var select = document.createElement('select');
-  select.id = 'ranking-table-sort';
-  select.innerHTML = '<option value="overall">Overall quality</option>' +
-    '<option value="offense">Points scored over expected</option>' +
-    '<option value="defense">Points allowed over expected</option>';
-  label.appendChild(select); filter.appendChild(label);
-  function sortRanking() {
-    var key = select.value;
-    rows.sort(function(a, b) {
-      var av = Number(a.dataset[key + 'PerDrive']);
-      var bv = Number(b.dataset[key + 'PerDrive']);
-      return key === 'defense' ? av - bv : bv - av;
-    });
-    rows.forEach(function(row) { tbody.appendChild(row); });
-  }
-  select.addEventListener('change', sortRanking);
-  sortRanking();
-  applyRankingFilters();
-
-  function addSort(tableId, shellId, options) {
-    var table = document.getElementById(tableId);
-    var shell = document.getElementById(shellId);
-    if (!table || !shell) return;
-    var label = document.createElement('label');
-    label.setAttribute('for', tableId + '-sort');
-    label.appendChild(document.createTextNode('Sort by'));
-    var select = document.createElement('select');
-    select.id = tableId + '-sort';
-    options.forEach(function(option) {
-      var item = document.createElement('option');
-      item.value = option.index;
-      item.textContent = option.label;
-      item.dataset.direction = option.direction;
-      select.appendChild(item);
-    });
-    label.appendChild(select); shell.querySelector('.table-filter').appendChild(label);
-    select.addEventListener('change', function() {
-      var index = Number(select.value);
-      var tableRows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
-      tableRows.sort(function(a, b) {
-        var av = Number(a.children[index].textContent);
-        var bv = Number(b.children[index].textContent);
-        return select.selectedOptions[0].dataset.direction === 'asc' ? av - bv : bv - av;
-      });
-      tableRows.forEach(function(row) { table.querySelector('tbody').appendChild(row); });
-    });
-  }
-
-  addSort('offense-table', 'offense-table-shell', [
-    {index: 7, label: 'Points scored over expected', direction: 'desc'},
-    {index: 8, label: 'Points scored over expected / drive', direction: 'desc'},
-    {index: 3, label: 'Offensive TDs', direction: 'desc'},
-    {index: 2, label: 'Offensive Drives', direction: 'desc'}
-  ]);
-  addSort('defense-table', 'defense-table-shell', [
-    {index: 7, label: 'Points allowed over expected', direction: 'asc'},
-    {index: 3, label: 'TDs allowed', direction: 'asc'},
-    {index: 2, label: 'Defensive Drives', direction: 'desc'},
-    {index: 4, label: 'Expected TDs allowed', direction: 'desc'}
-  ]);
-
-  document.querySelectorAll('.filter-table').forEach(function(table) {
-    var headers = Array.prototype.slice.call(table.querySelectorAll('thead th'));
-    headers.forEach(function(header, index) {
-      var label = header.textContent.toLowerCase();
-      var metric = label.indexOf('over expected') !== -1 || label.indexOf('overall quality') !== -1;
-      if (!metric) return;
-      Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function(row) {
-        var cell = row.children[index];
-        if (!cell) return;
-        var value = Number(cell.textContent);
-        if (!Number.isFinite(value)) return;
-        cell.textContent = value.toFixed(2);
-        var good = label.indexOf('allowed') !== -1 ? value <= 0 : value >= 0;
-        cell.classList.add(good ? 'metric-good' : 'metric-bad');
-      });
-    });
-  });
-}());
-</script>
 
 <!-- code folding -->
+
+
 <!-- dynamically load mathjax for compatibility with self-contained -->
 <script>
   (function () {
@@ -3607,5 +4748,6 @@ Team
     document.getElementsByTagName("head")[0].appendChild(script);
   })();
 </script>
+
 </body>
 </html>

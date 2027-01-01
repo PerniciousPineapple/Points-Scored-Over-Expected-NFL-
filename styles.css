@@ -33,22 +33,15 @@ body {
   margin: 0.5rem auto 0;
   padding: 1rem 1.25rem;
   overflow: hidden;
-  border: 1px solid rgba(138, 90, 22, 0.18);
+  border: 0;
+  border-top: 4px solid #d4af37;
   border-radius: 18px;
-  background:
-    linear-gradient(135deg, rgba(244, 234, 214, 0.96), rgba(255, 255, 255, 0.96));
+  background: #321800;
   box-shadow: var(--shadow);
 }
 
 #header::after {
-  position: absolute;
-  top: -4.5rem;
-  right: -3.5rem;
-  width: 13rem;
-  height: 13rem;
-  border: 2.2rem solid rgba(138, 90, 22, 0.08);
-  border-radius: 50%;
-  content: "";
+  display: none;
 }
 
 #header h1,
@@ -64,6 +57,8 @@ body {
 }
 
 #header h1 {
+  color: #ffffff;
+  font-family: "Segoe UI", Arial, sans-serif;
   font-size: clamp(2.1rem, 5vw, 4.1rem);
   line-height: 1.02;
 }
@@ -99,8 +94,8 @@ h2,
 h3,
 h4 {
   color: #26221c;
-  font-family: Georgia, "Times New Roman", serif;
-  letter-spacing: -0.025em;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.018em;
 }
 
 h1 {
@@ -155,9 +150,10 @@ pre {
   background: transparent;
   color: #334155;
   font: inherit;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.055em;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: 0.015em;
   cursor: pointer;
 }
 
@@ -274,14 +270,32 @@ pre {
 .filter-table th {
   background: #f8f4ec;
   color: #26221c;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: none;
 }
 
 .filter-table tbody tr:hover {
   background: var(--brand-soft);
+}
+
+.filter-table td.metric-good {
+  background: var(--good-soft);
+  color: #066b4c;
+  font-weight: 750;
+}
+
+.filter-table td.metric-bad {
+  background: var(--bad-soft);
+  color: #9f1c13;
+  font-weight: 750;
+}
+
+.filter-table td.metric-good:hover,
+.filter-table td.metric-bad:hover {
+  filter: brightness(0.97);
 }
 
 .filter-table tr[hidden] {

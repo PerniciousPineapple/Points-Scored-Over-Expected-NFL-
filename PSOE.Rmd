@@ -1,7 +1,5 @@
 ---
 title: "2026 NFL Points Over Expected"
-author: "Ryan Kline"
-date: "`r Sys.Date()`"
 output:
   html_document:
     css: styles.css
@@ -23,12 +21,17 @@ knitr::opts_chunk$set(
 source("R/drive_scoring.R")
 ```
 
+<div id="header">
+<h1 class="title toc-ignore">2026 NFL Points Over Expected</h1>
+</div>
+
 # Summary
 
 **Points over expected** measures how many points a team scored or allowed
 relative to an nflfastR play-by-play model. Dividing by drives gives a
-per-drive rate. **Overall quality** is offense per drive minus defense per
-drive; higher is better. Data covers the 2023-2026 regular seasons.
+per-drive rate. **Overall quality** is points differential over expected
+divided by the team's combined offensive and defensive drives; higher is
+better. Data covers the 2023-2026 regular seasons.
 
 ```{r run-analysis}
 analysis <- run_drive_scoring_analysis(2023:2026)
@@ -56,6 +59,10 @@ latest_teams <- latest_teams[
           aria-selected="false" data-target="defense-panel">
     Defense
   </button>
+  <button class="report-tab-button" type="button" role="tab"
+          aria-selected="false" data-target="model-panel">
+    Model
+  </button>
 </div>
 
 <div id="ranking-panel" class="report-tab-panel active" role="tabpanel">
@@ -69,9 +76,13 @@ expected indicates better-than-expected defense.
 ranking_output <- teams[
   ,
   c(
-    "season", "team", "drives", "offensive_tds", "drives_faced",
-    "points_allowed_tds",
-    "offense_points_over_expected_per_drive"
+    "season", "team", "drives", "drives_faced",
+    "offense_points_over_expected",
+    "offense_points_over_expected_per_drive",
+    "defense_points_allowed_over_expected",
+    "defense_points_allowed_over_expected_per_drive",
+    "point_differential_over_expected",
+    "point_differential_over_expected_per_off_and_def_drive"
   ),
   with = FALSE
 ]
@@ -79,12 +90,17 @@ ranking_output <- teams[
 data.table::setnames(
   ranking_output,
   c(
-    "drives", "offensive_tds", "drives_faced", "points_allowed_tds",
-    "offense_points_over_expected_per_drive"
+    "drives", "drives_faced", "offense_points_over_expected",
+    "offense_points_over_expected_per_drive",
+    "defense_points_allowed_over_expected",
+    "defense_points_allowed_over_expected_per_drive",
+    "point_differential_over_expected",
+    "point_differential_over_expected_per_off_and_def_drive"
   ),
   c(
-    "Offensive Drives", "Offensive TDs", "Defensive Drives",
-    "TDs Allowed", "Points Scored Over Expected / Drive"
+    "Offensive Drives", "Defensive Drives", "PSOE",
+    "PSOE / Drive", "PAOE", "PAOE / Drive", "PDOE",
+    "Overall Quality"
   )
 )
 
@@ -93,7 +109,12 @@ make_filterable_table(
   id = "ranking-table",
   label = "Filter team ranking",
   round_columns = c(
-    "Points Scored Over Expected / Drive"
+    "PSOE", "PSOE / Drive", "PAOE", "PAOE / Drive", "PDOE",
+    "Overall Quality"
+  ),
+  conditional_columns = c(
+    "PSOE / Drive" = "higher",
+    "PAOE / Drive" = "lower"
   )
 )
 ```
@@ -104,8 +125,8 @@ make_filterable_table(
 
 ## Offense
 
-The offense table and chart compare actual touchdown and field-goal production
-with expected production. Use the year and team filters in the table.
+The offense table compares actual touchdown and field-goal production with
+expected production. Use the year and team filters in the table.
 
 ```{r offense-table}
 offense_output <- teams[
@@ -155,7 +176,8 @@ defense_output <- teams[
     "season", "team", "drives_faced", "points_allowed_tds",
     "expected_points_allowed_tds", "points_allowed_fg_makes",
     "expected_points_allowed_fg_makes",
-    "defense_points_allowed_over_expected"
+    "defense_points_allowed_over_expected",
+    "defense_points_allowed_over_expected_per_drive"
   ),
   with = FALSE
 ]
@@ -165,10 +187,11 @@ data.table::setnames(
   c("drives_faced", "points_allowed_tds",
     "expected_points_allowed_tds", "points_allowed_fg_makes",
     "expected_points_allowed_fg_makes",
-    "defense_points_allowed_over_expected"),
+    "defense_points_allowed_over_expected",
+    "defense_points_allowed_over_expected_per_drive"),
   c("Defensive Drives", "TDs Allowed", "Expected TDs Allowed",
     "FG Makes Allowed", "Expected FG Makes Allowed",
-    "Points Allowed Over Expected")
+    "Points Allowed Over Expected", "Points Allowed Over Expected / Drive")
 )
 
 make_filterable_table(
@@ -178,10 +201,51 @@ make_filterable_table(
   round_columns = c(
     "Expected TDs Allowed",
     "Expected FG Makes Allowed",
-    "Points Allowed Over Expected"
+    "Points Allowed Over Expected",
+    "Points Allowed Over Expected / Drive"
   )
 )
 ```
+
+</div>
+
+<div id="model-panel" class="report-tab-panel" role="tabpanel">
+
+## Model Description
+
+This model estimates the probability that a drive ends with a touchdown or
+field goal. It combines nflfastR drive context with three statistical models:
+a touchdown model, a field-goal attempt model, and a field-goal make model.
+
+**Inputs**
+
+- Starting field position, represented by yards to the end zone.
+- Time remaining in the half, capped for model stability.
+- Whether the game is outdoors.
+- Rain or snow indicators.
+- Whether the offense is winning late.
+- Whether the game is within a field-goal margin.
+
+**How expected points work**
+
+For each drive, the model predicts a touchdown probability and the probability
+of a field-goal attempt and make. Expected points are calculated from those
+probabilities: expected touchdowns are multiplied by seven and expected field
+goals are multiplied by three. Actual points are compared with those expected
+points.
+
+**Examples**
+
+- A drive starting near midfield generally has a lower touchdown probability
+  than a drive starting near the opponent's goal line.
+- As time left in the half decreases, scoring opportunities and model
+  probabilities change.
+- Outdoor, rain, and snow indicators adjust the estimates. Field position and
+  time remain the strongest contextual drivers.
+- A late win changes the probability of aggressive or conservative play.
+
+The model is descriptive rather than causal: it estimates expected outcomes
+from observed drive context and should not be interpreted as a guarantee.
 
 </div>
 
